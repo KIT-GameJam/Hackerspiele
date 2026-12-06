@@ -12,6 +12,6 @@ point_count = 6
 curve = SubResource("Curve2D_fvcm8")
 speed = 0.1
 
-[node name="PathFollow2D" parent="." index="0"]
+[node name="PathFollow2D" parent="." index="0" unique_id=1009579178]
 position = Vector2(1194.8606, 253.53429)
 rotation = -0.108550094

@@ -18,10 +18,10 @@ script = ExtResource("2_rnqnd")
 
 [node name="Node3D" type="Node3D" parent="." index="0" unique_id=1837340496]
 
-[node name="Circle" parent="." index="1" unique_id=730905338]
+[node name="Circle" parent="." index="1" unique_id=1312659009]
 surface_material_override/0 = SubResource("StandardMaterial3D_borse")
 
-[node name="Circle_001" parent="." index="2" unique_id=1694302421]
+[node name="Circle_001" parent="." index="2" unique_id=477909307]
 surface_material_override/0 = SubResource("StandardMaterial3D_rnqnd")
 
 [node name="area" type="Area3D" parent="." index="3" unique_id=2019866832]

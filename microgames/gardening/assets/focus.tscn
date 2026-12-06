@@ -12,5 +12,5 @@ disable_receive_shadows = true
 [node name="focus" unique_id=90175886 instance=ExtResource("1_0bfu2")]
 script = ExtResource("2_jgdcq")
 
-[node name="Circle" parent="." index="0" unique_id=750257021]
+[node name="Circle" parent="." index="0" unique_id=870977749]
 surface_material_override/0 = SubResource("StandardMaterial3D_jgdcq")

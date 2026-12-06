@@ -8,5 +8,5 @@ albedo_color = Color(0.1325, 0.25, 0.142292, 1)
 [node name="grass_blade" unique_id=1832598310 instance=ExtResource("1_g34qr")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
-[node name="grass" parent="." index="0" unique_id=926778003]
+[node name="grass" parent="." index="0" unique_id=1624730632]
 surface_material_override/0 = SubResource("StandardMaterial3D_wwate")

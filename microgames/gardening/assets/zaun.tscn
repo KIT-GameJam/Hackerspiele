@@ -8,5 +8,5 @@ albedo_color = Color(0.37, 0.2109, 0.0518, 1)
 [node name="zaun" unique_id=391347686 instance=ExtResource("1_lbfs7")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.000491142, 0.00765371, 0)
 
-[node name="Cube" parent="." index="0" unique_id=1859436733]
+[node name="Cube" parent="." index="0" unique_id=753967961]
 surface_material_override/0 = SubResource("StandardMaterial3D_f5380")

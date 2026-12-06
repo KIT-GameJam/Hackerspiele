@@ -10,5 +10,5 @@ emission_energy_multiplier = 15.0
 
 [node name="crack" unique_id=1474654492 instance=ExtResource("1_i7d2u")]
 
-[node name="Cube" parent="." index="0" unique_id=129914340]
+[node name="Cube" parent="." index="0" unique_id=490112144]
 surface_material_override/0 = SubResource("StandardMaterial3D_i7d2u")

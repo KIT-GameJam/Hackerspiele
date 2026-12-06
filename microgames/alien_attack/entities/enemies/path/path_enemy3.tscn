@@ -12,6 +12,6 @@ point_count = 9
 curve = SubResource("Curve2D_oxipr")
 speed = 0.15
 
-[node name="PathFollow2D" parent="." index="0"]
+[node name="PathFollow2D" parent="." index="0" unique_id=1009579178]
 position = Vector2(713.7579, 593.50714)
 rotation = -2.3925197

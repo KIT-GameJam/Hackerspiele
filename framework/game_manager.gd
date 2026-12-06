@@ -117,6 +117,7 @@ func load_game() -> void:
 			game_idx_shuffle.shuffle()
 		idx = game_idx_shuffle.pop_front()
 	current_game = scenes[idx].instantiate()
+	print("starting game: ", scenes[idx].get_state().get_path())
 	current_game.storage = game_storage[idx]
 
 func next_game(was_successfull: bool) -> void:

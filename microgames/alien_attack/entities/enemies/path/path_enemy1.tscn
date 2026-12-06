@@ -11,6 +11,6 @@ point_count = 5
 [node name="PathEnemy" unique_id=915695768 instance=ExtResource("1_j6to1")]
 curve = SubResource("Curve2D_j6to1")
 
-[node name="PathFollow2D" parent="." index="0"]
+[node name="PathFollow2D" parent="." index="0" unique_id=1009579178]
 position = Vector2(1479.9998, 656)
 rotation = -0.14888972

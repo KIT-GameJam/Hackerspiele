@@ -42,7 +42,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_osldj")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 20.0
 }, {
@@ -71,7 +71,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o8o7w")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 20.0
 }]
