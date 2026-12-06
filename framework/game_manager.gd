@@ -13,7 +13,7 @@ var lifes: int
 var in_game := false
 var in_switch_state := false
 var game_idx_shuffle: Array[int] = []
-var gpn_version: MicroGames.GpnVersion = MicroGames.GpnVersion.Gpn24
+var gpn_version: MicroGames.GpnVersion = MicroGames.GpnVersion.C3_40
 @onready var timer: Timer = $MicrogameSlot/Timer
 @onready var timer_progress: TextureProgressBar = $CanvasLayer/Panel/HBoxContainer/TimerProgress
 @onready var switch_game_timer: Timer = $MicrogameSlot/SwitchGameTimer

@@ -38,7 +38,16 @@ const scenes: Dictionary[GpnVersion, Array] = {
 		preload("res://microgames/sweep_miner/main.tscn"),
 		preload("res://microgames/tilt/main.tscn"),
 		preload("res://microgames/toast/main.tscn"),
+	],
+	GpnVersion.C3_40: [
 	]
 }
 
-enum GpnVersion { Gpn23, Gpn24 }
+enum GpnVersion {
+	# Gulaschprogrammiernacht 23 (it was in 2025)
+	Gpn23,
+	# Gulaschprogrammiernacht 24 (it was in 2026)
+	Gpn24,
+	# Chaos Communication Congress 40C3
+	C3_40
+}
