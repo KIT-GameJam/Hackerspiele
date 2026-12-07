@@ -51,3 +51,10 @@ enum GpnVersion {
 	# Chaos Communication Congress 40C3
 	C3_40
 }
+
+static func gpn_version_name(ver: GpnVersion) -> String:
+	match ver:
+		GpnVersion.Gpn23: return "GPN23"
+		GpnVersion.Gpn24: return "GPN24"
+		GpnVersion.C3_40: return "40C3"
+		_: return "Unknown"

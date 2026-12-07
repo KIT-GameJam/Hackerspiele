@@ -430,7 +430,7 @@ func print_game_title() -> void:
 	push_str("\n\n        -> ")
 	put_button("Settings", show_settings)
 	push_str("\n\n")
-	var gpn_name: String = MicroGames.GpnVersion.find_key(game_manager.gpn_version)
+	var gpn_name: String = MicroGames.gpn_version_name(game_manager.gpn_version)
 	put_button(gpn_name.to_upper().remove_chars(" "), next_gpn_version)
 
 func next_gpn_version() -> void:
