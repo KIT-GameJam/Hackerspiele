@@ -35,6 +35,7 @@ const MICROGAME_PAGE_SIZE := 10
 @onready var blink_timer: Timer = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/BlinkTimer
 @onready var game_manager: GameManager = get_tree().get_first_node_in_group("game-manager")
 @onready var line_edit: LineEdit = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/LineEdit
+@onready var silhouette: Panel = $HUD/Silhouette;
 var print_time := 0.0
 var cursor := Vector2i(0, 0)
 var print_queue: Array[PrintEvent] = []
@@ -133,6 +134,15 @@ func clear_terminal() -> void:
 		label.remove_child(child)
 		child.queue_free()
 	terminal_buttons = []
+	hide_silhouettes()
+
+func hide_silhouettes() -> void:
+	silhouette.hide()
+
+func show_silhouette(is_loose: bool) -> void:
+	var sil_mat: ShaderMaterial = silhouette.material
+	sil_mat.set_shader_parameter("is_loose", is_loose)
+	silhouette.show()
 
 func put_button(text: String, onclick: Callable, grab_focus: bool = false) -> void:
 	var event := PrintEvent.new(PrintEventType.BUTTON, {"text": " " + text + " ", "grab_focus": grab_focus})
@@ -565,6 +575,7 @@ const NEGATIVE_MESSAGES := [
 func switch_game_screen(was_successfull: bool) -> void:
 	clear_terminal()
 	var msg: String = (POSITIVE_MESSAGES if was_successfull else NEGATIVE_MESSAGES).pick_random()
+	show_silhouette(not was_successfull)
 	push_str(msg + "\n\n")
 	push_str("Lifes: " + str(game_manager.lifes))
 	push_str("\n")

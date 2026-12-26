@@ -14,6 +14,7 @@
 [ext_resource type="Shader" uid="uid://cex0r7475gtkg" path="res://framework/shaders/sticky_note.gdshader" id="9_fmn24"]
 [ext_resource type="AudioStream" uid="uid://cfr43x8eu62vi" path="res://assets/sounds/GPN23MainTheme.mp3" id="9_yy6u4"]
 [ext_resource type="PackedScene" uid="uid://bx1ob2f7p8ec0" path="res://framework/sticky_note_content.tscn" id="10_ekiss"]
+[ext_resource type="Shader" uid="uid://cjgq8n5dclqmy" path="res://framework/shaders/silhouette.gdshader" id="15_2l0ow"]
 
 [sub_resource type="Environment" id="Environment_0qgvj"]
 background_energy_multiplier = 0.0
@@ -135,6 +136,14 @@ material = SubResource("ShaderMaterial_4toer")
 top_radius = 0.54
 bottom_radius = 0.54
 height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_riql7"]
+resource_local_to_scene = true
+shader = ExtResource("15_2l0ow")
+shader_parameter/is_loose = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uqfj4"]
+corner_detail = 1
 
 [node name="TitleScreen" type="Node3D" unique_id=826316367]
 script = ExtResource("1_f6akd")
@@ -293,9 +302,9 @@ light_energy = 0.6
 light_bake_mode = 1
 shadow_enabled = true
 shadow_bias = 0.01
+sky_mode = 1
 directional_shadow_mode = 0
 directional_shadow_blend_splits = true
-sky_mode = 1
 
 [node name="Tisch" type="MeshInstance3D" parent="." unique_id=778200950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.371036, 0)
@@ -327,6 +336,18 @@ mesh = SubResource("CylinderMesh_vromf")
 stream = ExtResource("9_yy6u4")
 autoplay = true
 bus = &"Music"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=131652067]
+
+[node name="Silhouette" type="Panel" parent="HUD" unique_id=1710413371]
+material = SubResource("ShaderMaterial_riql7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uqfj4")
 
 [connection signal="mouse_entered" from="Monitor/ScreenLayer/PoweroffButton" to="." method="_on_poweroff_button_mouse_entered"]
 [connection signal="mouse_exited" from="Monitor/ScreenLayer/PoweroffButton" to="." method="_on_poweroff_button_mouse_exited"]
