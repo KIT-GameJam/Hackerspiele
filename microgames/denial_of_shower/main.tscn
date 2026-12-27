@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cuy23fqstp1xp"]
+
+[ext_resource type="Script" uid="uid://cbhbqj8ahwjme" path="res://microgames/denial_of_shower/main.gd" id="1_44cft"]
+[ext_resource type="Texture2D" uid="uid://doo2na468h5q7" path="res://microgames/denial_of_shower/assets/pipes.png" id="2_nqoy5"]
+[ext_resource type="PackedScene" uid="uid://d3xm5fpr3wu3w" path="res://microgames/denial_of_shower/entities/valve.tscn" id="3_afm1h"]
+[ext_resource type="Texture2D" uid="uid://cnflx17bjs07r" path="res://microgames/denial_of_shower/assets/corners.png" id="4_corners"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hoqkv"]
+texture = ExtResource("2_nqoy5")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_corners"]
+texture = ExtResource("4_corners")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3wawv"]
+tile_size = Vector2i(128, 128)
+sources/1 = SubResource("TileSetAtlasSource_hoqkv")
+sources/2 = SubResource("TileSetAtlasSource_corners")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_label"]
+bg_color = Color(0.08, 0.09, 0.12, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.25, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_afm1h"]
+font_size = 40
+
+[node name="DenialOfShower" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_44cft")
+time = 10.0
+
+[node name="Background" type="ColorRect" parent="." unique_id=1690081799]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.29749334, 0.18740693, 0.10058474, 1)
+
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=2063798254]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 6, 0, 1, 0, 0, 0, 0, 0, 0, 112, 0, 0, 5, 0, 1, 0, 0, 0, 2, 0, 0, 80, 9, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 16)
+tile_set = SubResource("TileSet_3wawv")
+
+[node name="Valve" parent="." unique_id=398203566 instance=ExtResource("3_afm1h")]
+position = Vector2(661, 346)
+
+[node name="Label" type="Label" parent="." unique_id=1082948476]
+offset_left = 360.0
+offset_top = 315.0
+offset_right = 920.0
+offset_bottom = 405.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_label")
+text = "Close the waterflow"
+label_settings = SubResource("LabelSettings_afm1h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Container" type="Node2D" parent="." unique_id=646159840]
