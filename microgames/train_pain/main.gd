@@ -52,7 +52,7 @@ static func new_namevec() -> Array[int]:
 	return [
 		randi_range(0, len(PREFIXES) - 1),
 		randi_range(0, len(POSTFIXES) - 1),
-		randi_range(0, len(MIDFIXES)) if randi_range(0, 3) == 0 else -1,
+		randi_range(0, len(MIDFIXES) - 1) if randi_range(0, 3) == 0 else -1,
 	]
 
 static func concatjoin(a: String, b: String) -> String:

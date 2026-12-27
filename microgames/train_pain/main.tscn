@@ -90,4 +90,16 @@ label_settings = SubResource("LabelSettings_bpu33")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="OberleitungUnten" type="Polygon2D" parent="." unique_id=1574972428]
+position = Vector2(-75, 430)
+scale = Vector2(20000, 3)
+color = Color(0.4061811, 0.40618113, 0.4061811, 1)
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="OberleitungOben" type="Polygon2D" parent="." unique_id=1740090356]
+position = Vector2(-75, 17)
+scale = Vector2(20000, 3)
+color = Color(0.4061811, 0.40618113, 0.4061811, 1)
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

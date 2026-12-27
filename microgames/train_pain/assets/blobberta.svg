@@ -23,15 +23,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
-     inkscape:zoom="1.1170812"
-     inkscape:cx="218.42638"
-     inkscape:cy="119.50788"
+     inkscape:zoom="1.6734653"
+     inkscape:cx="48.701337"
+     inkscape:cy="148.49426"
      inkscape:window-width="2214"
      inkscape:window-height="1412"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="0"
-     inkscape:current-layer="rect1" />
+     inkscape:current-layer="layer1" />
   <defs
      id="defs1" />
   <g
@@ -79,5 +79,17 @@
        style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#a741be;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:7.7;paint-order:markers stroke fill;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
        d="m 124.68945,120.23242 a 4.1374998,4.1374998 0 0 0 -3.03711,0.89258 c 0,0 -2.93216,2.36061 -6.65234,4.69727 -3.72018,2.33666 -8.54688,4.28999 -9.93945,4.26953 -2.85242,-0.0419 -7.843892,-1.09844 -11.857425,-2.19922 -4.013533,-1.10079 -7.128906,-2.1836 -7.128906,-2.1836 a 4.1374998,4.1374998 0 0 0 -5.267578,2.54883 4.1374998,4.1374998 0 0 0 2.550781,5.26758 c 0,0 3.361518,1.16921 7.658203,2.34766 4.296685,1.17844 9.448045,2.42838 13.923825,2.49414 5.47469,0.0804 10.27326,-2.90681 14.46094,-5.53711 4.18768,-2.6303 7.44531,-5.26367 7.44531,-5.26367 a 4.1374998,4.1374998 0 0 0 0.625,-5.81836 4.1374998,4.1374998 0 0 0 -2.78125,-1.51563 z"
        id="path2" />
+    <circle
+       style="fill:#a741be;fill-opacity:1;stroke:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:7.7;paint-order:markers stroke fill"
+       id="path9"
+       cy="100.86057"
+       cx="92.413216"
+       r="3.442353" />
+    <circle
+       style="fill:#a741be;fill-opacity:1;stroke:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:7.7;paint-order:markers stroke fill"
+       id="path9-1"
+       cy="104.27047"
+       cx="117.15861"
+       r="3.442353" />
   </g>
 </svg>

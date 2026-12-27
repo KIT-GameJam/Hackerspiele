@@ -314,6 +314,7 @@ viewport_path = NodePath("SubViewport")
 script = ExtResource("1_xvudu")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=79191042]
+position = Vector2(0, -68)
 texture = ExtResource("1_s4rm6")
 
 [node name="Door" parent="." unique_id=2136552363 instance=ExtResource("2_xvudu")]
