@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="15.634766mm"
+   height="56.611328mm"
+   viewBox="0 0 15.634766 56.611327"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="halfdoor.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="4.5323437"
+     inkscape:cx="58.027373"
+     inkscape:cy="106.6777"
+     inkscape:window-width="2214"
+     inkscape:window-height="1412"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-28.172308,-58.68663)">
+    <g
+       id="rect9"
+       style="opacity:1"
+       transform="translate(3.5609795,3.3858494)">
+      <path
+         style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;stroke-linecap:square;stroke-miterlimit:8;paint-order:markers stroke fill;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+         d="m 24.611328,55.300781 v 56.173829 0.4375 h 0.875 v -0.4375 -55.298829 h 13.884766 v 55.298829 0.4375 h 0.875 v -0.4375 -56.173829 z"
+         id="path9" />
+      <path
+         style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#e7e7e7;stroke-linecap:square;stroke-miterlimit:8;paint-order:markers stroke fill;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+         d="M 25.047869,111.47485 V 55.73793 h 14.760503 v 55.73692"
+         id="path10" />
+    </g>
+    <path
+       id="rect8-2-3"
+       style="fill:#2f2f2f;stroke:#000000;stroke-width:1.75;stroke-linecap:square;stroke-miterlimit:8;paint-order:markers stroke fill"
+       d="m 33.665083,69.417908 h 4.648033 c 0.806255,0 1.455334,0.649079 1.455334,1.455334 v 16.668159 c 0,0.806255 -0.649079,1.455334 -1.455334,1.455334 h -4.648033 c -0.806255,0 -1.455334,-0.649079 -1.455334,-1.455334 V 70.873242 c 0,-0.806255 0.649079,-1.455334 1.455334,-1.455334 z" />
+  </g>
+</svg>

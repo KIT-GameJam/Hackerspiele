@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://clxdamkjsyl52"]
+
+[ext_resource type="Texture2D" uid="uid://btsritnpv6b03" path="res://microgames/train_pain/assets/blobberta.svg" id="1_h0u75"]
+[ext_resource type="Script" uid="uid://dkdalue1sll4o" path="res://microgames/train_pain/player.gd" id="1_x4gvb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4gvb"]
+size = Vector2(78, 174)
+
+[node name="Player" type="Node2D" unique_id=1675215638]
+script = ExtResource("1_x4gvb")
+
+[node name="Blobberta" type="Sprite2D" parent="." unique_id=713932696]
+texture = ExtResource("1_h0u75")
+
+[node name="PlayerArea" type="Area2D" parent="." unique_id=1954539191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerArea" unique_id=772002329]
+position = Vector2(0, -42)
+shape = SubResource("RectangleShape2D_x4gvb")

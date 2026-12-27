@@ -40,6 +40,7 @@ const scenes: Dictionary[GpnVersion, Array] = {
 		preload("res://microgames/toast/main.tscn"),
 	],
 	GpnVersion.C3_40: [
+		preload("res://microgames/train_pain/main.tscn"),
 	]
 }
 

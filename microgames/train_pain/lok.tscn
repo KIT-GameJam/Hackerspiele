@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://byx645gsnyuak"]
+
+[ext_resource type="Texture2D" uid="uid://dbcclmghsh5l8" path="res://microgames/train_pain/assets/lok.svg" id="1_blw87"]
+[ext_resource type="Script" uid="uid://cr3vowpwy23vk" path="res://microgames/train_pain/lok.gd" id="1_swlat"]
+[ext_resource type="PackedScene" uid="uid://vrnl6ucdcywc" path="res://microgames/train_pain/door.tscn" id="2_0y70l"]
+
+[node name="Lok" type="Node2D" unique_id=464869996]
+script = ExtResource("1_swlat")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=201490929]
+texture = ExtResource("1_blw87")
+
+[node name="Door" parent="." unique_id=2136552363 instance=ExtResource("2_0y70l")]
+position = Vector2(-209, 43)

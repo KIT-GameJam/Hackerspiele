@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d1sw3vy33231q"]
+
+[ext_resource type="Script" uid="uid://b273yl7tf3q0y" path="res://microgames/train_pain/main.gd" id="1_xehrv"]
+[ext_resource type="PackedScene" uid="uid://dswsc0f83pbdx" path="res://microgames/train_pain/sbahn.tscn" id="2_x21pu"]
+[ext_resource type="Texture2D" uid="uid://6268oyue2qat" path="res://microgames/train_pain/assets/escalator.svg" id="3_qigey"]
+[ext_resource type="PackedScene" uid="uid://clxdamkjsyl52" path="res://microgames/train_pain/player.tscn" id="4_bpu33"]
+
+[node name="Main" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_xehrv")
+time = 10.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1847928779]
+color = Color(0.21900001, 0.2676, 0.3, 1)
+polygon = PackedVector2Array(-159, -106, -196, 1028, 1671, 1030, 1374, -129)
+
+[node name="Sbahn" parent="." unique_id=977972667 instance=ExtResource("2_x21pu")]
+visible = false
+position = Vector2(979.00006, 535)
+scale = Vector2(0.442, 0.442)
+
+[node name="Bordstein" type="Polygon2D" parent="." unique_id=1247514982]
+z_index = 2
+color = Color(0.19469962, 0.19469962, 0.19469962, 1)
+polygon = PackedVector2Array(-48, 190, -48, 254, 1333, 254, 1333, 601, -94, 601, -94, 854, 1596, 809, 1636, 190)
+
+[node name="Timer" type="Timer" parent="." unique_id=1659995481]
+wait_time = 4.5
+autostart = true
+
+[node name="Escalator" type="Sprite2D" parent="." unique_id=128251895]
+z_index = 4
+position = Vector2(76, 521)
+scale = Vector2(0.431, 0.431)
+texture = ExtResource("3_qigey")
+
+[node name="Player" parent="." unique_id=1675215638 instance=ExtResource("4_bpu33")]
+z_index = 3
+position = Vector2(330, 177.99994)
+scale = Vector2(0.12, 0.12)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

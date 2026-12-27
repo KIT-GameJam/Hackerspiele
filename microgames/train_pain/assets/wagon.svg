@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="151.33mm" height="78.6mm" version="1.1" viewBox="0 0 151.33 78.6" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(-19.291 -32.875)">
+  <path d="m19.291 40.097 1.09e-4 68.274h151.33v-68.274z" fill="#b3141e" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="1" stroke-width="2" style="paint-order:markers fill stroke"/>
+  <rect x="19.291" y="48.843" width="151.33" height="3.1037" fill="#fff" style="paint-order:markers stroke fill"/>
+  <path d="m19.29 108.37v3.1037h151.33v-3.1037z" fill="#fff" stroke-linecap="square" stroke-miterlimit="8" stroke-width="2" style="paint-order:markers stroke fill"/>
+  <g fill="#2f2f2f">
+   <rect x="55.885" y="32.875" width="19.71" height="7.2221" style="paint-order:markers stroke fill"/>
+   <g stroke="#000" stroke-linecap="square" stroke-miterlimit="8">
+    <rect x="139.66" y="66.032" width="22.868" height="19.579" ry="1.4553" stroke-width="1.75" style="paint-order:markers stroke fill"/>
+    <path d="m139.66 71.752h22.868" stroke-width=".875" style="paint-order:markers stroke fill"/>
+    <rect x="109.57" y="66.032" width="22.868" height="19.579" ry="1.4553" stroke-width="1.75" style="paint-order:markers stroke fill"/>
+    <path d="m109.57 71.752h22.868" stroke-width=".875" style="paint-order:markers stroke fill"/>
+    <rect x="79.48" y="66.032" width="22.868" height="19.579" ry="1.4553" stroke-width="1.75" style="paint-order:markers stroke fill"/>
+    <path d="m79.48 71.752h22.868" stroke-width=".875" style="paint-order:markers stroke fill"/>
+   </g>
+  </g>
+  <rect x="84.035" y="54.118" width="75.18" height="8.24" ry=".99118" fill="#252525" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="7.7" stroke-width="1.875" style="paint-order:markers stroke fill"/>
+ </g>
+</svg>

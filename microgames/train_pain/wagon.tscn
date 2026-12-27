@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d2q5olhxy21pm"]
+
+[ext_resource type="Texture2D" uid="uid://2trx6hqgew5y" path="res://microgames/train_pain/assets/wagon.svg" id="1_s4rm6"]
+[ext_resource type="Script" uid="uid://cwpd22q6umx5c" path="res://microgames/train_pain/wagon.gd" id="1_xvudu"]
+[ext_resource type="PackedScene" uid="uid://vrnl6ucdcywc" path="res://microgames/train_pain/door.tscn" id="2_xvudu"]
+
+[node name="Wagon" type="Node2D" unique_id=1025711489]
+script = ExtResource("1_xvudu")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=79191042]
+texture = ExtResource("1_s4rm6")
+
+[node name="Door" parent="." unique_id=2136552363 instance=ExtResource("2_xvudu")]
+position = Vector2(-174, 43)
