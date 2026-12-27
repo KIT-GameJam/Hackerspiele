@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d3xm5fpr3wu3w"]
+
+[ext_resource type="Script" uid="uid://0e7oapqlxsl1" path="res://microgames/denial_of_shower/entities/valve.gd" id="1_sln4n"]
+[ext_resource type="Texture2D" uid="uid://cjb34w1u415oj" path="res://microgames/denial_of_shower/assets/valve.png" id="2_qwc6c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kc4qm"]
+radius = 15.0
+
+[node name="Valve" type="CharacterBody2D" unique_id=964153218]
+motion_mode = 1
+script = ExtResource("1_sln4n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1677345924]
+texture = ExtResource("2_qwc6c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=999985338]
+shape = SubResource("CircleShape2D_kc4qm")
