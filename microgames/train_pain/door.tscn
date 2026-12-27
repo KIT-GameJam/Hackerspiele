@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://vrnl6ucdcywc"]
+
+[ext_resource type="Script" uid="uid://hl6hborhwror" path="res://microgames/train_pain/door.gd" id="1_1rpev"]
+[ext_resource type="Texture2D" uid="uid://c8kd8a5j6v354" path="res://microgames/train_pain/assets/halfdoor.svg" id="1_xhrqq"]
+[ext_resource type="Texture2D" uid="uid://dqygeua0h6se3" path="res://microgames/train_pain/assets/arrow.svg" id="3_st5a8"]
+
+[sub_resource type="Animation" id="Animation_xhrqq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-29.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(29.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1rpev"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-29.5, 0), Vector2(-68, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(29.5, 0), Vector2(68, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_st5a8"]
+_data = {
+&"RESET": SubResource("Animation_xhrqq"),
+&"open": SubResource("Animation_1rpev")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rpev"]
+size = Vector2(108, 213)
+
+[sub_resource type="Animation" id="Animation_st5a8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arrow:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -173)]
+}
+
+[sub_resource type="Animation" id="Animation_xtsac"]
+resource_name = "wave"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arrow:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.99),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -173), Vector2(0, -154), Vector2(0, -173)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ik2yu"]
+_data = {
+&"RESET": SubResource("Animation_st5a8"),
+&"wave": SubResource("Animation_xtsac")
+}
+
+[node name="Door" type="Node2D" unique_id=2136552363]
+z_index = 1
+script = ExtResource("1_1rpev")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=1126067566]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-59, -107, 59, -107, 59, 106, -59, 106)
+
+[node name="Left" type="Sprite2D" parent="." unique_id=5527770]
+position = Vector2(-29.5, 0)
+texture = ExtResource("1_xhrqq")
+
+[node name="Right" type="Sprite2D" parent="." unique_id=133511798]
+position = Vector2(29.5, 0)
+texture = ExtResource("1_xhrqq")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=205747625]
+libraries/ = SubResource("AnimationLibrary_st5a8")
+
+[node name="DoorArea" type="Area2D" parent="." unique_id=154159139]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea" unique_id=374014643]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_1rpev")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=334925230]
+position = Vector2(0, -173)
+scale = Vector2(0.122, 0.122)
+texture = ExtResource("3_st5a8")
+
+[node name="IndicatorAnimation" type="AnimationPlayer" parent="." unique_id=181651642]
+libraries/ = SubResource("AnimationLibrary_ik2yu")
+autoplay = &"wave"
+
+[connection signal="area_entered" from="DoorArea" to="." method="_on_door_area_area_entered"]
+[connection signal="area_exited" from="DoorArea" to="." method="_on_door_area_area_exited"]

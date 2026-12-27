@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="151.33mm" height="78.6mm" version="1.1" viewBox="0 0 151.33 78.6" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(-19.291 -32.875)">
+  <path d="m19.291 40.097 1.09e-4 68.274h148.64c1.1634-3.5224 2.696-10.266 2.696-21.352 0-42.993-21.33-46.922-31.138-46.922h-12.697z" fill="#b3141e" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="1" stroke-width="2" style="paint-order:markers fill stroke"/>
+  <rect x="19.291" y="48.843" width="104.61" height="3.1037" fill="#fff" style="paint-order:markers stroke fill"/>
+  <rect x="123.9" y="48.843" width="21.651" height="46.296" fill="none" stroke="#000" stroke-linecap="square" stroke-miterlimit="8" stroke-width=".9" style="paint-order:markers stroke fill"/>
+  <rect x="130.43" y="57.365" width="8.5891" height="13.417" style="paint-order:markers stroke fill"/>
+  <ellipse cx="162.77" cy="99.23" rx="5.5906" ry="3.2264" fill="#cdcdcd" stroke="#252525" stroke-linecap="square" stroke-miterlimit="8" stroke-width=".8" style="paint-order:markers stroke fill"/>
+  <path d="m167.93 108.37h-148.64v3.1037h147.35c1e-3 -2e-3 0.57442-0.95169 1.2852-3.1037z" fill="#fff" stroke-linecap="square" stroke-miterlimit="8" stroke-width="2" style="paint-order:markers stroke fill"/>
+  <g fill="#2f2f2f">
+   <rect x="79.581" y="32.875" width="19.71" height="7.2221" style="paint-order:markers stroke fill"/>
+   <rect x="55.885" y="32.875" width="19.71" height="7.2221" style="paint-order:markers stroke fill"/>
+   <rect x="39.808" y="32.875" width="12.348" height="7.2221" style="paint-order:markers stroke fill"/>
+   <g stroke="#000" stroke-linecap="square" stroke-miterlimit="8">
+    <rect x="92.039" y="66.032" width="22.868" height="19.579" ry="1.4553" stroke-width="1.75" style="paint-order:markers stroke fill"/>
+    <path d="m92.039 71.752h22.868" stroke-width=".875" style="paint-order:markers stroke fill"/>
+    <rect x="61.947" y="66.032" width="22.868" height="19.579" ry="1.4553" stroke-width="1.75" style="paint-order:markers stroke fill"/>
+    <path d="m61.947 71.752h22.868" stroke-width=".875" style="paint-order:markers stroke fill"/>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="151.33112mm"
+   height="114.50458mm"
+   version="1.1"
+   viewBox="0 0 151.33111 114.50458"
+   id="svg7"
+   sodipodi:docname="wagon.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs7" />
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.6845108"
+     inkscape:cx="271.5922"
+     inkscape:cy="145.73964"
+     inkscape:window-width="2214"
+     inkscape:window-height="1412"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg7" />
+  <path
+     style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#1f1f1f;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:7.7;paint-order:markers stroke fill;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+     d="M 78.75,2.3472056e-7 A 1.3,1.3 0 0 0 77.449219,1.3007814 1.3,1.3 0 0 0 78.75,2.6015626 H 89.886719 L 116.21484,29.96289 92.841797,41.970703 a 1.3,1.3 0 0 0 -0.5625,1.751953 1.3,1.3 0 0 0 1.75,0.5625 L 118.95703,31.476562 a 1.30013,1.30013 0 0 0 0.34375,-2.05664 L 91.375,0.39843768 A 1.30013,1.30013 0 0 0 90.439453,2.3472056e-7 Z"
+     id="path7" />
+  <g
+     transform="translate(-19.29,3.0308794)"
+     id="g7">
+    <path
+       d="m 19.291,40.097 1.09e-4,68.274 H 170.62111 V 40.097 Z"
+       fill="#b3141e"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       stroke-miterlimit="1"
+       stroke-width="2"
+       style="paint-order:markers fill stroke"
+       id="path1" />
+    <rect
+       x="19.291"
+       y="48.842999"
+       width="151.33"
+       height="3.1036999"
+       fill="#ffffff"
+       style="paint-order:markers stroke fill"
+       id="rect1" />
+    <path
+       d="m 19.29,108.37 v 3.1037 H 170.62 V 108.37 Z"
+       fill="#ffffff"
+       stroke-linecap="square"
+       stroke-miterlimit="8"
+       stroke-width="2"
+       style="paint-order:markers stroke fill"
+       id="path2" />
+    <g
+       fill="#2f2f2f"
+       id="g6">
+      <rect
+         x="55.884998"
+         y="32.875"
+         width="19.709999"
+         height="7.2220998"
+         style="paint-order:markers stroke fill"
+         id="rect2" />
+      <g
+         stroke="#000000"
+         stroke-linecap="square"
+         stroke-miterlimit="8"
+         id="g5">
+        <rect
+           x="139.66"
+           y="66.031998"
+           width="22.868"
+           height="19.579"
+           ry="1.4553"
+           stroke-width="1.75"
+           style="paint-order:markers stroke fill"
+           id="rect3" />
+        <path
+           d="m 139.66,71.752 h 22.868"
+           stroke-width="0.875"
+           style="paint-order:markers stroke fill"
+           id="path3" />
+        <rect
+           x="109.57"
+           y="66.031998"
+           width="22.868"
+           height="19.579"
+           ry="1.4553"
+           stroke-width="1.75"
+           style="paint-order:markers stroke fill"
+           id="rect4" />
+        <path
+           d="m 109.57,71.752 h 22.868"
+           stroke-width="0.875"
+           style="paint-order:markers stroke fill"
+           id="path4" />
+        <rect
+           x="79.480003"
+           y="66.031998"
+           width="22.868"
+           height="19.579"
+           ry="1.4553"
+           stroke-width="1.75"
+           style="paint-order:markers stroke fill"
+           id="rect5" />
+        <path
+           d="m 79.48,71.752 h 22.868"
+           stroke-width="0.875"
+           style="paint-order:markers stroke fill"
+           id="path5" />
+      </g>
+    </g>
+    <rect
+       x="84.035004"
+       y="54.118"
+       width="75.18"
+       height="8.2399998"
+       ry="0.99118"
+       fill="#252525"
+       stroke="#000000"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       stroke-miterlimit="7.7"
+       stroke-width="1.875"
+       style="paint-order:markers stroke fill"
+       id="rect6" />
+  </g>
+</svg>

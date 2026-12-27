@@ -4,7 +4,8 @@ class_name MicroGames
 
 const scenes: Dictionary[GpnVersion, Array] = {
 	GpnVersion.C3_40: [
-		preload("res://microgames/denial_of_shower/main.tscn")
+		preload("res://microgames/denial_of_shower/main.tscn"),
+		preload("res://microgames/train_pain/main.tscn"),
 	],
 	GpnVersion.Gpn24: [
 		preload("res://microgames/everest/everest.tscn"),
@@ -41,7 +42,7 @@ const scenes: Dictionary[GpnVersion, Array] = {
 		preload("res://microgames/sweep_miner/main.tscn"),
 		preload("res://microgames/tilt/main.tscn"),
 		preload("res://microgames/toast/main.tscn"),
-	]
+	],
 }
 
 enum GpnVersion {

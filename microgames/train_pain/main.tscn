@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://d1sw3vy33231q"]
+
+[ext_resource type="Script" uid="uid://b273yl7tf3q0y" path="res://microgames/train_pain/main.gd" id="1_xehrv"]
+[ext_resource type="PackedScene" uid="uid://dswsc0f83pbdx" path="res://microgames/train_pain/sbahn.tscn" id="2_x21pu"]
+[ext_resource type="Texture2D" uid="uid://6268oyue2qat" path="res://microgames/train_pain/assets/escalator.svg" id="3_qigey"]
+[ext_resource type="PackedScene" uid="uid://clxdamkjsyl52" path="res://microgames/train_pain/player.tscn" id="4_bpu33"]
+[ext_resource type="Texture2D" uid="uid://cmf6ywm5l5maa" path="res://microgames/train_pain/assets/sign.svg" id="5_aog6j"]
+
+[sub_resource type="FontFile" id="FontFile_1lapi"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/18/0/ascent = 0.0
+cache/0/18/0/descent = 0.0
+cache/0/18/0/underline_position = 0.0
+cache/0/18/0/underline_thickness = 0.0
+cache/0/18/0/scale = 1.0
+cache/0/20/0/ascent = 0.0
+cache/0/20/0/descent = 0.0
+cache/0/20/0/underline_position = 0.0
+cache/0/20/0/underline_thickness = 0.0
+cache/0/20/0/scale = 1.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_bpu33"]
+font = SubResource("FontFile_1lapi")
+font_size = 30
+outline_size = 1
+
+[node name="Main" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_xehrv")
+time = 24.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1847928779]
+color = Color(0.21900001, 0.2676, 0.3, 1)
+polygon = PackedVector2Array(-159, -106, -196, 1028, 1671, 1030, 1374, -129)
+
+[node name="Sbahn" parent="." unique_id=977972667 instance=ExtResource("2_x21pu")]
+visible = false
+position = Vector2(979.00006, 535)
+scale = Vector2(0.442, 0.442)
+
+[node name="Bordstein" type="Polygon2D" parent="." unique_id=1247514982]
+z_index = 2
+color = Color(0.19469962, 0.19469962, 0.19469962, 1)
+polygon = PackedVector2Array(-48, 190, -48, 254, 1333, 254, 1333, 601, -94, 601, -94, 854, 1596, 809, 1636, 190)
+
+[node name="Timer" type="Timer" parent="." unique_id=1659995481]
+wait_time = 4.5
+autostart = true
+
+[node name="Escalator" type="Sprite2D" parent="." unique_id=128251895]
+z_index = 4
+position = Vector2(76, 521)
+scale = Vector2(0.431, 0.431)
+texture = ExtResource("3_qigey")
+
+[node name="Player" parent="." unique_id=1675215638 instance=ExtResource("4_bpu33")]
+z_index = 3
+position = Vector2(330, 177.99994)
+scale = Vector2(0.12, 0.12)
+
+[node name="Sign" type="Sprite2D" parent="." unique_id=660080109]
+position = Vector2(686.00006, 312.00003)
+scale = Vector2(0.399, 0.399)
+texture = ExtResource("5_aog6j")
+
+[node name="Label" type="Label" parent="." unique_id=2061017457]
+offset_left = 390.0
+offset_top = 297.0
+offset_right = 980.0
+offset_bottom = 371.0
+text = "Travel to Oberuntersbach"
+label_settings = SubResource("LabelSettings_bpu33")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OberleitungUnten" type="Polygon2D" parent="." unique_id=1574972428]
+position = Vector2(-75, 430)
+scale = Vector2(20000, 3)
+color = Color(0.4061811, 0.40618113, 0.4061811, 1)
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="OberleitungOben" type="Polygon2D" parent="." unique_id=1740090356]
+position = Vector2(-75, 17)
+scale = Vector2(20000, 3)
+color = Color(0.4061811, 0.40618113, 0.4061811, 1)
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

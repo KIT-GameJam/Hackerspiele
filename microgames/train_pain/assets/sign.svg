@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="399.94104mm"
+   height="85.77713mm"
+   viewBox="0 0 399.94103 85.77713"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="sign.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.89981876"
+     inkscape:cx="771.26643"
+     inkscape:cy="232.82466"
+     inkscape:window-width="2214"
+     inkscape:window-height="1412"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-27.442734,-11.220527)">
+    <rect
+       style="fill:#3e3e3e;fill-opacity:1;stroke:none;stroke-width:20;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:7.7;paint-order:markers stroke fill"
+       id="rect1"
+       width="7.7201509"
+       height="32.633438"
+       x="45.885818"
+       y="11.220527"
+       rx="0"
+       ry="0" />
+    <rect
+       style="fill:#3e3e3e;fill-opacity:1;stroke:none;stroke-width:20;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:7.7;paint-order:markers stroke fill"
+       id="rect1-6"
+       width="7.7201509"
+       height="32.633438"
+       x="402.04984"
+       y="11.220527"
+       rx="0"
+       ry="0" />
+    <rect
+       style="fill:#1c144f;fill-opacity:1;stroke:none;stroke-width:20;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:7.7;paint-order:markers stroke fill"
+       id="rect2"
+       width="399.94104"
+       height="57.080956"
+       x="27.442734"
+       y="39.916702" />
+  </g>
+</svg>
