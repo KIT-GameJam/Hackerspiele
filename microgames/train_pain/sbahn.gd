@@ -31,6 +31,13 @@ func build_train(wagon_count: int) -> void:
 	left.position.x = offset
 	train_size = -offset
 
+func set_text(bahnnr: String, text: String) -> void:
+	for wagon in wagons:
+		wagon.set_text(bahnnr + text)
+		for door in wagon.find_children("Door"):
+			door.respawner = respawner
+			door.bname = text
+
 func spawn_at(xdst: float, is_ltr: bool) -> void:
 	stopend = -train_padding
 	startend = get_viewport_rect().end.x + train_size

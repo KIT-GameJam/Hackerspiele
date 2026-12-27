@@ -4,6 +4,8 @@ extends Node2D
 
 var is_opened := false
 var is_highlighted := false
+var respawner: Node = null
+var bname: String
 
 func _ready() -> void:
 	update_highlight(false)
@@ -35,7 +37,6 @@ func update_highlight(enable: bool) -> void:
 	is_highlighted = enable
 
 func _input(event: InputEvent) -> void:
-	if not is_highlighted: return
+	if not is_highlighted or respawner == null: return
 	if event.is_action("up") or event.is_action("submit"):
-		# TODO: player enters
-		pass
+		respawner.board(bname)
