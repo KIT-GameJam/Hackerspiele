@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bjcs1g7nffvk0"]
+
+[ext_resource type="Script" uid="uid://niukxsmhi1x0" path="res://microgames/rocket-land/entities/landing_pads.gd" id="1_l4gp4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhuuj"]
+size = Vector2(64, 4)
+
+[sub_resource type="Gradient" id="Gradient_l4gp4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f52c6"]
+gradient = SubResource("Gradient_l4gp4")
+width = 64
+
+[node name="LandingPads" type="Area2D" unique_id=1879298503]
+collision_layer = 2
+script = ExtResource("1_l4gp4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23548885]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_qhuuj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1369196143]
+position = Vector2(0, -2)
+scale = Vector2(1, 4)
+texture = SubResource("GradientTexture1D_f52c6")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_qhuuj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
