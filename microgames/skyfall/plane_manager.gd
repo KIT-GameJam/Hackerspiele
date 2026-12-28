@@ -7,6 +7,7 @@ var planes: Array[Node]
 func _on_spawn_timer_timeout():
 	var plane = plane_scene.instantiate()
 	plane.position = $SpawnPosition.position
+	plane.correct_tile = randi_range(0, 8)
 	planes.append(plane)
 	add_child(plane)
 
@@ -19,4 +20,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	for plane in planes:
-		plane.position.y += delta
+		plane.position.y += delta * 5
+		
+		if plane.position.y >= -1.0:
+			plane.reveal()
