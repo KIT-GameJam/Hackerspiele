@@ -3,7 +3,7 @@ extends Node3D
 # 6 7 8
 # 3 4 5
 # 0 1 2
-var selection = 5
+var current_selection = 5
 var is_choosing = true
 
 const TILE_POS = [Vector2(-1,1), Vector2(0,1),   Vector2(1,1),
@@ -19,16 +19,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_choosing:
 		if Input.is_action_pressed("up"):
-			selection = 7
+			current_selection = 7
 		elif Input.is_action_pressed("down"):
-			selection = 1
+			current_selection = 1
 		else:
-			selection = 4
+			current_selection = 4
 		if Input.is_action_pressed("left"):
-			selection -= 1
+			current_selection -= 1
 		elif Input.is_action_pressed("right"):
-			selection += 1
+			current_selection += 1
 	#var x = TILE_POS[selection].x o 
-	self.position.x = TILE_POS[selection].x
-	self.position.z = TILE_POS[selection].y
+	self.position.x = TILE_POS[current_selection].x
+	self.position.z = TILE_POS[current_selection].y
 	

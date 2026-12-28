@@ -28,6 +28,6 @@ plane_scene = ExtResource("3_odl2t")
 wait_time = 5.0
 autostart = true
 
-[node name="Player2" parent="." unique_id=301151295 instance=ExtResource("4_odl2t")]
+[node name="Player" parent="." unique_id=301151295 instance=ExtResource("4_odl2t")]
 
 [connection signal="timeout" from="PlaneManager/SpawnTimer" to="PlaneManager" method="_on_spawn_timer_timeout"]
