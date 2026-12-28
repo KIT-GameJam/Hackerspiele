@@ -1,7 +1,5 @@
 class_name MicroGames
 
-# PLEASE SORT MICROGAMES ALPHABETICALLY!
-
 const scenes: Dictionary[GpnVersion, Array] = {
 	GpnVersion.C3_40: [
 		preload("res://microgames/denial_of_shower/main.tscn"),
@@ -61,3 +59,36 @@ static func gpn_version_name(ver: GpnVersion) -> String:
 		GpnVersion.Gpn24: return "GPN24"
 		GpnVersion.C3_40: return "40C3"
 		_: return "Unknown"
+
+static func get_id(scene: PackedScene) -> String:
+	return scene.resource_path.split("/")[3]
+
+static func get_display_name(scene: PackedScene) -> String:
+	return get_id(scene).capitalize()
+
+static func get_version(scene: PackedScene) -> GpnVersion:
+	return scenes.keys()[scenes.values().find_custom(func(list: Array) -> bool: return scene in list)]
+
+static func get_sorted_scenes(version: GpnVersion) -> Array[PackedScene]:
+	return sort_by_name(scenes[version])
+
+## From new to old.
+static func get_versions() -> Array:
+	var versions := GpnVersion.values()
+	versions.reverse()
+	return versions
+
+## Sorted by event (from new to old) and then by name.
+static func get_all_scenes() -> Array[PackedScene]:
+	var all_scenes: Array[PackedScene] = []
+	for version: GpnVersion in get_versions():
+		all_scenes.append_array(get_sorted_scenes(version))
+	return all_scenes
+
+static func sort_by_name(list: Array) -> Array[PackedScene]:
+	var sorted: Array[PackedScene] = []
+	sorted.assign(list)
+	sorted.sort_custom(func(a: PackedScene, b: PackedScene) -> bool:
+		return get_display_name(a).naturalnocasecmp_to(get_display_name(b)) < 0
+	)
+	return sorted

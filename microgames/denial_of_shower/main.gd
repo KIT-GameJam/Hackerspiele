@@ -59,7 +59,6 @@ const TARGET := Vector2i(9, 0)
 
 const SOCKET_COUNT := 6
 
-const WINS_KEY := "denial_of_shower_wins"
 const STAGES: Array[Dictionary] = [
 	{branching = 0.0, junctions = 0, path_length = 0, detours = 0, detour_sockets = 0, tricky_sockets = false},
 	{branching = 0.2, junctions = 6, path_length = 20, detours = 0, detour_sockets = 0, tricky_sockets = true},
@@ -74,7 +73,6 @@ var correct_tile: Vector2i
 @onready var valve: CharacterBody2D = $Valve
 
 func _ready() -> void:
-	var wins: int = storage.get(WINS_KEY, 0)
 	stage = STAGES[mini(wins, STAGES.size() - 1)]
 	generate_level()
 
@@ -205,11 +203,7 @@ func check_valve_placed_correctly() -> void:
 	var valve_tile := tile_map.local_to_map(tile_map.to_local(valve.global_position))
 	if tile_map.get_cell_atlas_coords(valve_tile) != SOCKET:
 		return
-	if valve_tile != correct_tile:
-		finished.emit(Result.Loss)
-		return
-	storage[WINS_KEY] = storage.get(WINS_KEY, 0) + 1
-	finished.emit(Result.Win)
+	finished.emit(Result.Win if valve_tile == correct_tile else Result.Loss)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("submit"):

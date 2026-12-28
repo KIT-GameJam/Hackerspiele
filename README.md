@@ -41,3 +41,6 @@ The `MicroGame` class provides the interface for a microgame.
 * `storage`
 
   A dictionary that is persistent per run (i.e. it will be reset when you're at the scoreboard). For example, it can be used to track how often your microgame was played in the current run.
+* `wins`
+
+  How often your microgame was already won in the current run. Use this to make it harder over time. It starts above 0 if the player selected a higher difficulty.

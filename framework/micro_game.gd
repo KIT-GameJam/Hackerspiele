@@ -15,6 +15,10 @@ const INSTRUCTION_LABEL := preload("res://framework/instruction_label.tscn")
 ## Local storage that is persistent per run.
 var storage: Dictionary
 
+## How often this microgame was already won in this run. Use this to make it harder over time.
+## If the player selected a higher difficulty, this starts above 0.
+var wins := 0
+
 ## The timer for this microgame. This can be used to pause the timer for e.g. animations.
 var timer: Timer
 

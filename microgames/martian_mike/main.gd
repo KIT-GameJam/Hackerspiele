@@ -7,7 +7,9 @@ const level_scenes := [
 ]
 
 func _ready() -> void:
-	if not storage.has("next_level_idx") or storage.next_level_idx >= level_scenes.size():
+	if not storage.has("next_level_idx"):
+		storage.next_level_idx = mini(wins, level_scenes.size() - 1)
+	elif storage.next_level_idx >= level_scenes.size():
 		storage.next_level_idx = 0
 	var level: MartianMikeLevel = level_scenes[storage.next_level_idx].instantiate()
 	time = level.level_time

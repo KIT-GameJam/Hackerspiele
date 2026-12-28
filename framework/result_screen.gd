@@ -16,16 +16,20 @@ const COUNTDOWN := ["Ready", "Set", "Go!"]
 
 @onready var silhouette: ColorRect = $Silhouette
 @onready var message: AsciiArt = $Message
+@onready var stats: Control = $Stats
 @onready var heart_container: HBoxContainer = $Stats/HeartContainer
 @onready var score_label: Label = $Stats/ScoreLabel
 
 var tween: Tween
 
-func get_duration() -> float:
+func get_duration(with_countdown := true) -> float:
+	if not with_countdown:
+		return result_time
 	return result_time + COUNTDOWN.size() * count_time
 
-func play(was_successfull: bool, text: String, lifes: int, score: int) -> void:
+func play(was_successfull: bool, text: String, lifes: int, score: int, with_countdown := true) -> void:
 	stop()
+	stats.visible = with_countdown
 	silhouette.material.set_shader_parameter("is_loose", not was_successfull)
 	silhouette.show()
 	show_hearts(lifes)
@@ -37,6 +41,8 @@ func play(was_successfull: bool, text: String, lifes: int, score: int) -> void:
 	tween = create_tween()
 	tween.tween_property(message, "reveal", 1.0, print_time)
 	tween.tween_interval(result_time - print_time)
+	if not with_countdown:
+		return
 	tween.tween_callback(silhouette.hide)
 	for word in COUNTDOWN:
 		tween.tween_callback(show_message.bind(word, countdown_color))
