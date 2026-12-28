@@ -96,6 +96,7 @@ func unpause() -> void:
 
 func start(game_idx: int = -1) -> void:
 	single_game = game_idx
+	game_idx_shuffle.clear()
 	if single_game == -1:
 		lifes = max_lifes
 	else:
@@ -159,6 +160,8 @@ func clear_game_storage() -> void:
 		storage.clear()
 
 func game_over(use_scoreboard: bool = true) -> void:
+	# some microgames still send a result while they are removed
+	in_game = false
 	clear_game_storage()
 
 	if current_game != null:

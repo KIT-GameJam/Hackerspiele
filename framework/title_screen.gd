@@ -269,7 +269,7 @@ func create_terminal_button(text: String, onclick: Callable) -> Button:
 	button.size = bounds.size * Vector2(text.length(), 1.0)
 	button.tooltip_text = text
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	if get_viewport().gui_get_focus_owner() == null and sub_viewport.gui_get_focus_owner() == null:
+	if terminal_buttons.is_empty() and get_viewport().gui_get_focus_owner() == null and sub_viewport.gui_get_focus_owner() == null:
 		button.grab_focus.call_deferred()
 	button.connect("pressed", func():
 		game_manager.beep_sound.play()
@@ -344,6 +344,9 @@ func update_captures() -> void:
 	reflection_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func forward_to_screen(event: InputEvent) -> void:
+	if event is InputEventKey and event.echo and line_edit.visible and event.keycode != KEY_BACKSPACE:
+		# a key that is still held from the microgame would fill the name
+		return
 	if event is not InputEventMouse:
 		sub_viewport.push_input(event)
 		return
@@ -479,6 +482,8 @@ func show_scoreboard(score: int) -> void:
 		(func():
 			line_edit.show()
 			line_edit.grab_focus()
+			# a LineEdit ignores the focus while a direction is pressed, which is likely after a microgame
+			line_edit.edit()
 		).call_deferred()
 		line_edit.position = label.position + get_cursor_char_bounds().position
 		var scoreboard_name := ""
