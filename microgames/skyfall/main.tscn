@@ -28,9 +28,6 @@ plane_scene = ExtResource("3_odl2t")
 wait_time = 5.0
 autostart = true
 
-[node name="SpawnPosition" type="Node3D" parent="PlaneManager" unique_id=70284881]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
-
 [node name="Player2" parent="." unique_id=301151295 instance=ExtResource("4_odl2t")]
 
 [connection signal="timeout" from="PlaneManager/SpawnTimer" to="PlaneManager" method="_on_spawn_timer_timeout"]
