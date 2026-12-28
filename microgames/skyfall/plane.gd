@@ -13,3 +13,6 @@ func _ready() -> void:
 
 func reveal():
 	tiles[correct_tile].visible = false
+
+func get_correct_tile_texture() -> Texture2D:
+	return tiles[correct_tile].texture

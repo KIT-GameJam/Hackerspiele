@@ -5,34 +5,42 @@ extends Node
 var _planes: Array[Node]
 var _current_plane: int = 0
 
-func _on_spawn_timer_timeout():
-	var plane = plane_scene.instantiate()
-	plane.position.y = -20.0
-	plane.correct_tile = randi_range(0, 8)
-	_planes.append(plane)
-	add_child(plane)
+func generate(time: float, difficulty: float) -> void:
+	for i in range(int(time / 5)):
+		var plane = plane_scene.instantiate()
+		plane.position.y = (i + 1) * 25
+		plane.correct_tile = randi_range(0, 8)
+		_planes.append(plane)
+		add_child(plane)
 
-func generate(time: float, difficulty: float):
-	pass
+func next_plane() -> bool:
+	_current_plane += 1
+	return _current_plane >= len(_planes)
+
+func get_current_correct_tile_texture() -> Texture2D:
+	if _current_plane >= len(_planes):
+		return null
+
+	return _planes[_current_plane].get_correct_tile_texture()
 
 func get_current_correct_tile() -> int:
+	if _current_plane >= len(_planes):
+		return 0
+
 	return _planes[_current_plane].correct_tile
 
 func get_current_plane_height() -> float:
+	if _current_plane >= len(_planes):
+		return -INF
+
 	return _planes[_current_plane].position.y
 
 func _process(delta: float) -> void:
 	for plane in _planes:
 		plane.position.y += delta * 5
-		
-		if plane.position.y >= -1.0:
-			plane.reveal()
 			
-	if _current_plane < _planes.count():
+	if _current_plane < len(_planes):
 		var plane = _planes[_current_plane]
 
-		if plane.position.y >= 1.0:
+		if plane.position.y >= -1.0:
 			plane.reveal()
-
-		if plane.position.y >= 0.0:
-			_current_plane++
