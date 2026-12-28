@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cub0ffj8bxw8s"]
+
+[ext_resource type="Texture2D" uid="uid://c7xxfnhi15yit" path="res://microgames/skyfall/assets/test_tile.svg" id="1_2ktvi"]
+[ext_resource type="Script" uid="uid://c1wes4pryhp1v" path="res://microgames/skyfall/plane.gd" id="1_lqglt"]
+
+[node name="Plane" type="Node3D" unique_id=1015287213]
+script = ExtResource("1_lqglt")
+
+[node name="Top" type="Sprite3D" parent="." unique_id=1761316080]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="Center" type="Sprite3D" parent="." unique_id=91404816]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="TopRight" type="Sprite3D" parent="." unique_id=1289859188]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.5, 0, -2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="Right" type="Sprite3D" parent="." unique_id=1878284985]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.5, 0, 0)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="Bottom" type="Sprite3D" parent="." unique_id=150328314]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="BottomRight" type="Sprite3D" parent="." unique_id=608448471]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.5, 0, 2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="TopLeft" type="Sprite3D" parent="." unique_id=270121776]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.5, 0, -2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="Left" type="Sprite3D" parent="." unique_id=827975217]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.5, 0, 0)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
+
+[node name="BottomLeft" type="Sprite3D" parent="." unique_id=6903402]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.5, 0, 2.5)
+pixel_size = 0.02
+texture = ExtResource("1_2ktvi")
