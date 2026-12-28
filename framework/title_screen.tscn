@@ -1,69 +1,105 @@
 [gd_scene format=3 uid="uid://ck0n3e7m71aoy"]
 
+[ext_resource type="PackedScene" uid="uid://vpkf18m7kcem" path="res://framework/models/desk.glb" id="1_desk1"]
 [ext_resource type="Script" uid="uid://btgg6ulu6in8t" path="res://framework/title_screen.gd" id="1_f6akd"]
-[ext_resource type="PackedScene" uid="uid://1ju8eyujir3q" path="res://framework/models/monitor.glb" id="1_m3mpr"]
+[ext_resource type="Environment" uid="uid://bu4an6invfhak" path="res://framework/monitor_scene_environment.tres" id="2_fmn24"]
 [ext_resource type="Theme" uid="uid://fdu16ilqs3a5" path="res://assets/themes/terminal.tres" id="3_4toer"]
 [ext_resource type="FontFile" uid="uid://cuoy0amwy2mxc" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_th5dg"]
-[ext_resource type="FontFile" uid="uid://d1tq3qsi1drne" path="res://assets/fonts/Caveat/Caveat-VariableFont_wght.ttf" id="4_2bbnd"]
 [ext_resource type="Shader" uid="uid://dkq8lgxj4eb0w" path="res://framework/shaders/crt_effect.gdshader" id="4_ekofo"]
-[ext_resource type="ArrayMesh" uid="uid://cr7acoty3n02c" path="res://framework/models/mate.obj" id="4_sndid"]
 [ext_resource type="Texture2D" uid="uid://44wlppmlhhw5" path="res://assets/logos/logo.png" id="5_4xr2k"]
-[ext_resource type="Shader" uid="uid://7ojoo23teqvk" path="res://framework/shaders/glass.tres" id="5_vromf"]
-[ext_resource type="Shader" uid="uid://duxxqg2h0syth" path="res://framework/shaders/mate.tres" id="6_0qgvj"]
-[ext_resource type="Theme" uid="uid://dhp67pf748w06" path="res://assets/themes/notepad.tres" id="6_7jn8m"]
 [ext_resource type="Shader" uid="uid://cex0r7475gtkg" path="res://framework/shaders/sticky_note.gdshader" id="9_fmn24"]
 [ext_resource type="AudioStream" uid="uid://cfr43x8eu62vi" path="res://assets/sounds/GPN23MainTheme.mp3" id="9_yy6u4"]
 [ext_resource type="PackedScene" uid="uid://bx1ob2f7p8ec0" path="res://framework/sticky_note_content.tscn" id="10_ekiss"]
-[ext_resource type="Shader" uid="uid://cjgq8n5dclqmy" path="res://framework/shaders/silhouette.gdshader" id="15_2l0ow"]
+[ext_resource type="PackedScene" uid="uid://cik2mxijuaw6" path="res://framework/mate_bottle.tscn" id="bottle"]
+[ext_resource type="PackedScene" uid="uid://cvi7rjgor0mw" path="res://framework/intro.tscn" id="intro"]
+[ext_resource type="PackedScene" uid="uid://c4f7g44kwx1v" path="res://framework/result_screen.tscn" id="result"]
 
-[sub_resource type="Environment" id="Environment_0qgvj"]
-background_energy_multiplier = 0.0
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.1
-reflected_light_source = 1
-ssao_enabled = true
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekiss"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_fmn24"]
-font = ExtResource("4_2bbnd")
-font_size = 24
-font_color = Color(0, 0, 0, 1)
-shadow_color = Color(0, 0, 0, 0.40784314)
-shadow_offset = Vector2(0, 0)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fmn24"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2bbnd"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekofo"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7jn8m"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yy6u4"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4xr2k"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4toer"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0qgvj"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vromf"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sndid"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4toer"]
-bg_color = Color(0, 0, 0, 0)
-shadow_size = 1
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekofo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+render_priority = 0
 shader = ExtResource("4_ekofo")
+shader_parameter/reflection_view = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/reflection_extent = 2.0
+shader_parameter/reflection_distance = 3.0
+shader_parameter/reflectivity = 0.5890000279775
+shader_parameter/content_size = Vector2(5.9, 4.5)
+shader_parameter/brightness = 1.3225
+shader_parameter/scanline_count = 120.0
+shader_parameter/scanline_strength = 0.55
+shader_parameter/mask_count = 300.0
+shader_parameter/mask_strength = 0.35
+shader_parameter/halation = 0.2
+shader_parameter/convergence_error = 0.0025
+shader_parameter/highlight_sharpness = 1500.0
+shader_parameter/highlight_strength = 1.5
+shader_parameter/glass_color = Color(0.12, 0.13, 0.13, 1)
+shader_parameter/room_light = 1.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6akd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_power_led"]
+albedo_color = Color(0.8, 0.06, 0.08, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(1, 0.03, 0.02, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_note"]
+viewport_path = NodePath("StickyNote/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_note"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("9_fmn24")
+shader_parameter/foreground = SubResource("ViewportTexture_note")
+shader_parameter/BASE_COLOR = Color(0.9388484, 0.8609931, 0.51054466, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_note"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_note")
+size = Vector2(0.625, 0.625)
+subdivide_width = 16
+subdivide_depth = 16
+orientation = 0
+
+[sub_resource type="Curve" id="Curve_streak"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.4936387, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_streak"]
+curve = SubResource("Curve_streak")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_streak"]
+emission_shape_scale = Vector3(5.595, 4.065, 12.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 6.45
+initial_velocity_max = 6.45
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_streak")
+
+[sub_resource type="Gradient" id="Gradient_streak"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.01999998, 1, 0.19966674, 0.6, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_streak"]
+gradient = SubResource("Gradient_streak")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_streak"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture1D_streak")
+
+[sub_resource type="QuadMesh" id="QuadMesh_streak"]
+material = SubResource("StandardMaterial3D_streak")
+size = Vector2(1, 0.03)
+orientation = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_terminal"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_th5dg"]
+[sub_resource type="LabelSettings" id="LabelSettings_terminal"]
 line_spacing = 2.0
 font = ExtResource("3_th5dg")
 font_size = 32
@@ -72,12 +108,12 @@ shadow_size = 2
 shadow_color = Color(0.258552, 0.668512, 0.157625, 1)
 shadow_offset = Vector2(0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_th5dg"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cursor"]
 bg_color = Color(0.258552, 0.668512, 0.157625, 1)
 shadow_color = Color(0.258552, 0.668512, 0.157625, 1)
 shadow_size = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xr2k"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_logo"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 4
 border_width_top = 4
@@ -89,61 +125,11 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
-[sub_resource type="QuadMesh" id="QuadMesh_sndid"]
-size = Vector2(0.12, 0.12)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_th5dg"]
-resource_local_to_scene = true
-albedo_color = Color(0.80207, 0.329843, 0.140212, 1)
-emission = Color(0.80207, 0.329843, 0.140212, 1)
-emission_energy_multiplier = 3.0
-emission_operator = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_vromf"]
-size = Vector2(100, 100)
-orientation = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sndid"]
-albedo_color = Color(0.313146, 0.174428, 0.0210792, 1)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_ekiss"]
-viewport_path = NodePath("KlebeNotiz/SubViewport")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekiss"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("9_fmn24")
-shader_parameter/foreground = SubResource("ViewportTexture_ekiss")
-
-[sub_resource type="QuadMesh" id="QuadMesh_2bbnd"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_ekiss")
-size = Vector2(0.625, 0.625)
-subdivide_width = 16
-subdivide_depth = 16
-orientation = 0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xr2k"]
-render_priority = 0
-shader = ExtResource("5_vromf")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4toer"]
-render_priority = 0
-shader = ExtResource("6_0qgvj")
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_vromf"]
-material = SubResource("ShaderMaterial_4toer")
-top_radius = 0.54
-bottom_radius = 0.54
-height = 1.8
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_riql7"]
-resource_local_to_scene = true
-shader = ExtResource("15_2l0ow")
-shader_parameter/is_loose = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uqfj4"]
-corner_detail = 1
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+bg_color = Color(0, 0, 0, 0)
+shadow_size = 1
 
 [node name="TitleScreen" type="Node3D" unique_id=826316367]
 script = ExtResource("1_f6akd")
@@ -151,56 +137,113 @@ PRINT_TIMEOUT = 0.004
 TERM_W = 38
 TERM_H = 14
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1043565589]
+environment = ExtResource("2_fmn24")
+
 [node name="Camera" type="Camera3D" parent="." unique_id=583562549]
-transform = Transform3D(-4.33763e-08, -0.13400352, 0.99098086, 5.402032e-09, 0.99098086, 0.13400352, -1, 1.1165886e-08, -4.226119e-08, 6.2738395, 2.413634, 0.12070489)
-environment = SubResource("Environment_0qgvj")
-projection = 1
+transform = Transform3D(-0.16361359, 0.16170938, 0.9731807, 0.04970186, 0.9865724, -0.15557866, -0.9852717, 0.02291411, -0.16945389, 3.2966208, 1.4085037, 0.2155273)
+environment = ExtResource("2_fmn24")
 current = true
 size = 2.4510443
 
-[node name="Monitor" parent="." unique_id=1987922712 instance=ExtResource("1_m3mpr")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2, 0, 0)
+[node name="IntroCamera" type="Camera3D" parent="." unique_id=2001582106]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.4709, 1.8888085, 0.09393998)
 
-[node name="ScreenLayer" type="CanvasLayer" parent="Monitor" unique_id=460234054]
+[node name="IntermissionCamera" type="Camera3D" parent="." unique_id=1037435696]
+transform = Transform3D(-0.043318536, 0, 0.9990613, 0, 1, 0, -0.9990613, 0, -0.043318536, 2.9807475, 1.8119683, 0.09393998)
 
-[node name="Label" type="Label" parent="Monitor/ScreenLayer" unique_id=376397318]
+[node name="Desk" parent="." unique_id=1987922712 instance=ExtResource("1_desk1")]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 2, 1, 0)
+
+[node name="MateBottle" parent="Desk" index="2" unique_id=1396854226]
 visible = false
-texture_filter = 2
-offset_left = -171.0
-offset_top = 554.0
-offset_right = 207.0
-offset_bottom = 773.0
-theme = ExtResource("6_7jn8m")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_ekiss")
-label_settings = SubResource("LabelSettings_fmn24")
 
-[node name="PoweroffButton" type="Button" parent="Monitor/ScreenLayer" unique_id=1613275055]
-offset_left = 421.0
-offset_top = 621.0
-offset_right = 461.0
-offset_bottom = 671.0
-tooltip_text = "Exit Game"
-focus_behavior_recursive = 2
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_fmn24")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_2bbnd")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_ekofo")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_7jn8m")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_yy6u4")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4xr2k")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4toer")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_0qgvj")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_vromf")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_sndid")
-theme_override_styles/focus = SubResource("StyleBoxFlat_4toer")
+[node name="Screen" parent="Desk/Monitor" parent_id_path=PackedInt32Array(1987922712, 1300467385) index="4" unique_id=172614802]
+surface_material_override/0 = SubResource("ShaderMaterial_crt")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Monitor/ScreenLayer" unique_id=11374732]
-texture_repeat = 3
-material = SubResource("ShaderMaterial_ekofo")
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PowerLED" parent="Desk" index="5" unique_id=686169926]
+surface_material_override/0 = SubResource("StandardMaterial3D_power_led")
 
-[node name="SubViewport" type="SubViewport" parent="Monitor/ScreenLayer/SubViewportContainer" unique_id=231318317]
+[node name="Bottles" type="Node3D" parent="." unique_id=1961780952]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 2, 1, 0)
+
+[node name="MateBottle" parent="Bottles" unique_id=1960923859 instance=ExtResource("bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0072989, 0.1731533, 0.7962944)
+
+[node name="MateBottle2" parent="Bottles" unique_id=1010298747 instance=ExtResource("bottle")]
+transform = Transform3D(-0.3762934, 0, -0.9265007, 0, 1, 0, 0.9265007, 0, -0.3762934, -0.2952691, 0.1731533, 0.8624556)
+has_drink = false
+
+[node name="MateBottle3" parent="Bottles" unique_id=2067462592 instance=ExtResource("bottle")]
+transform = Transform3D(-0.4691941, 0.6453608, 0.6027991, -0.78913, 0, -0.6142263, -0.3963975, -0.7638781, 0.5092735, -0.2213902, 0.0324149, 1.4545311)
+has_drink = false
+
+[node name="StickyNote" type="MeshInstance3D" parent="." unique_id=212630298]
+transform = Transform3D(0.5576467, -0.57392615, 0, 0.57392615, 0.5576467, 0, 0, 0, 0.8, 2.0347733, 1.0700699, 0.4293752)
+mesh = SubResource("QuadMesh_note")
+
+[node name="SubViewport" type="SubViewport" parent="StickyNote" unique_id=1449206658]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 1
+
+[node name="StickyNoteContent" parent="StickyNote/SubViewport" unique_id=1269053823 instance=ExtResource("10_ekiss")]
+
+[node name="Streaks" type="GPUParticles3D" parent="." unique_id=797757813]
+transform = Transform3D(0.80022556, 0, 0, 0, 0.80022556, 0, 0, 0, 0.79999995, -2.4338248, 3.0964613, 0.4293752)
+layers = 8
+amount = 256
+visibility_aabb = AABB(-4, -4.13, -8.79, 8, 8.375, 26.02)
+process_material = SubResource("ParticleProcessMaterial_streak")
+draw_pass_1 = SubResource("QuadMesh_streak")
+
+[node name="Lights" type="Node3D" parent="." unique_id=769444227]
+
+[node name="KeyLight" type="SpotLight3D" parent="Lights" unique_id=370906244]
+transform = Transform3D(0.084054776, -0.81727517, 0.5700844, -0.5025606, 0.4592478, 0.73247826, -0.86044616, -0.3480703, -0.37212837, 3.5063975, 4.1857233, -1.1464767)
+light_color = Color(1, 0.8933333, 0.6, 1)
+light_energy = 8.707
+shadow_enabled = true
+shadow_bias = 0.325
+spot_range = 6.9137607
+spot_attenuation = 2.0
+spot_angle = 45.777138
+spot_angle_attenuation = 3.3635774
+
+[node name="GreenLight" type="OmniLight3D" parent="Lights" unique_id=1901595826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7433124, 1.886299, 3.316761)
+light_color = Color(0.0627451, 1, 0, 1)
+light_energy = 0.343
+light_size = 0.166
+light_specular = 0.3
+shadow_bias = 0.01
+omni_range = 12.849
+
+[node name="PurpleLight" type="OmniLight3D" parent="Lights" unique_id=130557798]
+transform = Transform3D(0.9999142, 0, 0.013095527, 0, 1, 0, -0.013095527, 0, 0.9999142, 0.80053306, 1.7331387, -2.749247)
+light_color = Color(0.28605708, 0.18012625, 0.6517621, 1)
+light_energy = 1.078
+shadow_bias = 0.01
+omni_range = 9.497201
+
+[node name="BottleLight" type="OmniLight3D" parent="Lights" unique_id=864120357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.8, 3.1)
+light_color = Color(0.45, 0.65, 1, 1)
+light_energy = 1.5
+light_cull_mask = 2
+omni_range = 2.5
+
+[node name="PowerLight" type="OmniLight3D" parent="Lights" unique_id=829643537]
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 1.93399, 1.02645, -0.60789)
+light_color = Color(1, 0.014, 0.009, 1)
+light_energy = 0.07
+light_specular = 0.2
+omni_range = 0.3
+
+[node name="Viewports" type="Node" parent="." unique_id=1839854658]
+
+[node name="Terminal" type="SubViewport" parent="Viewports" unique_id=231318317]
 disable_3d = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
@@ -209,35 +252,35 @@ oversampling = false
 render_target_clear_mode = 1
 render_target_update_mode = 4
 
-[node name="Screen" type="Panel" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport" unique_id=1391095641]
+[node name="Screen" type="Panel" parent="Viewports/Terminal" unique_id=1391095641]
 offset_right = 512.0
 offset_bottom = 512.0
 theme = ExtResource("3_4toer")
-theme_override_styles/panel = SubResource("StyleBoxFlat_f6akd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
 
-[node name="Label" type="Label" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen" unique_id=866100964]
+[node name="Label" type="Label" parent="Viewports/Terminal/Screen" unique_id=866100964]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 504.0
 offset_bottom = 504.0
 text = "Häckerspiele"
-label_settings = SubResource("LabelSettings_th5dg")
+label_settings = SubResource("LabelSettings_terminal")
 autowrap_trim_flags = 0
 justification_flags = 0
 clip_text = true
 
-[node name="CursorRect" type="Panel" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen" unique_id=1224812656]
+[node name="CursorRect" type="Panel" parent="Viewports/Terminal/Screen" unique_id=1224812656]
 layout_mode = 0
 offset_right = 13.0
 offset_bottom = 5.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_th5dg")
+theme_override_styles/panel = SubResource("StyleBoxFlat_cursor")
 
-[node name="BlinkTimer" type="Timer" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen" unique_id=516611108]
+[node name="BlinkTimer" type="Timer" parent="Viewports/Terminal/Screen" unique_id=516611108]
 wait_time = 0.3
 autostart = true
 
-[node name="Logo" type="PanelContainer" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen" unique_id=803747888]
+[node name="Logo" type="PanelContainer" parent="Viewports/Terminal/Screen" unique_id=803747888]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -247,15 +290,15 @@ offset_top = 13.0
 offset_right = 40.0
 offset_bottom = 109.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4xr2k")
+theme_override_styles/panel = SubResource("StyleBoxFlat_logo")
 
-[node name="TextureRect" type="TextureRect" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/Logo" unique_id=1507570256]
+[node name="TextureRect" type="TextureRect" parent="Viewports/Terminal/Screen/Logo" unique_id=1507570256]
 layout_mode = 2
 texture = ExtResource("5_4xr2k")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="LineEdit" type="LineEdit" parent="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen" unique_id=601356862]
+[node name="LineEdit" type="LineEdit" parent="Viewports/Terminal/Screen" unique_id=601356862]
 visible = false
 layout_mode = 0
 offset_left = 232.0
@@ -273,84 +316,59 @@ selecting_enabled = false
 deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 
-[node name="MarkerTopLeft" type="Marker3D" parent="Monitor" unique_id=1617491833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.732, 2.73, 0.93)
+[node name="ResultScreen" parent="Viewports/Terminal" unique_id=585111390 instance=ExtResource("result")]
+visible = false
 
-[node name="MarkerTopRight" type="Marker3D" parent="Monitor" unique_id=652236066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.731967, 2.73035, 0.93)
+[node name="Intro" parent="Viewports/Terminal" unique_id=487965022 instance=ExtResource("intro")]
 
-[node name="MarkerBottomRight" type="Marker3D" parent="Monitor" unique_id=2083565031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.732, 1.508, 0.93)
-
-[node name="PoweroffButton" type="MeshInstance3D" parent="Monitor" unique_id=2050862607]
-transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0.529363, 1.20559, 0.998548)
-mesh = SubResource("QuadMesh_sndid")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("StandardMaterial3D_th5dg")
-
-[node name="Licht" type="OmniLight3D" parent="." unique_id=1901595826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.816692, 2.7348652, -1.2640743)
-light_energy = 0.2
-shadow_enabled = true
-shadow_bias = 0.01
-omni_range = 32.0
-omni_attenuation = 0.2
-
-[node name="Sonnenlicht" type="DirectionalLight3D" parent="." unique_id=612527855]
-transform = Transform3D(0.37289223, -0.34431207, 0.86162674, -0.81997615, -0.55689156, 0.13232906, 0.4342702, -0.7558578, -0.48998818, 6.9969273, 5.579463, -0.9080229)
-light_energy = 0.6
-light_bake_mode = 1
-shadow_enabled = true
-shadow_bias = 0.01
-sky_mode = 1
-directional_shadow_mode = 0
-directional_shadow_blend_splits = true
-
-[node name="Tisch" type="MeshInstance3D" parent="." unique_id=778200950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.371036, 0)
-mesh = SubResource("QuadMesh_vromf")
-surface_material_override/0 = SubResource("StandardMaterial3D_sndid")
-
-[node name="KlebeNotiz" type="MeshInstance3D" parent="." unique_id=212630298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.002, 1.0823512, -0.12315911)
-mesh = SubResource("QuadMesh_2bbnd")
-
-[node name="SubViewport" type="SubViewport" parent="KlebeNotiz" unique_id=1449206658]
-disable_3d = true
-transparent_bg = true
-handle_input_locally = false
+[node name="DrinkBackground" type="SubViewport" parent="Viewports" unique_id=2137075193]
+msaa_3d = 2
+size = Vector2i(1024, 1024)
 render_target_update_mode = 1
 
-[node name="StickyNoteContent" parent="KlebeNotiz/SubViewport" unique_id=1269053823 instance=ExtResource("10_ekiss")]
+[node name="Camera" type="Camera3D" parent="Viewports/DrinkBackground" unique_id=809994110]
+cull_mask = 1
+current = true
+fov = 100.0
 
-[node name="Mate" type="MeshInstance3D" parent="." unique_id=699001436]
-transform = Transform3D(-0.0446442, 0, -0.528116, 0, 0.53, 0, 0.528116, 0, -0.0446442, 2.35392, 0.42596, 1.58301)
-mesh = ExtResource("4_sndid")
-surface_material_override/0 = SubResource("ShaderMaterial_4xr2k")
+[node name="ScreenReflection" type="SubViewport" parent="Viewports" unique_id=731204518]
+msaa_3d = 2
+size = Vector2i(1024, 1024)
+render_target_update_mode = 1
 
-[node name="MateInhalt" type="MeshInstance3D" parent="Mate" unique_id=346135783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.363, 0)
-mesh = SubResource("CylinderMesh_vromf")
+[node name="Camera" type="Camera3D" parent="Viewports/ScreenReflection" unique_id=1420773961]
+cull_mask = 1048567
+current = true
+fov = 145.0
+near = 0.02
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=131652067]
+
+[node name="PoweroffButton" type="Button" parent="HUD" unique_id=1613275055]
+offset_right = 40.0
+offset_bottom = 40.0
+tooltip_text = "Exit Game"
+focus_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_button")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_button")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=778224784]
 stream = ExtResource("9_yy6u4")
 autoplay = true
 bus = &"Music"
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=131652067]
+[connection signal="timeout" from="Viewports/Terminal/Screen/BlinkTimer" to="." method="_on_blink_timer_timeout"]
+[connection signal="text_changed" from="Viewports/Terminal/Screen/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="HUD/PoweroffButton" to="." method="_on_poweroff_button_pressed"]
 
-[node name="Silhouette" type="Panel" parent="HUD" unique_id=1710413371]
-material = SubResource("ShaderMaterial_riql7")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uqfj4")
-
-[connection signal="mouse_entered" from="Monitor/ScreenLayer/PoweroffButton" to="." method="_on_poweroff_button_mouse_entered"]
-[connection signal="mouse_exited" from="Monitor/ScreenLayer/PoweroffButton" to="." method="_on_poweroff_button_mouse_exited"]
-[connection signal="pressed" from="Monitor/ScreenLayer/PoweroffButton" to="." method="_on_poweroff_button_pressed"]
-[connection signal="timeout" from="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/BlinkTimer" to="." method="_on_blink_timer_timeout"]
-[connection signal="text_changed" from="Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/LineEdit" to="." method="_on_line_edit_text_changed"]
+[editable path="Desk"]

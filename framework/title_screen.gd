@@ -9,44 +9,65 @@ class_name TitleScreen
 var scoreboard := []
 const SCOREBOARD_PATH := "user://scoreboard.dat"
 
-const POWEROFF_COLOR_INACTIVE := Color("#cd5424")
-const POWEROFF_COLOR_ACTIVE := Color("#ed7444")
 const VOLUME_SLIDER_SIZE := 16
 const VOLUME_SLIDER_FULL_CHAR := "#"
 const VOLUME_SLIDER_EMPTY_CHAR := "-"
 const AUDIO_CFG_PATH := "user://audio.cfg"
 const VOLUME_SECTION := "volume"
-const BOTTLE_SCATTER := 0.3
-const BOTTLE_OFFSET := 1.0
-const MICROGAME_PAGE_SIZE := 10
+const BOTTLE_SCATTER := 0.06
+const BOTTLE_OFFSET := 0.2
+const BOTTLE_SIDE_DISTANCE := 1.58
+const BOTTLE_MIN_X := -0.79
+const BOTTLE_SIDE_ROTATION := -90.0
+const MICROGAME_PAGE_SIZE := 9
+## The top left corner of the CRT is hard to see.
+const TEXT_MARGIN := Vector2i(3, 1)
+const ROOM_LIGHT_FADE := 0.5
+const ZOOM_TIME := 0.3
+const MATE_BOTTLE := preload("res://framework/mate_bottle.tscn")
 
 @onready var camera: Camera3D = $Camera
-@onready var marker_top_left: Marker3D = $Monitor/MarkerTopLeft
-@onready var marker_top_right: Marker3D = $Monitor/MarkerTopRight
-@onready var marker_bottom_right: Marker3D = $Monitor/MarkerBottomRight
-@onready var screen_layer: CanvasLayer = $Monitor/ScreenLayer
-@onready var sub_viewport: SubViewport = $Monitor/ScreenLayer/SubViewportContainer/SubViewport
-@onready var screen: Panel = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen
-@onready var label: Label = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/Label
-@onready var cursor_rect: Panel = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/CursorRect
-@onready var logo: Control = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/Logo
-@onready var poweroff_button: MeshInstance3D = $Monitor/PoweroffButton
-@onready var poweroff_button_ui: Button = $Monitor/ScreenLayer/PoweroffButton
-@onready var blink_timer: Timer = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/BlinkTimer
+@onready var intro_camera: Camera3D = $IntroCamera
+@onready var intermission_camera: Camera3D = $IntermissionCamera
+@onready var menu_transform: Transform3D = camera.transform
+@onready var menu_size: float = camera.size
+@onready var intermission_transform: Transform3D = intermission_camera.transform
+@onready var intro: Intro = $Viewports/Terminal/Intro
+@onready var screen_mesh: MeshInstance3D = $Desk/Monitor/Screen
+@onready var screen_triangles: TriangleMesh = screen_mesh.mesh.generate_triangle_mesh()
+@onready var screen_material: ShaderMaterial = screen_mesh.get_active_material(0)
+@onready var reflection_viewport: SubViewport = $Viewports/ScreenReflection
+@onready var reflection_camera: Camera3D = $Viewports/ScreenReflection/Camera
+@onready var sub_viewport: SubViewport = $Viewports/Terminal
+@onready var screen: Panel = $Viewports/Terminal/Screen
+@onready var label: Label = $Viewports/Terminal/Screen/Label
+@onready var cursor_rect: Panel = $Viewports/Terminal/Screen/CursorRect
+@onready var logo: Control = $Viewports/Terminal/Screen/Logo
+@onready var poweroff_button: MeshInstance3D = $Desk/Monitor/Cylinder
+@onready var poweroff_button_ui: Button = $HUD/PoweroffButton
+@onready var blink_timer: Timer = $Viewports/Terminal/Screen/BlinkTimer
 @onready var game_manager: GameManager = get_tree().get_first_node_in_group("game-manager")
-@onready var line_edit: LineEdit = $Monitor/ScreenLayer/SubViewportContainer/SubViewport/Screen/LineEdit
-@onready var silhouette: Panel = $HUD/Silhouette;
+@onready var streaks: GPUParticles3D = $Streaks
+@onready var bottle_shelf: Node3D = $Bottles
+@onready var main_bottle: MateBottle = $Bottles/MateBottle
+@onready var drink_viewport: SubViewport = $Viewports/DrinkBackground
+@onready var drink_camera: Camera3D = $Viewports/DrinkBackground/Camera
+@onready var line_edit: LineEdit = $Viewports/Terminal/Screen/LineEdit
+@onready var result_screen: ResultScreen = $Viewports/Terminal/ResultScreen
 var print_time := 0.0
 var cursor := Vector2i(0, 0)
+var text_margin := Vector2i.ZERO
 var print_queue: Array[PrintEvent] = []
-var environment_buffer: Environment = null
 var is_paused := false
 var bottle_offset_left := 0.0
 var bottle_offset_right := 0.0
-var bottles: Array[MeshInstance3D] = []
+var bottles: Array[MateBottle] = []
 var micro_game_page := 0
 var terminal_buttons: Array[TerminalButton] = []
 var gpn_button: Button
+var is_mouse_on_screen := false
+var is_starting := false
+var zoom_tween: Tween
 
 var input_buffer := []
 
@@ -72,10 +93,14 @@ class Sync:
 func _ready() -> void:
 	load_scoreboard()
 	load_audio_settings()
-	update_poweroff_button_color(POWEROFF_COLOR_INACTIVE)
+	setup_screen()
+	setup_drink()
 
-	show_title_screen()
+	clear_terminal()
 	reset_bottles()
+	line_edit.editing_toggled.connect(_on_line_edit_editing_toggled)
+	intro.menu_requested.connect(show_title_screen)
+	intro.play(set_zoom)
 
 func _process(delta: float) -> void:
 	while print_queue and print_time <= 0.0:
@@ -88,9 +113,18 @@ func _process(delta: float) -> void:
 		print_time -= delta
 	else:
 		print_time = 0.0
-	update_screen_pos()
+	update_poweroff_button_rect()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(intro):
+		get_viewport().set_input_as_handled()
+		intro.handle_input(event)
+		return
+	if is_starting:
+		get_viewport().set_input_as_handled()
+		return
+	forward_to_screen(event)
+
 	# easter egg
 	const KONAMI: Array[Direction] = [Direction.UP, Direction.UP, Direction.DOWN, Direction.DOWN, Direction.LEFT, Direction.RIGHT, Direction.LEFT, Direction.RIGHT]
 
@@ -114,11 +148,28 @@ func _input(event: InputEvent) -> void:
 		else:
 			camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 
+## 0: close-up, 1: menu
+func set_zoom(progress: float) -> void:
+	camera.transform = intro_camera.transform.interpolate_with(menu_transform, progress)
+	camera.size = lerpf(intro_camera.size, menu_size, progress)
+	set_room_visibility(progress)
+	poweroff_button_ui.visible = progress >= 1.0
+
+## 0: close-up, 1: intermission
+func set_intermission_zoom(progress: float) -> void:
+	intermission_camera.transform = intro_camera.transform.interpolate_with(intermission_transform, progress)
+	set_room_visibility(progress)
+
+func set_room_visibility(progress: float) -> void:
+	screen_material.set_shader_parameter("room_light", smoothstep(0.0, ROOM_LIGHT_FADE, progress))
+	streaks.visible = progress > 0.0
+
 func _on_blink_timer_timeout() -> void:
 	# toggle cursor visibility
 	cursor_rect.visible = not cursor_rect.visible
 
-func clear_terminal() -> void:
+func clear_terminal(margin := TEXT_MARGIN) -> void:
+	text_margin = margin
 	label.text = ""
 	for row in range(TERM_H):
 		for _col in range(TERM_W):
@@ -126,7 +177,7 @@ func clear_terminal() -> void:
 		if row != TERM_H - 1:
 			label.text += "\n"
 	print_queue.clear()
-	cursor = Vector2i.ZERO
+	cursor = text_margin
 	update_cursor_pos()
 	logo.hide()
 	while label.get_child_count() > 0:
@@ -134,15 +185,14 @@ func clear_terminal() -> void:
 		label.remove_child(child)
 		child.queue_free()
 	terminal_buttons = []
-	hide_silhouettes()
+	hide_result()
 
-func hide_silhouettes() -> void:
-	silhouette.hide()
-
-func show_silhouette(is_loose: bool) -> void:
-	var sil_mat: ShaderMaterial = silhouette.material
-	sil_mat.set_shader_parameter("is_loose", is_loose)
-	silhouette.show()
+func hide_result() -> void:
+	if result_screen.visible:
+		result_screen.stop()
+		zoom_tween.kill()
+		camera.make_current()
+		set_zoom(1.0)
 
 func put_button(text: String, onclick: Callable, grab_focus: bool = false) -> void:
 	var event := PrintEvent.new(PrintEventType.BUTTON, {"text": " " + text + " ", "grab_focus": grab_focus})
@@ -223,7 +273,8 @@ func create_terminal_button(text: String, onclick: Callable) -> Button:
 		button.grab_focus.call_deferred()
 	button.connect("pressed", func():
 		game_manager.beep_sound.play()
-		onclick.call()
+		# deferred, because it may remove this screen
+		onclick.call_deferred()
 	)
 	return button
 
@@ -234,7 +285,7 @@ func setc(row: int, col: int, chr: String) -> void:
 	label.text[get_char_index(row, col)] = chr
 
 func next_row() -> void:
-	cursor.x = 0
+	cursor.x = text_margin.x
 	if cursor.y == TERM_H - 1:
 		label.text = label.text.substr(TERM_W + 1) + "\n" + " ".repeat(TERM_W)
 	else:
@@ -252,7 +303,7 @@ func putc(chr: String) -> void:
 	update_cursor_pos()
 
 func backspace() -> void:
-	if cursor.x != 0:
+	if cursor.x > text_margin.x:
 		cursor.x -= 1
 	elif cursor.y > 0:
 		cursor.x = TERM_W - 1
@@ -268,25 +319,68 @@ func update_cursor_pos() -> void:
 	cursor_rect.position = label.position + bounds.position
 	cursor_rect.position.y += bounds.size.y - cursor_rect.size.y
 
-func update_screen_pos() -> void:
-	var top_left = camera.unproject_position(marker_top_left.global_position)
-	var top_right = camera.unproject_position(marker_top_right.global_position)
-	var bottom_right = camera.unproject_position(marker_bottom_right.global_position)
-	var x_axis: Vector2 = top_right - top_left
-	var y_axis: Vector2 = bottom_right - top_right
-	var scale_x := 1.0 / screen.size.x
-	var scale_y := 1.0 / screen.size.y
-	screen_layer.transform = Transform2D(x_axis * scale_x, y_axis * scale_y, top_left)
+func setup_screen() -> void:
+	var reflection_environment: Environment = camera.environment.duplicate()
+	reflection_environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	reflection_camera.environment = reflection_environment
+	var surface := screen_mesh.global_transform
+	reflection_camera.global_position = surface * Vector3(0.0, screen_mesh.get_aabb().end.y, 0.0)
+	reflection_camera.look_at(reflection_camera.global_position + surface.basis.y, -surface.basis.x)
+	screen_material.set_shader_parameter("screen_texture", sub_viewport.get_texture())
+	screen_material.set_shader_parameter("reflection_texture", reflection_viewport.get_texture())
+	screen_material.set_shader_parameter("reflection_view", reflection_camera.global_transform.affine_inverse())
+	screen_material.set_shader_parameter("reflection_extent", tan(deg_to_rad(reflection_camera.fov * 0.5)))
 
-func update_poweroff_button_color(color: Color) -> void:
-	var material : StandardMaterial3D = poweroff_button.get_active_material(0)
-	material.albedo_color = color
+func setup_drink() -> void:
+	drink_camera.environment = reflection_camera.environment
+	drink_camera.look_at_from_position(camera.global_position, main_bottle.drink.global_position)
+	var drink_material: ShaderMaterial = main_bottle.drink.get_active_material(0)
+	drink_material.set_shader_parameter("background", drink_viewport.get_texture())
+	drink_material.set_shader_parameter("background_view", drink_camera.global_transform.affine_inverse())
+	drink_material.set_shader_parameter("background_extent", tan(deg_to_rad(drink_camera.fov * 0.5)))
 
-func _on_poweroff_button_mouse_entered() -> void:
-	update_poweroff_button_color(POWEROFF_COLOR_ACTIVE)
+func update_captures() -> void:
+	drink_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	reflection_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
-func _on_poweroff_button_mouse_exited() -> void:
-	update_poweroff_button_color(POWEROFF_COLOR_INACTIVE)
+func forward_to_screen(event: InputEvent) -> void:
+	if event is not InputEventMouse:
+		sub_viewport.push_input(event)
+		return
+	var hit := get_screen_hit(event.position)
+	var is_hit := hit.is_finite()
+	if is_hit != is_mouse_on_screen:
+		is_mouse_on_screen = is_hit
+		if is_hit:
+			sub_viewport.notify_mouse_entered()
+		else:
+			sub_viewport.notify_mouse_exited()
+	if is_hit:
+		var screen_event: InputEventMouse = event.duplicate()
+		screen_event.position = hit
+		screen_event.global_position = hit
+		sub_viewport.push_input(screen_event, true)
+
+func get_screen_hit(mouse_position: Vector2) -> Vector2:
+	var to_mesh := screen_mesh.global_transform.affine_inverse()
+	var origin := to_mesh * camera.project_ray_origin(mouse_position)
+	var direction := (to_mesh.basis * camera.project_ray_normal(mouse_position)).normalized()
+	var hit := screen_triangles.intersect_ray(origin, direction)
+	if hit.is_empty():
+		return Vector2.INF
+	var content_size: Vector2 = screen_material.get_shader_parameter("content_size")
+	var uv := Vector2(-hit.position.z, hit.position.x) / content_size + Vector2(0.5, 0.5)
+	if not Rect2(0.0, 0.0, 1.0, 1.0).has_point(uv):
+		return Vector2.INF
+	return uv * screen.size
+
+func update_poweroff_button_rect() -> void:
+	var bounds := poweroff_button.get_aabb()
+	var rect := Rect2(camera.unproject_position(poweroff_button.to_global(bounds.position)), Vector2.ZERO)
+	for i in range(1, 8):
+		rect = rect.expand(camera.unproject_position(poweroff_button.to_global(bounds.get_endpoint(i))))
+	poweroff_button_ui.position = rect.position
+	poweroff_button_ui.size = rect.size
 
 func _on_poweroff_button_pressed() -> void:
 	get_tree().quit()
@@ -295,30 +389,51 @@ func reset_bottles() -> void:
 	bottle_offset_left = 0.0
 	bottle_offset_right = 0.0
 	for bottle in bottles:
-		remove_child(bottle)
+		bottle_shelf.remove_child(bottle)
 		bottle.queue_free()
 	bottles = []
+	update_captures()
 
 func add_bottle() -> void:
-	var new_bottle: MeshInstance3D = $Mate.duplicate()
-	new_bottle.remove_child(new_bottle.get_child(0))
+	var bottle_position := main_bottle.position
+	var bottle_rotation := randf_range(-15.0, 15.0)
 	var scatter := randf_range(-BOTTLE_SCATTER, BOTTLE_SCATTER)
 	if randi_range(0, 1):
 		bottle_offset_left -= BOTTLE_OFFSET
-		new_bottle.position.x += bottle_offset_left
-		new_bottle.position.z += scatter
+		bottle_position.x += bottle_offset_left
+		bottle_position.z += scatter
 	else:
-		new_bottle.position.x += bottle_offset_right
+		bottle_position.x += bottle_offset_right
 		bottle_offset_right -= BOTTLE_OFFSET
-		new_bottle.position.z -= scatter + 3.16
-	new_bottle.rotation_degrees.y += randf_range(-15.0, 15.0)
-	add_child(new_bottle)
+		bottle_position.z -= scatter + BOTTLE_SIDE_DISTANCE
+		bottle_rotation += BOTTLE_SIDE_ROTATION
+	if bottle_position.x < BOTTLE_MIN_X:
+		return
+	var new_bottle: MateBottle = MATE_BOTTLE.instantiate()
+	new_bottle.has_drink = false
+	new_bottle.has_cap = false
+	new_bottle.position = bottle_position
+	new_bottle.rotation_degrees.y += bottle_rotation
+	bottle_shelf.add_child(new_bottle)
 	bottles.append(new_bottle)
+	update_captures()
 
 # scoreboard
 
 func _on_start_button_pressed() -> void:
-	game_manager.start()
+	start_game()
+
+func start_game(game_idx: int = -1) -> void:
+	if is_starting:
+		return
+	if game_manager.get_scene_list():
+		is_starting = true
+		zoom_tween = create_tween()
+		zoom_tween.tween_method(set_zoom, 1.0, 0.0, ZOOM_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await zoom_tween.finished
+		is_starting = false
+	game_manager.start(game_idx)
+	set_zoom(1.0)
 
 func scoreboard_position(score: int) -> int:
 	var size := scoreboard.size()
@@ -366,7 +481,10 @@ func show_scoreboard(score: int) -> void:
 			line_edit.grab_focus()
 		).call_deferred()
 		line_edit.position = label.position + get_cursor_char_bounds().position
-		var scoreboard_name = await line_edit.text_submitted
+		var scoreboard_name := ""
+		# enter is also used in the microgames, so it may be pressed by accident
+		while not scoreboard_name:
+			scoreboard_name = (await line_edit.text_submitted).strip_edges()
 		line_edit.hide()
 		scoreboard.insert(pos, [scoreboard_name, score])
 		scoreboard.resize(min(scoreboard.size(), SCOREBOARD_SIZE))
@@ -461,7 +579,7 @@ func show_micro_game_select(game_idx: int = -1) -> void:
 			break
 		var game := scenes[current_game_idx]
 		var game_name := game.resource_path.split("/")[3].capitalize()
-		put_button(game_name, game_manager.start.bind(current_game_idx), current_game_idx == game_idx)
+		put_button(game_name, start_game.bind(current_game_idx), current_game_idx == game_idx)
 		push_str("\n")
 	if micro_game_page == 0:
 		push_str("      ")
@@ -480,7 +598,7 @@ func show_micro_game_select(game_idx: int = -1) -> void:
 	return_to_title_screen_button()
 
 func show_title_screen() -> void:
-	clear_terminal()
+	clear_terminal(Vector2i.ZERO)
 	print_game_title()
 	logo.show()
 
@@ -575,12 +693,22 @@ const NEGATIVE_MESSAGES := [
 func switch_game_screen(was_successfull: bool) -> void:
 	clear_terminal()
 	var msg: String = (POSITIVE_MESSAGES if was_successfull else NEGATIVE_MESSAGES).pick_random()
-	show_silhouette(not was_successfull)
-	push_str(msg + "\n\n")
-	push_str("Lifes: " + str(game_manager.lifes))
-	push_str("\n")
-	push_str("Score: " + str(game_manager.won_games) + "\n")
+	result_screen.play(was_successfull, msg, game_manager.lifes, game_manager.won_games)
+	intermission_camera.make_current()
+	poweroff_button_ui.hide()
+	set_intermission_zoom(0.0)
+	zoom_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+	zoom_tween.tween_method(set_intermission_zoom, 0.0, 1.0, ZOOM_TIME).set_ease(Tween.EASE_OUT)
+	zoom_tween.tween_interval(result_screen.get_duration() - 2.0 * ZOOM_TIME)
+	zoom_tween.tween_method(set_intermission_zoom, 1.0, 0.0, ZOOM_TIME).set_ease(Tween.EASE_IN)
+
+func _on_line_edit_editing_toggled(is_editing: bool) -> void:
+	if not is_editing and line_edit.visible:
+		(func():
+			if line_edit.visible:
+				line_edit.edit()
+		).call_deferred()
 
 func _on_line_edit_text_changed(new_text: String) -> void:
-	cursor.x = new_text.length()
+	cursor.x = text_margin.x + new_text.length()
 	update_cursor_pos()

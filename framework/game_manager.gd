@@ -126,7 +126,7 @@ func next_game(was_successfull: bool) -> void:
 	in_switch_state = true
 	show_title_screen()
 	title_screen.add_bottle()
-	switch_game_timer.start()
+	switch_game_timer.start(title_screen.result_screen.get_duration())
 	title_screen.switch_game_screen(was_successfull)
 	load_game() # preload next game
 

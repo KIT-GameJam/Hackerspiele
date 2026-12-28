@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://c4f7g44kwx1v"]
+
+[ext_resource type="Script" uid="uid://ddlayxptlcc3f" path="res://framework/result_screen.gd" id="1_result"]
+[ext_resource type="Shader" uid="uid://cjgq8n5dclqmy" path="res://framework/shaders/silhouette.gdshader" id="2_silhouette"]
+[ext_resource type="Script" uid="uid://ddtct51sh0avv" path="res://framework/ascii_art.gd" id="3_ascii"]
+[ext_resource type="FontFile" uid="uid://cuoy0amwy2mxc" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://1a508bcv4xi5" path="res://assets/heart.png" id="5_heart"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_silhouette"]
+shader = ExtResource("2_silhouette")
+shader_parameter/is_loose = true
+shader_parameter/strength = 2.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_stats"]
+font = ExtResource("4_font")
+font_size = 40
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ResultScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_result")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Silhouette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_silhouette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Message" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 64.0
+offset_right = -24.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_ascii")
+cell_ratio = 2.6
+max_cell_width = 21.0
+
+[node name="Stats" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -108.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LifesLabel" type="Label" parent="Stats"]
+layout_mode = 2
+text = "Lifes:"
+label_settings = SubResource("LabelSettings_stats")
+
+[node name="HeartContainer" type="HBoxContainer" parent="Stats"]
+layout_mode = 2
+
+[node name="Heart" type="TextureRect" parent="Stats/HeartContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(30, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_heart")
+expand_mode = 1
+
+[node name="Space" type="Control" parent="Stats"]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="Stats"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_stats")

@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
 uniform bool is_loose = true;
+uniform float strength = .7;
 
 const vec3 LOOSE_COLOR = vec3(.8, .05, .06);
 
@@ -20,5 +21,5 @@ void fragment() {
 	float a = d - stp * .1 - .2;
 	if (abs(sin(r*32.)) < .6 + st * .08) a = 0.;
 	vec3 base_color = is_loose ? LOOSE_COLOR : hue2rgb(r / PI * 3.);
-	COLOR = vec4(base_color, a * .7);
+	COLOR = vec4(base_color, clamp(a * strength, 0., 1.));
 }
