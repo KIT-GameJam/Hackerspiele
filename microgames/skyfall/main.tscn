@@ -1,3 +1,29 @@
 [gd_scene format=3 uid="uid://bsgsp4q7f2uxy"]
 
+[ext_resource type="Script" uid="uid://ctp1cb608k2o3" path="res://microgames/skyfall/main.gd" id="1_l0ijf"]
+[ext_resource type="Texture2D" uid="uid://c7xxfnhi15yit" path="res://microgames/skyfall/assets/test_tile.svg" id="2_g6q0l"]
+
+[sub_resource type="Environment" id="Environment_8ddt1"]
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 2.0
+
 [node name="Main" type="Node3D" unique_id=485938916]
+script = ExtResource("1_l0ijf")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=894838723]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5, 0)
+environment = SubResource("Environment_8ddt1")
+current = true
+
+[node name="Player" type="Node3D" parent="." unique_id=97770464]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Player" unique_id=521292938]
+radius = 0.2
+radial_segments = 32
+rings = 32
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1103692845]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -20, 0)
+pixel_size = 0.02
+texture = ExtResource("2_g6q0l")
