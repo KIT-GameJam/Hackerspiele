@@ -1,13 +1,17 @@
 extends MicroGame
 
 const GRID := Vector2i(20, 11)
-const RADIUS := 1
-const MARGIN := RADIUS + 1
+const PAD_COLUMN := 2
 const PAD_DISTANCE := 3
-## Shafts closer than this would leave walls that are too thin for the tile set.
-const MIN_SHAFT_DISTANCE := 5
-const MAX_SHAFT_DISTANCE := 7
-const MIN_SHAFT_HEIGHT := 3
+## Thinner walls between the shafts are not supported by the tile set.
+const MIN_WALL_WIDTH := 2
+
+const STAGES: Array[Dictionary] = [
+	{tunnel_width = 3, shafts = 1, min_shaft_height = 3},
+	{tunnel_width = 3, shafts = 2, min_shaft_height = 5},
+	{tunnel_width = 2, shafts = 2, min_shaft_height = 3},
+	{tunnel_width = 2, shafts = 3, min_shaft_height = 3},
+]
 
 const TILE_SOURCE := 1
 const CENTER_TILE := Vector2i(1, 1)
@@ -32,7 +36,10 @@ const ROCKET_OFFSET := Vector2(0, -36)
 @export var start_pad: Area2D
 @export var goal_pad: Area2D
 
+var stage: Dictionary
+
 func _ready() -> void:
+	stage = STAGES[mini(wins, STAGES.size() - 1)]
 	gen_world()
 
 func gen_world() -> void:
@@ -49,23 +56,24 @@ func gen_world() -> void:
 			if cell not in open_cells and cell not in slopes:
 				tile_map.set_cell(cell, TILE_SOURCE, pick_tile(cell, open_cells))
 
-	start_pad.global_position = get_ground_position(path.front())
-	goal_pad.global_position = get_ground_position(path.back())
+	start_pad.global_position = get_pad_position(path.front())
+	goal_pad.global_position = get_pad_position(path.back())
 	rocket.global_position = start_pad.global_position + ROCKET_OFFSET
 
+## The path consists of the top left cells of the tunnel.
 func gen_path() -> Array[Vector2i]:
-	var rows := range(MARGIN, GRID.y - MARGIN)
-	var last_column := GRID.x - 1 - MARGIN
-	var cell := Vector2i(MARGIN, rows.pick_random())
+	var last_column: int = GRID.x - 1 - stage.tunnel_width
+	var rows := range(1, GRID.y - stage.tunnel_width)
+	var start_rows := rows.filter(func(row: int) -> bool: return not get_shaft_ends(rows, row).is_empty())
+	var cell := Vector2i(1, start_rows.pick_random())
 	var path: Array[Vector2i] = [cell]
-	var shaft := cell.x + PAD_DISTANCE + randi_range(0, MAX_SHAFT_DISTANCE - MIN_SHAFT_DISTANCE)
+	var shafts := gen_shafts(cell.x + PAD_DISTANCE, last_column - PAD_DISTANCE)
 	while cell.x < last_column:
-		if cell.x == shaft and shaft <= last_column - PAD_DISTANCE:
-			var row: int = rows.filter(func(y: int) -> bool: return absi(y - cell.y) >= MIN_SHAFT_HEIGHT).pick_random()
+		if cell.x in shafts:
+			var row: int = get_shaft_ends(rows, cell.y).pick_random()
 			while cell.y != row:
 				cell.y += signi(row - cell.y)
 				path.append(cell)
-			shaft += randi_range(MIN_SHAFT_DISTANCE, MAX_SHAFT_DISTANCE)
 		cell.x += 1
 		path.append(cell)
 
@@ -73,11 +81,27 @@ func gen_path() -> Array[Vector2i]:
 		path.reverse()
 	return path
 
+func gen_shafts(first_column: int, last_column: int) -> Array[int]:
+	var min_distance: int = stage.tunnel_width + MIN_WALL_WIDTH
+	var free_columns: int = last_column - first_column - (stage.shafts - 1) * min_distance
+	var offsets: Array[int] = []
+	for i in stage.shafts:
+		offsets.append(randi_range(0, free_columns))
+	offsets.sort()
+
+	var shafts: Array[int] = []
+	for i in stage.shafts:
+		shafts.append(first_column + i * min_distance + offsets[i])
+	return shafts
+
+func get_shaft_ends(rows: Array, start_row: int) -> Array:
+	return rows.filter(func(row: int) -> bool: return absi(row - start_row) >= stage.min_shaft_height)
+
 func carve_tunnel(path: Array[Vector2i]) -> Dictionary[Vector2i, bool]:
 	var open_cells: Dictionary[Vector2i, bool] = {}
 	for cell in path:
-		for x in range(-RADIUS, RADIUS + 1):
-			for y in range(-RADIUS, RADIUS + 1):
+		for x in stage.tunnel_width:
+			for y in stage.tunnel_width:
 				open_cells[cell + Vector2i(x, y)] = true
 	return open_cells
 
@@ -107,10 +131,12 @@ func pick_tile(cell: Vector2i, open_cells: Dictionary[Vector2i, bool]) -> Vector
 			return CORNER_TILES[diagonal]
 	return FILL_TILES.pick_random()
 
-func get_ground_position(cell: Vector2i) -> Vector2:
-	var floor_cell := cell + Vector2i.DOWN * (RADIUS + 1)
-	var floor_top := tile_map.map_to_local(floor_cell) + Vector2.UP * tile_map.tile_set.tile_size.y / 2.0
-	return tile_map.to_global(floor_top)
+## The ends of the tunnel are slopes, so the pads are one column further inside.
+func get_pad_position(tunnel_end: Vector2i) -> Vector2:
+	var column := PAD_COLUMN if tunnel_end.x == 1 else GRID.x - 1 - PAD_COLUMN
+	var ground_cell := Vector2i(column, tunnel_end.y + stage.tunnel_width)
+	var ground_top := tile_map.map_to_local(ground_cell) + Vector2.UP * tile_map.tile_set.tile_size.y / 2.0
+	return tile_map.to_global(ground_top)
 
 func _on_goal_pad_player_landed() -> void:
 	finished.emit(Result.Win)

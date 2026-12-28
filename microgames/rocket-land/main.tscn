@@ -70,7 +70,7 @@ tile_map = NodePath("TileMapLayer")
 rocket = NodePath("Rocket")
 start_pad = NodePath("StartPad")
 goal_pad = NodePath("GoalPad")
-time = 15.0
+time = 20.0
 instruction = "Land on the other platform"
 
 [node name="Background" type="ColorRect" parent="." unique_id=227497899]
