@@ -154,10 +154,15 @@ func handle_timeout() -> void:
 	if current_game:
 		game_finished(current_game.on_timeout())
 
+func clear_game_storage() -> void:
+	for storage in game_storage:
+		storage.clear()
+
 func game_over(use_scoreboard: bool = true) -> void:
+	clear_game_storage()
+
 	if current_game != null:
 		microgame_slot.remove_child.call_deferred(current_game)
-		current_game.storage.clear()
 		current_game.queue_free()
 		current_game = null
 
