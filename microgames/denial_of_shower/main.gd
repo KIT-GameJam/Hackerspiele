@@ -59,18 +59,9 @@ var correct_tile: Vector2i
 
 @onready var tile_map: TileMapLayer = $TileMap
 @onready var valve: CharacterBody2D = $Valve
-@onready var label: Label = $Label
 
 func _ready() -> void:
 	generate_level()
-	blink_label()
-
-func blink_label() -> void:
-	var tween := create_tween().set_loops(3)
-	tween.tween_callback(label.show)
-	tween.tween_interval(0.35)
-	tween.tween_callback(label.hide)
-	tween.tween_interval(0.15)
 
 func generate_level() -> void:
 	while not try_generate_level():

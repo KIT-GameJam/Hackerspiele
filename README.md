@@ -35,6 +35,9 @@ The `MicroGame` class provides the interface for a microgame.
 * `@export var time`
 
   The default time for your microgame. This time will get scaled down the more microgames you complete (currently to a maximum of 0.4). Since this is an export var, it should be changed in your main scene via the properties editor.
+* `@export var instruction`
+
+  A short text that tells the player what to do. If it is set, it blinks on the screen when your microgame starts. If it is empty (the default), nothing is shown.
 * `storage`
 
   A dictionary that is persistent per run (i.e. it will be reset when you're at the scoreboard). For example, it can be used to track how often your microgame was played in the current run.

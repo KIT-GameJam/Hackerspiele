@@ -30,20 +30,10 @@ tile_size = Vector2i(128, 128)
 sources/1 = SubResource("TileSetAtlasSource_hoqkv")
 sources/2 = SubResource("TileSetAtlasSource_corners")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_label"]
-bg_color = Color(0.08, 0.09, 0.12, 0.92)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0, 0.25, 1, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_afm1h"]
-font_size = 40
-
 [node name="DenialOfShower" type="Node2D" unique_id=1302289636]
 script = ExtResource("1_44cft")
-time = 10.0
+time = 8.0
+instruction = "Close the waterflow"
 
 [node name="Background" type="ColorRect" parent="." unique_id=1690081799]
 offset_right = 1280.0
@@ -56,16 +46,5 @@ tile_set = SubResource("TileSet_3wawv")
 
 [node name="Valve" parent="." unique_id=398203566 instance=ExtResource("3_afm1h")]
 position = Vector2(661, 346)
-
-[node name="Label" type="Label" parent="." unique_id=1082948476]
-offset_left = 360.0
-offset_top = 315.0
-offset_right = 920.0
-offset_bottom = 405.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_label")
-text = "Close the waterflow"
-label_settings = SubResource("LabelSettings_afm1h")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Container" type="Node2D" parent="." unique_id=646159840]
