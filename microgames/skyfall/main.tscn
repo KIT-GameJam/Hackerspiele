@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctp1cb608k2o3" path="res://microgames/skyfall/main.gd" id="1_l0ijf"]
 [ext_resource type="Script" uid="uid://krnrwj8y2t6x" path="res://microgames/skyfall/plane_manager.gd" id="3_aem0f"]
 [ext_resource type="PackedScene" uid="uid://cub0ffj8bxw8s" path="res://microgames/skyfall/Plane.tscn" id="3_odl2t"]
+[ext_resource type="PackedScene" uid="uid://cgxmqjwslxsy2" path="res://microgames/skyfall/player.tscn" id="4_odl2t"]
 
 [sub_resource type="Environment" id="Environment_8ddt1"]
 ambient_light_source = 3
@@ -19,13 +20,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5
 environment = SubResource("Environment_8ddt1")
 current = true
 
-[node name="Player" type="Node3D" parent="." unique_id=97770464]
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="Player" unique_id=521292938]
-radius = 0.2
-radial_segments = 32
-rings = 32
-
 [node name="PlaneManager" type="Node" parent="." unique_id=1712520963]
 script = ExtResource("3_aem0f")
 plane_scene = ExtResource("3_odl2t")
@@ -36,5 +30,7 @@ autostart = true
 
 [node name="SpawnPosition" type="Node3D" parent="PlaneManager" unique_id=70284881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="Player2" parent="." unique_id=301151295 instance=ExtResource("4_odl2t")]
 
 [connection signal="timeout" from="PlaneManager/SpawnTimer" to="PlaneManager" method="_on_spawn_timer_timeout"]

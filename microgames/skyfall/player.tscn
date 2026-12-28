@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://cgxmqjwslxsy2"]
 
+[ext_resource type="Script" uid="uid://di04hcvubn88g" path="res://microgames/skyfall/player.gd" id="1_70inh"]
+
 [node name="Player" type="Node3D" unique_id=301151295]
+script = ExtResource("1_70inh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=542715325]
+autosmooth = true
+radial_segments = 32
+rings = 32
