@@ -6,9 +6,9 @@ var _planes: Array[Node]
 var _current_plane: int = 0
 
 func generate(time: float, difficulty: float) -> void:
-	for i in range(int(time / 5)):
+	for i in range(int(time / 3)):
 		var plane = plane_scene.instantiate()
-		plane.position.y = -(i + 1) * 25
+		plane.position.y = -(i + 1) * 15
 		plane.correct_tile = 1 # randi_range(0, 8)
 		_planes.append(plane)
 		add_child(plane)
@@ -29,15 +29,31 @@ func get_current_correct_tile() -> int:
 
 	return _planes[_current_plane].correct_tile
 
+func get_current_correct_tile_position() -> Vector2:
+	if _current_plane >= len(_planes):
+		return Vector2(0, 0)
+
+	return _planes[_current_plane].get_correct_tile_position()
+
 func get_current_plane_height() -> float:
 	if _current_plane >= len(_planes):
 		return -INF
 
 	return _planes[_current_plane].position.y
 
+func get_previous_plane_height() -> float:
+	if _current_plane <= 0:
+		return INF
+
+	return _planes[_current_plane - 1].position.y
+
 func _process(delta: float) -> void:
 	for plane in _planes:
-		plane.position.y += delta * 5
+		var speed = 5.0
+		if Input.is_action_pressed("submit"):
+			speed *= 2.0
+			
+		plane.position.y += delta * speed
 			
 	if _current_plane < len(_planes):
 		var plane = _planes[_current_plane]
