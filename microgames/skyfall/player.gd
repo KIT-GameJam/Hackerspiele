@@ -29,6 +29,6 @@ func _process(delta: float) -> void:
 		elif Input.is_action_pressed("right"):
 			current_selection += 1
 	#var x = TILE_POS[selection].x o 
-	self.position.x = TILE_POS[current_selection].x
-	self.position.z = TILE_POS[current_selection].y
+	self.position.x = TILE_POS[current_selection].x * 2.5
+	self.position.z = TILE_POS[current_selection].y * 2.5
 	

@@ -8,8 +8,8 @@ var _current_plane: int = 0
 func generate(time: float, difficulty: float) -> void:
 	for i in range(int(time / 5)):
 		var plane = plane_scene.instantiate()
-		plane.position.y = (i + 1) * 25
-		plane.correct_tile = randi_range(0, 8)
+		plane.position.y = -(i + 1) * 25
+		plane.correct_tile = 1 # randi_range(0, 8)
 		_planes.append(plane)
 		add_child(plane)
 
