@@ -8,96 +8,179 @@
 [ext_resource type="Texture2D" uid="uid://c2kjdhme52hs5" path="res://microgames/pizza_chaotica/assets/cheese_bowl.svg" id="6_gu08n"]
 [ext_resource type="Texture2D" uid="uid://b4bwgq2k33lks" path="res://microgames/pizza_chaotica/assets/peperoni_bowl.svg" id="7_6n5qu"]
 [ext_resource type="Texture2D" uid="uid://hwxm1tp530xy" path="res://microgames/pizza_chaotica/assets/marshmallow_bowl.svg" id="8_r4xer"]
+[ext_resource type="Texture2D" uid="uid://cx4qfifq6u5ib" path="res://microgames/pizza_chaotica/assets/mushroom.svg" id="9_b603r"]
+[ext_resource type="Texture2D" uid="uid://csvtkbpfyaq8v" path="res://microgames/pizza_chaotica/assets/cheese.svg" id="10_hb81b"]
+[ext_resource type="Texture2D" uid="uid://d3o2xeeje0ssb" path="res://microgames/pizza_chaotica/assets/peperoni.svg" id="11_dsqx2"]
+[ext_resource type="Texture2D" uid="uid://46nw8mdnjlyb" path="res://microgames/pizza_chaotica/assets/marshmallow.svg" id="12_2p8fd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u87gu"]
+radius = 36.05551
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l1bmb"]
+radius = 34.828148
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_70imb"]
+radius = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qayr8"]
+radius = 35.014282
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b603r"]
+size = Vector2(19, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb81b"]
+size = Vector2(18, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsqx2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_27705"]
+size = Vector2(17.5, 16)
 
 [node name="Main" type="Node2D" unique_id=1302289636]
 script = ExtResource("1_5dqwk")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1024734712]
+[node name="Background" type="TextureRect" parent="." unique_id=254423453]
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_f62sf")
 
-[node name="TextureRect3" type="TextureRect" parent="." unique_id=254423453]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_f62sf")
-
-[node name="TextureRect2" type="Sprite2D" parent="." unique_id=384116576]
+[node name="Pizza" type="Sprite2D" parent="." unique_id=384116576]
 position = Vector2(298, 186)
 texture = ExtResource("3_lswk2")
 
-[node name="target1" parent="TextureRect2" unique_id=1800746693 instance=ExtResource("4_grvs3")]
+[node name="target1" parent="Pizza" unique_id=1800746693 instance=ExtResource("4_grvs3")]
 position = Vector2(0, -61)
 
-[node name="target2" parent="TextureRect2" unique_id=2069922727 instance=ExtResource("4_grvs3")]
+[node name="target2" parent="Pizza" unique_id=2069922727 instance=ExtResource("4_grvs3")]
 position = Vector2(-27, -46)
 
-[node name="target3" parent="TextureRect2" unique_id=796519706 instance=ExtResource("4_grvs3")]
+[node name="target3" parent="Pizza" unique_id=796519706 instance=ExtResource("4_grvs3")]
 position = Vector2(-47, -21)
 
-[node name="target4" parent="TextureRect2" unique_id=909629323 instance=ExtResource("4_grvs3")]
+[node name="target4" parent="Pizza" unique_id=909629323 instance=ExtResource("4_grvs3")]
 position = Vector2(-62, 7)
 
-[node name="target5" parent="TextureRect2" unique_id=1664677610 instance=ExtResource("4_grvs3")]
+[node name="target5" parent="Pizza" unique_id=1664677610 instance=ExtResource("4_grvs3")]
 position = Vector2(-46, 33)
 
-[node name="target6" parent="TextureRect2" unique_id=1051928753 instance=ExtResource("4_grvs3")]
+[node name="target6" parent="Pizza" unique_id=1051928753 instance=ExtResource("4_grvs3")]
 position = Vector2(-28, 61)
 
-[node name="target7" parent="TextureRect2" unique_id=1812935559 instance=ExtResource("4_grvs3")]
+[node name="target7" parent="Pizza" unique_id=1812935559 instance=ExtResource("4_grvs3")]
 position = Vector2(-1, 72)
 
-[node name="target8" parent="TextureRect2" unique_id=1326111915 instance=ExtResource("4_grvs3")]
+[node name="target8" parent="Pizza" unique_id=1326111915 instance=ExtResource("4_grvs3")]
 position = Vector2(28, 60)
 
-[node name="target9" parent="TextureRect2" unique_id=1593204640 instance=ExtResource("4_grvs3")]
+[node name="target9" parent="Pizza" unique_id=1593204640 instance=ExtResource("4_grvs3")]
 position = Vector2(54, 34)
 
-[node name="target10" parent="TextureRect2" unique_id=553319288 instance=ExtResource("4_grvs3")]
+[node name="target10" parent="Pizza" unique_id=553319288 instance=ExtResource("4_grvs3")]
 position = Vector2(69, 8)
 
-[node name="target11" parent="TextureRect2" unique_id=672966196 instance=ExtResource("4_grvs3")]
+[node name="target11" parent="Pizza" unique_id=672966196 instance=ExtResource("4_grvs3")]
 position = Vector2(49, -21)
 
-[node name="traget12" parent="TextureRect2" unique_id=1097715840 instance=ExtResource("4_grvs3")]
+[node name="traget12" parent="Pizza" unique_id=1097715840 instance=ExtResource("4_grvs3")]
 position = Vector2(26, -47)
 
-[node name="target13" parent="TextureRect2" unique_id=1544435057 instance=ExtResource("4_grvs3")]
+[node name="target13" parent="Pizza" unique_id=1544435057 instance=ExtResource("4_grvs3")]
 position = Vector2(-15, -13)
 
-[node name="target14" parent="TextureRect2" unique_id=855852030 instance=ExtResource("4_grvs3")]
+[node name="target14" parent="Pizza" unique_id=855852030 instance=ExtResource("4_grvs3")]
 position = Vector2(18, -13)
 
-[node name="target15" parent="TextureRect2" unique_id=1414668058 instance=ExtResource("4_grvs3")]
+[node name="target15" parent="Pizza" unique_id=1414668058 instance=ExtResource("4_grvs3")]
 position = Vector2(-14, 22)
 
-[node name="target16" parent="TextureRect2" unique_id=1254112582 instance=ExtResource("4_grvs3")]
+[node name="target16" parent="Pizza" unique_id=1254112582 instance=ExtResource("4_grvs3")]
 position = Vector2(18, 22)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1793182279]
+[node name="MushroomBowl" type="StaticBody2D" parent="." unique_id=1793182279]
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1819423388]
+[node name="Sprite2D" type="Sprite2D" parent="MushroomBowl" unique_id=1819423388]
 position = Vector2(486.6263, 137.51445)
 scale = Vector2(0.12534043, 0.1283551)
 texture = ExtResource("5_babfk")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=897475050]
+[node name="MushroomBowlColl" type="CollisionShape2D" parent="MushroomBowl" unique_id=2049280870]
+position = Vector2(487, 137)
+shape = SubResource("CircleShape2D_u87gu")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1815017248]
+[node name="CheeseBowl" type="StaticBody2D" parent="." unique_id=897475050]
+
+[node name="Sprite2D" type="Sprite2D" parent="CheeseBowl" unique_id=1815017248]
 position = Vector2(588.99994, 136)
 scale = Vector2(0.12489682, 0.1337386)
 texture = ExtResource("6_gu08n")
 
-[node name="Sprite2D" type="StaticBody2D" parent="." unique_id=1331939917]
+[node name="CheeseBowlColl" type="CollisionShape2D" parent="CheeseBowl" unique_id=146813067]
+position = Vector2(589, 138)
+shape = SubResource("CircleShape2D_l1bmb")
 
-[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=1247301377]
+[node name="PeperoniBowl" type="Area2D" parent="." unique_id=527734085]
+
+[node name="Sprite2D" type="Sprite2D" parent="PeperoniBowl" unique_id=1247301377]
 position = Vector2(490.60886, 236.30757)
 scale = Vector2(0.12875631, 0.13299029)
 texture = ExtResource("7_6n5qu")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=961394350]
+[node name="PeproniBowlColl" type="CollisionShape2D" parent="PeperoniBowl" unique_id=196112716]
+position = Vector2(489, 235)
+shape = SubResource("CircleShape2D_70imb")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=2017103341]
-position = Vector2(591.18726, 236.63387)
+[node name="MarshmallowBowl" type="Area2D" parent="." unique_id=1749446750]
+position = Vector2(20, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="MarshmallowBowl" unique_id=2017103341]
+position = Vector2(571.2445, 225.36613)
 scale = Vector2(0.12655798, 0.13035735)
 texture = ExtResource("8_r4xer")
+
+[node name="MarshmallowBowlColl" type="CollisionShape2D" parent="MarshmallowBowl" unique_id=1904544559]
+position = Vector2(571, 226)
+shape = SubResource("CircleShape2D_qayr8")
+
+[node name="Mushroom" type="Area2D" parent="." unique_id=620457294]
+position = Vector2(777, 196)
+
+[node name="Sprite2D" type="Sprite2D" parent="Mushroom" unique_id=841586031]
+position = Vector2(-6.556511e-06, -2.026558e-06)
+scale = Vector2(0.09885803, 0.095657185)
+texture = ExtResource("9_b603r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mushroom" unique_id=413573772]
+shape = SubResource("RectangleShape2D_b603r")
+
+[node name="Cheese" type="Area2D" parent="." unique_id=23977243]
+position = Vector2(828, 227)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cheese" unique_id=533552413]
+position = Vector2(1, 0)
+scale = Vector2(0.11986286, 0.11986286)
+texture = ExtResource("10_hb81b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cheese" unique_id=1612500801]
+shape = SubResource("RectangleShape2D_hb81b")
+
+[node name="Peperoni" type="Area2D" parent="." unique_id=756071323]
+position = Vector2(775, 267)
+
+[node name="Sprite2D" type="Sprite2D" parent="Peperoni" unique_id=1618932518]
+position = Vector2(-1.999939, -1.9999695)
+scale = Vector2(0.1373874, 0.1373874)
+texture = ExtResource("11_dsqx2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Peperoni" unique_id=636397498]
+shape = SubResource("RectangleShape2D_dsqx2")
+
+[node name="Marshmallow" type="Area2D" parent="." unique_id=1091477856]
+position = Vector2(836, 280)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marshmallow" unique_id=274821334]
+position = Vector2(-0.5, -1)
+scale = Vector2(0.12162146, 0.121621475)
+texture = ExtResource("12_2p8fd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Marshmallow" unique_id=902477393]
+shape = SubResource("RectangleShape2D_27705")
