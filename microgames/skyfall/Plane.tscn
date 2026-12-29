@@ -11,10 +11,20 @@
 [ext_resource type="Texture2D" uid="uid://bq3pj54ntgb8w" path="res://microgames/skyfall/assets/basic/tile_star.svg" id="6_mjuej"]
 [ext_resource type="Texture2D" uid="uid://b1ncd8lhyied2" path="res://microgames/skyfall/assets/basic/tile_spiral.svg" id="8_7afi6"]
 [ext_resource type="Texture2D" uid="uid://n7848inpig3p" path="res://microgames/skyfall/assets/basic/tile_triangle.svg" id="10_ln7f8"]
+[ext_resource type="Texture2D" uid="uid://cmxre7r2wd2st" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_adam.svg" id="11_68cn3"]
+[ext_resource type="Texture2D" uid="uid://dnqc0i046cmi3" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_barbara.svg" id="12_tsdb8"]
+[ext_resource type="Texture2D" uid="uid://bnrsxnwc78xxw" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_bep.svg" id="13_lpug8"]
+[ext_resource type="Texture2D" uid="uid://dlkiivu31ryhp" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_bip.svg" id="14_fintt"]
+[ext_resource type="Texture2D" uid="uid://b4e2jhg302f01" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_blahaj.svg" id="15_jshsw"]
+[ext_resource type="Texture2D" uid="uid://hwqi2bqdnsui" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_chaos.svg" id="16_ekouk"]
+[ext_resource type="Texture2D" uid="uid://b2t1b1uht0i1f" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_logo.svg" id="17_ly5cp"]
+[ext_resource type="Texture2D" uid="uid://cnctop3sa03ac" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_luckycat.svg" id="18_skhjh"]
+[ext_resource type="Texture2D" uid="uid://c2kgoemfuc3x5" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_mona.svg" id="19_18y6c"]
 
 [node name="Plane" type="Node3D" unique_id=1015287213]
 script = ExtResource("1_lqglt")
-tileset = Array[Texture2D]([ExtResource("2_mc724"), ExtResource("3_mjuej"), ExtResource("3_iojmj"), ExtResource("5_r3s3g"), ExtResource("4_aawwt"), ExtResource("5_hvyoe"), ExtResource("8_7afi6"), ExtResource("6_mjuej"), ExtResource("10_ln7f8")])
+tileset_basic = Array[Texture2D]([ExtResource("2_mc724"), ExtResource("3_mjuej"), ExtResource("3_iojmj"), ExtResource("5_r3s3g"), ExtResource("4_aawwt"), ExtResource("5_hvyoe"), ExtResource("8_7afi6"), ExtResource("6_mjuej"), ExtResource("10_ln7f8")])
+tileset_40c3 = Array[Texture2D]([ExtResource("11_68cn3"), ExtResource("12_tsdb8"), ExtResource("13_lpug8"), ExtResource("14_fintt"), ExtResource("15_jshsw"), ExtResource("16_ekouk"), ExtResource("17_ly5cp"), ExtResource("18_skhjh"), ExtResource("19_18y6c")])
 
 [node name="Top" type="Sprite3D" parent="." unique_id=1761316080]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -2.5)

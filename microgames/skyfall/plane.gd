@@ -1,7 +1,8 @@
 extends Node3D
 
 @export var correct_tile = 0
-@export var tileset: Array[Texture2D]
+@export var tileset_basic: Array[Texture2D]
+@export var tileset_40c3: Array[Texture2D]
 
 var tiles: Array[Node]
 
@@ -11,6 +12,9 @@ func _ready() -> void:
 		$Left, $Center, $Right,
 		$TopLeft, $Top, $TopRight
 	]
+	
+	var tilesets = [tileset_basic, tileset_40c3]
+	var tileset = tilesets[randi_range(0, len(tilesets) - 1)]
 	
 	var tileset_pool = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 	for i in range(len(tiles)):
