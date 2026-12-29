@@ -2,22 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlxhbwxvksou"
-path.s3tc="res://.godot/imported/blub-mate.png-253c581cc1554c5eb0ccb965ff70473d.s3tc.ctex"
-path.etc2="res://.godot/imported/blub-mate.png-253c581cc1554c5eb0ccb965ff70473d.etc2.ctex"
+uid="uid://b2qw2rfeq4uei"
+path="res://.godot/imported/rocket-thrust.png-21cef7fcd8ca43129942ee744dc41279.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/blub-mate.png"
-dest_files=["res://.godot/imported/blub-mate.png-253c581cc1554c5eb0ccb965ff70473d.s3tc.ctex", "res://.godot/imported/blub-mate.png-253c581cc1554c5eb0ccb965ff70473d.etc2.ctex"]
+source_file="res://microgames/rocket-land/assets/rocket-thrust.png"
+dest_files=["res://.godot/imported/rocket-thrust.png-21cef7fcd8ca43129942ee744dc41279.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -26,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -42,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

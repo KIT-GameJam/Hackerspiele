@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cvi7rjgor0mw"]
+
+[ext_resource type="Script" uid="uid://4v1oca6qippc" path="res://framework/intro.gd" id="1_intro"]
+[ext_resource type="Shader" uid="uid://coi6ld0q81fd3" path="res://framework/shaders/matrix_rain.gdshader" id="2_rain"]
+[ext_resource type="FontFile" uid="uid://cuoy0amwy2mxc" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="3_font"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+shader = ExtResource("2_rain")
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font = ExtResource("3_font")
+font_size = 48
+font_color = Color(0.4, 0.9, 0.35, 1)
+shadow_size = 6
+shadow_color = Color(0.258552, 0.668512, 0.157625, 0.35)
+shadow_offset = Vector2(0, 0)
+
+[node name="Intro" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_intro")
+
+[node name="Rain" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_rain")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Text" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "KIT GameJam presents"
+label_settings = SubResource("LabelSettings_text")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GlyphSheet" type="SubViewport" parent="."]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 96)
+render_target_update_mode = 1
+
+[node name="Canvas" type="Control" parent="GlyphSheet"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

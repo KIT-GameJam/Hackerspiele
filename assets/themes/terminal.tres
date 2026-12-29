@@ -48,7 +48,25 @@ corner_detail = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b1xst"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active"]
+bg_color = Color(0.258552, 0.668512, 0.157625, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active_focus"]
+bg_color = Color(0.55, 1, 0.4, 1)
+
 [resource]
+ActiveButton/base_type = &"Button"
+ActiveButton/colors/font_color = Color(0, 0, 0, 1)
+ActiveButton/colors/font_focus_color = Color(0, 0, 0, 1)
+ActiveButton/colors/font_hover_color = Color(0, 0, 0, 1)
+ActiveButton/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+ActiveButton/colors/font_pressed_color = Color(0, 0, 0, 1)
+ActiveButton/font_sizes/font_size = 32
+ActiveButton/fonts/font = ExtResource("1_o7w8q")
+ActiveButton/styles/focus = SubResource("StyleBoxFlat_active_focus")
+ActiveButton/styles/hover = SubResource("StyleBoxFlat_active_focus")
+ActiveButton/styles/normal = SubResource("StyleBoxFlat_active")
+ActiveButton/styles/pressed = SubResource("StyleBoxFlat_active_focus")
 Button/styles/focus = SubResource("StyleBoxFlat_gnsgt")
 Button/styles/hover = SubResource("StyleBoxFlat_nkonk")
 Button/styles/normal = SubResource("StyleBoxFlat_2g1ym")

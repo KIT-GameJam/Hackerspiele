@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://s8oupaio4foe"]
+
+[ext_resource type="Script" uid="uid://c2p6jt36hyj6a" path="res://microgames/penguin-game/entities/ice.gd" id="1_366ch"]
+[ext_resource type="Texture2D" uid="uid://c23dderm13bvt" path="res://microgames/penguin-game/assets/ice_thin.png" id="2_74s4p"]
+[ext_resource type="Texture2D" uid="uid://bilbk5v0871hx" path="res://microgames/penguin-game/assets/ice_thick.png" id="3_4pfry"]
+
+[node name="IceFloe" type="Node2D" unique_id=876500477]
+script = ExtResource("1_366ch")
+
+[node name="Broken" type="Sprite2D" parent="." unique_id=1188818251]
+visible = false
+texture = ExtResource("2_74s4p")
+
+[node name="Thick" type="Sprite2D" parent="." unique_id=137018994]
+visible = false
+texture = ExtResource("3_4pfry")

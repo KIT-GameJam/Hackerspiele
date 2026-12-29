@@ -33,7 +33,6 @@ var latest_digit: Game2048_Digit;
 
 func _ready() -> void:
 	base = randi_range(2, 5)
-	var wins = storage.get("2048_Wins", 0)
 	max_exponent += wins
 
 	for x in range(grid_size.x):
@@ -141,6 +140,4 @@ func _on_digit_collision(digit_a: Game2048_Digit, digit_b: Game2048_Digit) -> vo
 
 	if (digit_a.exponent == max_exponent):
 		print("YOU WON!")
-		var wins = storage.get("2048_Wins", 0)
-		storage.set("2048_Wins", wins + 1)
 		finished.emit(Result.Win)

@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cik2mxijuaw6"]
+
+[ext_resource type="Script" uid="uid://creryclqc0t1i" path="res://framework/mate_bottle.gd" id="script"]
+[ext_resource type="ArrayMesh" uid="uid://bwgb4s1l7gw8k" path="res://framework/models/mate_bottle_glass.res" id="glass_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://bccqdftmjxeyp" path="res://framework/models/mate_bottle_cap.res" id="cap_mesh"]
+[ext_resource type="ArrayMesh" uid="uid://den8asckjxplh" path="res://framework/models/mate_bottle_drink.res" id="drink_mesh"]
+[ext_resource type="Shader" uid="uid://cyiroad02161p" path="res://framework/shaders/bottle_glass.gdshader" id="glass_shader"]
+[ext_resource type="Shader" uid="uid://bgrw34ag4xr7n" path="res://framework/shaders/bottle_label.gdshader" id="label_shader"]
+[ext_resource type="Shader" uid="uid://du13tat2mohqx" path="res://framework/shaders/bottle_liquid.gdshader" id="drink_shader"]
+[ext_resource type="Shader" uid="uid://ccobjb8py72lr" path="res://framework/shaders/bottle_bubble.gdshader" id="bubble_shader"]
+[ext_resource type="Texture2D" uid="uid://do6kuj4sii76x" path="res://framework/models/mate_sticker_top.png" id="sticker_top"]
+[ext_resource type="Texture2D" uid="uid://e8oglmr30qdd" path="res://framework/models/mate_sticker_base.png" id="sticker_base"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sticker_base"]
+render_priority = 0
+shader = ExtResource("label_shader")
+shader_parameter/label_texture = ExtResource("sticker_base")
+shader_parameter/label_angle = 135.0
+shader_parameter/label_width = 114.0
+shader_parameter/label_center = -0.3
+shader_parameter/label_height = 0.842
+shader_parameter/offset = 0.008
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sticker_top"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_sticker_base")
+shader = ExtResource("label_shader")
+shader_parameter/label_texture = ExtResource("sticker_top")
+shader_parameter/label_angle = 135.0
+shader_parameter/label_width = 108.0
+shader_parameter/label_center = 0.95
+shader_parameter/label_height = 0.506
+shader_parameter/offset = 0.008
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glass"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_sticker_top")
+shader = ExtResource("glass_shader")
+shader_parameter/tint = Color(0.61283976, 0.5805985, 0.566673, 1)
+shader_parameter/center_opacity = 0.45200002147
+shader_parameter/edge_opacity = 0.3390000161025
+shader_parameter/edge_power = 2.5
+shader_parameter/edge_glow = 1.7
+shader_parameter/highlight_sharpness = 220.0
+shader_parameter/highlight_strength = 30.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cap"]
+albedo_color = Color(0.09, 0.16, 0.7, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drink"]
+render_priority = -2
+shader = ExtResource("drink_shader")
+shader_parameter/liquid_color = Color(1, 0.7564532, 0.2940325, 1)
+shader_parameter/density = 0.95
+shader_parameter/refractive_index = 1.33
+shader_parameter/background_distance = 1.635
+shader_parameter/background_gain = 2.56
+shader_parameter/background_desaturation = 0.6550000311125
+shader_parameter/edge_darkening = 0.742000035245
+shader_parameter/glow = 0.12
+shader_parameter/caustic_strength = 1.6
+shader_parameter/caustic_sharpness = 6.0
+shader_parameter/radius = 0.3755
+shader_parameter/bottom_height = -0.363
+shader_parameter/surface_height = 1.005
+shader_parameter/meniscus_height = 0.018
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shadow"]
+top_radius = 0.37
+bottom_radius = 0.37
+height = 1.36
+radial_segments = 24
+rings = 1
+
+[sub_resource type="Curve" id="Curve_bubble"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.95, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bubble"]
+curve = SubResource("Curve_bubble")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bubble"]
+emission_shape_offset = Vector3(0, -0.32, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.33
+emission_ring_inner_radius = 0.0
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.52
+initial_velocity_max = 0.65
+gravity = Vector3(0, 0, 0)
+scale_min = 0.35
+scale_curve = SubResource("CurveTexture_bubble")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bubble"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("bubble_shader")
+
+[sub_resource type="QuadMesh" id="QuadMesh_bubble"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_bubble")
+size = Vector2(0.03, 0.03)
+
+[node name="MateBottle" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09448412, 0, 0, 0, 0.23548704, 0, 0, 0, 0.09448412, 0, 0, 0)
+layers = 3
+cast_shadow = 0
+mesh = ExtResource("glass_mesh")
+surface_material_override/0 = SubResource("ShaderMaterial_glass")
+
+[node name="Cap" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(9.818773, 0, 0, 0, 3.939572, 0, 0, 0, 9.818773, 0, 2.0717678, 0)
+layers = 5
+mesh = ExtResource("cap_mesh")
+surface_material_override/0 = SubResource("StandardMaterial3D_cap")
+
+[node name="Drink" type="MeshInstance3D" parent="Glass"]
+transform = Transform3D(2.3891535, 0, 0, 0, 0.9585966, 0, 0, 0, 2.3891535, 0, -0.5488867, 0)
+layers = 2
+mesh = ExtResource("drink_mesh")
+surface_material_override/0 = SubResource("ShaderMaterial_drink")
+
+[node name="Shadow" type="MeshInstance3D" parent="Glass/Drink"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.318, 0)
+cast_shadow = 3
+mesh = SubResource("CylinderMesh_shadow")
+
+[node name="Bubbles" type="GPUParticles3D" parent="Glass/Drink"]
+layers = 8
+cast_shadow = 0
+amount = 160
+lifetime = 2.0
+preprocess = 2.0
+visibility_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 1.45, 0.8)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_bubble")
+draw_pass_1 = SubResource("QuadMesh_bubble")

@@ -10,3 +10,11 @@
 .DS_Store
 
 out/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# BlenderKit downloads next to desk.blend
+framework/models/assets/*
+!framework/models/assets/.gdignore

@@ -1,6 +1,12 @@
 extends Node2D
 class_name GameManager
 
+enum Mode { EVENT, SINGLE, CUSTOM }
+
+const DIFFICULTIES: Array[String] = ["Easy", "Medium", "Hard", "Extreme"]
+## The time is reduced as if this many microgames were already played.
+const DIFFICULTY_PLAYED_GAMES: Array[int] = [0, 5, 10, 20]
+
 @export var max_lifes := 3
 ## A value >= 1.0 that is used as the base of a power that calculates the time reduction for micro games.
 @export var time_falloff_base := 1.1
@@ -12,8 +18,15 @@ var played_games: int
 var lifes: int
 var in_game := false
 var in_switch_state := false
-var game_idx_shuffle: Array[int] = []
 var gpn_version: MicroGames.GpnVersion = MicroGames.GpnVersion.C3_40
+
+var mode := Mode.EVENT
+var difficulty := 0
+## The event of the current run.
+var run_version := gpn_version
+var games: Array[PackedScene] = []
+var upcoming_games: Array[PackedScene] = []
+var current_scene: PackedScene
 @onready var timer: Timer = $MicrogameSlot/Timer
 @onready var timer_progress: TextureProgressBar = $CanvasLayer/Panel/HBoxContainer/TimerProgress
 @onready var switch_game_timer: Timer = $MicrogameSlot/SwitchGameTimer
@@ -30,15 +43,11 @@ var hearts: Array[TextureRect] = []
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var beep_sound: AudioStreamPlayer = $BeepSound
 
-var game_storage: Array[Dictionary] = []
-var single_game: int = -1
+var game_storage: Dictionary[PackedScene, Dictionary] = {}
+var game_wins: Dictionary[PackedScene, int] = {}
 
 func _ready() -> void:
 	show_title_screen()
-
-	for scenes in MicroGames.scenes.values():
-		for _scene in scenes:
-			game_storage.append({})
 
 func _process(_delta: float) -> void:
 	if current_game:
@@ -52,12 +61,6 @@ func _process(_delta: float) -> void:
 			unpause()
 		else:
 			pause()
-
-func get_scene_list() -> Array[PackedScene]:
-	# because gdscript typing is shit, you cannot just directly return the array
-	var res: Array[PackedScene]
-	res.assign(MicroGames.scenes[gpn_version])
-	return res
 
 func show_title_screen() -> void:
 	canvas_layer.hide()
@@ -74,6 +77,10 @@ func pause() -> void:
 		# pausing is only allowed in microgames and switch screen
 		return
 	in_game = false
+	if mode == Mode.SINGLE:
+		game_over(false)
+		title_screen.show_micro_game_select(current_scene)
+		return
 	if current_game:
 		microgame_slot.process_mode = Node.PROCESS_MODE_DISABLED
 		microgame_slot.remove_child(current_game)
@@ -94,12 +101,13 @@ func unpause() -> void:
 	title_screen.unpause()
 	in_game = true
 
-func start(game_idx: int = -1) -> void:
-	single_game = game_idx
-	if single_game == -1:
-		lifes = max_lifes
-	else:
-		lifes = 1
+func start(new_mode: Mode, new_games: Array[PackedScene], new_difficulty := 0) -> void:
+	mode = new_mode
+	games = new_games
+	difficulty = new_difficulty
+	run_version = gpn_version
+	upcoming_games.clear()
+	lifes = 1 if mode == Mode.SINGLE else max_lifes
 	won_games = 0
 	played_games = 0
 	update_life_count()
@@ -109,16 +117,14 @@ func start(game_idx: int = -1) -> void:
 func load_game() -> void:
 	if current_game:
 		return
-	var idx := single_game
-	var scenes := get_scene_list()
-	if idx == -1:
-		if game_idx_shuffle.is_empty():
-			game_idx_shuffle.append_array(range(0, scenes.size()))
-			game_idx_shuffle.shuffle()
-		idx = game_idx_shuffle.pop_front()
-	current_game = scenes[idx].instantiate()
-	print("starting game: ", scenes[idx].get_state().get_path())
-	current_game.storage = game_storage[idx]
+	if upcoming_games.is_empty():
+		upcoming_games = games.duplicate()
+		upcoming_games.shuffle()
+	current_scene = upcoming_games.pop_front()
+	current_game = current_scene.instantiate()
+	print("starting game: ", current_scene.resource_path)
+	current_game.storage = game_storage.get_or_add(current_scene, {})
+	current_game.wins = game_wins.get(current_scene, 0) + difficulty
 
 func next_game(was_successfull: bool) -> void:
 	if current_game:
@@ -126,12 +132,12 @@ func next_game(was_successfull: bool) -> void:
 	in_switch_state = true
 	show_title_screen()
 	title_screen.add_bottle()
-	switch_game_timer.start()
+	switch_game_timer.start(title_screen.result_screen.get_duration())
 	title_screen.switch_game_screen(was_successfull)
 	load_game() # preload next game
 
 func start_game() -> void:
-	if not get_scene_list():
+	if not games:
 		title_screen.clear_terminal()
 		title_screen.push_str("There are no games yet :(\n")
 		title_screen.return_to_title_screen_button()
@@ -141,7 +147,8 @@ func start_game() -> void:
 	load_game() # load next game, if there isn't one already
 	current_game.finished.connect(game_finished)
 	current_game.timer = timer
-	var factor: float = pow(time_falloff_base, -played_games) * (1.0 - time_falloff_converge) + time_falloff_converge
+	var time_level := played_games + DIFFICULTY_PLAYED_GAMES[difficulty]
+	var factor: float = pow(time_falloff_base, -time_level) * (1.0 - time_falloff_converge) + time_falloff_converge
 	timer.wait_time = current_game.time * ((2.0 - factor) if current_game.survival else factor)
 	timer.timeout.connect(handle_timeout)
 	in_game = true
@@ -154,10 +161,17 @@ func handle_timeout() -> void:
 	if current_game:
 		game_finished(current_game.on_timeout())
 
+func clear_game_storage() -> void:
+	game_storage.clear()
+	game_wins.clear()
+
 func game_over(use_scoreboard: bool = true) -> void:
+	# some microgames still send a result while they are removed
+	in_game = false
+	clear_game_storage()
+
 	if current_game != null:
 		microgame_slot.remove_child.call_deferred(current_game)
-		current_game.storage.clear()
 		current_game.queue_free()
 		current_game = null
 
@@ -178,9 +192,9 @@ func game_finished(result: MicroGame.Result) -> void:
 		return
 	timer.stop()
 	timer.timeout.disconnect(handle_timeout)
-	if single_game != -1:
+	if mode == Mode.SINGLE:
 		game_over(false)
-		title_screen.show_micro_game_select(single_game)
+		title_screen.show_single_game_result(result == MicroGame.Result.Win, current_scene)
 		return
 	var was_successfull := false
 	played_games += 1
@@ -193,6 +207,7 @@ func game_finished(result: MicroGame.Result) -> void:
 				return
 		MicroGame.Result.Win:
 			won_games += 1
+			game_wins[current_scene] = game_wins.get(current_scene, 0) + 1
 			was_successfull = true
 	next_game(was_successfull)
 

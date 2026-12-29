@@ -1,0 +1,66 @@
+[gd_scene format=4 uid="uid://bmwj7qncbhj65"]
+
+[ext_resource type="Script" uid="uid://6m2oydg7iuyn" path="res://microgames/penguin-game/main.gd" id="1_wm727"]
+[ext_resource type="Texture2D" uid="uid://d267rd53gmbv" path="res://microgames/penguin-game/assets/penguin.png" id="2_44rik"]
+[ext_resource type="Texture2D" uid="uid://df8t0oriuas5u" path="res://microgames/penguin-game/assets/water.png" id="3_un7f2"]
+[ext_resource type="Texture2D" uid="uid://dexeke7s31y08" path="res://microgames/penguin-game/assets/snow.png" id="4_eivo2"]
+[ext_resource type="Texture2D" uid="uid://7uldtwq8dgph" path="res://microgames/penguin-game/assets/goal.png" id="7_fxbt1"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_44rik"]
+texture = ExtResource("3_un7f2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3wawv"]
+texture = ExtResource("4_eivo2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2tigk"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_44rik")
+sources/1 = SubResource("TileSetAtlasSource_3wawv")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ylg"]
+size = Vector2(20, 38)
+
+[node name="Main" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_wm727")
+
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=1083619459]
+tile_map_data = PackedByteArray("AAD8////AQAAAAAAAAD9////AQAAAAAAAAD+////AQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAACAAAAAQAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAD//wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD8//7/AAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAABAP7/AAAAAAAAAAACAP7/AAAAAAAAAAADAP7/AAAAAAAAAAADAP3/AAAAAAAAAAADAPz/AAAAAAAAAAACAPz/AAAAAAAAAAABAPz/AAAAAAAAAAAAAPz/AAAAAAAAAAD///z/AAAAAAAAAAD+//z/AAAAAAAAAAD9//z/AAAAAAAAAAD8//z/AAAAAAAAAAD8//3/AAAAAAAAAAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAD8//v/AQAAAAAAAAD9//v/AQAAAAAAAAD+//v/AQAAAAAAAAD///v/AQAAAAAAAAAAAPv/AQAAAAAAAAABAPv/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_2tigk")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1746999587]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=553439209]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_e7ylg")
+
+[node name="TextureRect" type="TextureRect" parent="CharacterBody2D" unique_id=197314251]
+offset_left = -19.0
+offset_top = -21.0
+offset_right = 21.0
+offset_bottom = 19.0
+texture = ExtResource("2_44rik")
+
+[node name="Goal" type="Node2D" parent="." unique_id=1976045548]
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=479745802]
+position = Vector2(-31, -146)
+texture = ExtResource("7_fxbt1")
+
+[node name="Goal2" type="Node2D" parent="." unique_id=204207732]
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal2" unique_id=1293589606]
+position = Vector2(3, -145)
+texture = ExtResource("7_fxbt1")
+
+[node name="Goal3" type="Node2D" parent="." unique_id=1564891233]
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal3" unique_id=1371525749]
+position = Vector2(35, -145)
+texture = ExtResource("7_fxbt1")

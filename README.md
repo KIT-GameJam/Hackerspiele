@@ -1,3 +1,5 @@
+<img src="assets/qr/HakerspieleQR.png" alt="QR-Code Häckerspiele" width="200">
+
 # Häckerspiele
 
 This is a [microgame](https://en.wikipedia.org/wiki/Minigame) collection developed with the [Godot Engine](https://godotengine.org/).
@@ -5,7 +7,7 @@ The microgames are made by participants in a [game jam](https://en.wikipedia.org
 - the [40C3](https://events.ccc.de/congress/2026), 
 - the [GPN24](https://entropia.de/GPN24/en) and
 - the [GPN23](https://entropia.de/GPN23/en).
-
+    
 ## Adding a new microgame
 
 To add a new micogame, follow these steps:
@@ -33,6 +35,12 @@ The `MicroGame` class provides the interface for a microgame.
 * `@export var time`
 
   The default time for your microgame. This time will get scaled down the more microgames you complete (currently to a maximum of 0.4). Since this is an export var, it should be changed in your main scene via the properties editor.
+* `@export var instruction`
+
+  A short text that tells the player what to do. If it is set, it blinks on the screen when your microgame starts. If it is empty (the default), nothing is shown.
 * `storage`
 
   A dictionary that is persistent per run (i.e. it will be reset when you're at the scoreboard). For example, it can be used to track how often your microgame was played in the current run.
+* `wins`
+
+  How often your microgame was already won in the current run. Use this to make it harder over time. It starts above 0 if the player selected a higher difficulty.
