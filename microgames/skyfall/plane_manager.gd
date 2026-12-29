@@ -6,17 +6,25 @@ var _planes: Array[Node]
 var _current_plane: int = 0
 var _difficulty: int = 0;
 
-func generate(time: float, difficulty: int) -> void:
+func generate(difficulty: int) -> void:
 	_difficulty = difficulty;
-	for i in range(int(time / 3)):
+	for i in range(2):
 		var plane = plane_scene.instantiate()
-		plane.position.y = -(i + 1) * 15
+		plane.position.y = -(i + (difficulty + 2) / 2) * 15
 		plane.correct_tile = randi_range(0, 8)
 		_planes.append(plane)
 		add_child(plane)
 
+func generate_new_plane() -> void:
+	var plane = plane_scene.instantiate()
+	plane.position.y = _planes[-1].position.y - 15
+	plane.correct_tile = randi_range(0, 8)
+	_planes.append(plane)
+	add_child(plane)
+
 func next_plane() -> bool:
 	_current_plane += 1
+	generate_new_plane()
 	return _current_plane >= len(_planes)
 
 func get_current_correct_tile_texture() -> Texture2D:
@@ -52,7 +60,7 @@ func get_previous_plane_height() -> float:
 func _process(delta: float) -> void:
 	for plane in _planes:
 		var speed_difficulty = _current_plane + self._difficulty;
-		var speed = (1.0 - 1.0 / (2 + 2 * _difficulty * _difficulty * _difficulty)) * max(min(max(min(5.0 + speed_difficulty * 1,5, 10.0), 4 * sqrt(2 * speed_difficulty)), 16), 11.0 + speed_difficulty)
+		var speed = (1.0 - 1.0 / (2 + 2 * _difficulty * _difficulty)) * max(min(max(min(5.0 + speed_difficulty * 1,5, 10.0), 4 * sqrt(2 * speed_difficulty)), 16), 11.0 + speed_difficulty)
 		if Input.is_action_pressed("submit"):
 			speed *= 2.0
 			

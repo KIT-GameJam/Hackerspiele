@@ -5,10 +5,11 @@ var in_camera_movement: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$PlaneManager.generate(time, self.wins
-	
-	)
+	$PlaneManager.generate(self.wins)
 	correct_tile_indicator.texture = $PlaneManager.get_current_correct_tile_texture()
+	
+func on_timeout() -> Result:
+	return Result.Win
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

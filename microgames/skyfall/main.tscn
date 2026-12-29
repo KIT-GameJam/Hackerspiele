@@ -62,8 +62,9 @@ orientation = 0
 [node name="Main" type="Node3D" unique_id=485938916 node_paths=PackedStringArray("correct_tile_indicator")]
 script = ExtResource("1_l0ijf")
 correct_tile_indicator = NodePath("UserInterface/CorrectTileIndicator")
-time = 20.0
+time = 10.0
 survival = true
+instruction = "Go through the correct tile!"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1292461779]
 environment = SubResource("Environment_8ddt1")
