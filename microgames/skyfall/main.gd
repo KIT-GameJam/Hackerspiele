@@ -33,3 +33,4 @@ func _process(delta: float) -> void:
 		var current_correct_tile_texture = $PlaneManager.get_current_correct_tile_texture()
 		if current_correct_tile_texture != null:
 			correct_tile_indicator.texture = current_correct_tile_texture
+		$PlanePassedSfxPlayer.play()

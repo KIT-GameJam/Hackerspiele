@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://krnrwj8y2t6x" path="res://microgames/skyfall/plane_manager.gd" id="3_aem0f"]
 [ext_resource type="PackedScene" uid="uid://cub0ffj8bxw8s" path="res://microgames/skyfall/Plane.tscn" id="3_odl2t"]
 [ext_resource type="PackedScene" uid="uid://cgxmqjwslxsy2" path="res://microgames/skyfall/player.tscn" id="4_odl2t"]
+[ext_resource type="AudioStream" uid="uid://dfl3phkf3a723" path="res://microgames/skyfall/assets/audio/plane_passed.wav" id="7_n4xh1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n4xh1"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -114,3 +115,6 @@ light_energy = 9.81
 area_range = 4096.0
 area_attenuation = 1.25
 area_size = Vector2(10, 10)
+
+[node name="PlanePassedSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1456005206]
+stream = ExtResource("7_n4xh1")
