@@ -44,8 +44,8 @@ func spawn_at(xdst: float, is_ltr: bool) -> void:
 	if is_ltr:
 		stopend = startend
 		startend = -train_padding
-	position = Vector2(startend, 543.0 - gleis * 412.0)
-	scale = Vector2(0.4, 0.4)
+	position = Vector2(startend, 510.0 - gleis * 412.0)
+	scale = Vector2(0.65, 0.65)
 	var tween := create_tween()
 	tween.tween_property(self, "position:x", xdst, 1.0).set_trans(Tween.TRANS_EXPO)
 	tween.tween_callback(open_doors)
@@ -62,7 +62,7 @@ func for_each_door(tween, f):
 func open_doors() -> void:
 	var tween := create_tween()
 	for_each_door(tween, func(door): return door.open_doors())
-	tween.tween_interval(1.0)
+	tween.tween_interval(2.0)
 	tween.tween_callback(close_doors)
 
 func close_doors() -> void:

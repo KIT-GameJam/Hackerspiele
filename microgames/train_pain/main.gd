@@ -70,7 +70,7 @@ static func name_from_namevec(arr: Array[int]) -> String:
 func _ready() -> void:
 	expected_namevec = new_namevec()
 	expected_name = name_from_namevec(expected_namevec)
-	$Label.text = "Travel to " + expected_name
+	$Sign/Label.text = "Travel to " + expected_name
 	delay = randi_range(0, 4)
 	for i in range(2):
 		spawn_train(i)
@@ -82,7 +82,8 @@ func spawn_train(gleis: int) -> void:
 	train.gleis = gleis
 	train.respawner = self
 	train.build_train(2 if is_large else 1)
-	var xdest := randf_range(650.0 if gleis == 0 else 400.0, 1250.0)
+	train.scale.x = 20.0
+	var xdest := randf_range(650.0 if gleis == 0 else 500.0, 1250.0)
 	var bname: String
 	if delay == 0:
 		bname = expected_name
