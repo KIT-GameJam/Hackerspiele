@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="32.264584mm"
+   height="32.264576mm"
+   viewBox="0 0 32.264584 32.264576"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1"><style
+       id="style1">
+      .st0 {
+        fill: #dfeed5;
+      }
+
+      .st1 {
+        fill: #031202;
+      }
+
+      .st2 {
+        fill: #75b54b;
+      }
+    </style><style
+       id="style1-7">
+      .st0 {
+        fill: #dfeed5;
+      }
+
+      .st1 {
+        fill: #031202;
+      }
+    </style><style
+       id="style1-3">
+      .st0 {
+        fill: #dfeed5;
+      }
+
+      .st1 {
+        fill: #031202;
+      }
+
+      .st2 {
+        fill: #75b54b;
+      }
+    </style></defs><g
+     id="layer1"
+     transform="translate(-75.543916,-125.80716)"><rect
+       style="fill:#999fcd;stroke:#031202;stroke-width:0.264583"
+       id="rect1"
+       width="32"
+       height="32"
+       x="75.676208"
+       y="125.93946" /><g
+       id="g6"
+       transform="matrix(0.26458333,0,0,0.26458333,79.571521,129.83477)"><g
+         id="g1"><circle
+           class="st1"
+           cx="45.799999"
+           cy="45.799999"
+           r="43.799999"
+           id="circle1" /><path
+           class="st2"
+           d="M 45.8,91.5 C 20.5,91.5 0,71 0,45.8 0,20.6 20.5,0 45.8,0 71.1,0 91.5,20.5 91.5,45.8 91.5,71.1 71,91.5 45.8,91.5 Z M 45.8,4 C 22.7,4 4,22.7 4,45.8 4,68.9 22.7,87.5 45.8,87.5 68.9,87.5 87.5,68.8 87.5,45.7 87.5,22.6 68.8,4 45.8,4 Z"
+           id="path1" /></g><circle
+         class="st0"
+         cx="61.700001"
+         cy="54.400002"
+         r="14.3"
+         id="circle2" /><g
+         id="g3"><circle
+           class="st1"
+           cx="61.700001"
+           cy="54.400002"
+           r="9.6000004"
+           id="circle3" /><path
+           class="st1"
+           d="M 61.7,64 C 56.3,64 52,59.7 52,54.4 c 0,-5.3 4.3,-9.7 9.7,-9.7 5.4,0 9.6,4.3 9.6,9.7 0,5.4 -4.3,9.6 -9.6,9.6 z m 0,-19.1 c -5.3,0 -9.5,4.2 -9.5,9.5 0,5.3 4.2,9.5 9.5,9.5 5.3,0 9.5,-4.3 9.5,-9.5 0,-5.2 -4.3,-9.5 -9.5,-9.5 z"
+           id="path3" /></g><circle
+         class="st0"
+         cx="29.799999"
+         cy="37.099998"
+         r="14.3"
+         id="circle4" /><g
+         id="g5"><circle
+           class="st1"
+           cx="29.799999"
+           cy="37.099998"
+           r="9.6000004"
+           id="circle5" /><path
+           class="st1"
+           d="m 29.8,46.8 c -5.3,0 -9.6,-4.3 -9.6,-9.7 0,-5.4 4.3,-9.6 9.6,-9.6 5.3,0 9.7,4.3 9.7,9.6 0,5.3 -4.3,9.7 -9.7,9.7 z m 0,-19.2 c -5.2,0 -9.5,4.3 -9.5,9.5 0,5.2 4.3,9.5 9.5,9.5 5.2,0 9.5,-4.2 9.5,-9.5 0,-5.3 -4.2,-9.5 -9.5,-9.5 z"
+           id="path5" /></g></g></g></svg>
