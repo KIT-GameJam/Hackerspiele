@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="32.640327mm"
+   height="32.640327mm"
+   viewBox="0 0 32.640327 32.640328"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="tile_cross.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="tile_triangle.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="7.7648136"
+     inkscape:cx="54.412124"
+     inkscape:cy="63.684723"
+     inkscape:window-width="2240"
+     inkscape:window-height="1325"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="32.640327"
+       height="32.640327"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-75.009769,-63.881481)">
+    <rect
+       style="fill:#ff00ff;stroke:#000000;stroke-width:0.640328;stroke-dasharray:none"
+       id="rect1"
+       width="32"
+       height="32"
+       x="75.329933"
+       y="64.201645" />
+    <path
+       sodipodi:type="spiral"
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.91636;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="path3"
+       sodipodi:cx="28.848085"
+       sodipodi:cy="30.00716"
+       sodipodi:expansion="1.3"
+       sodipodi:revolution="3"
+       sodipodi:radius="20.916145"
+       sodipodi:argument="-16.646341"
+       sodipodi:t0="0.16"
+       d="m 29.785401,28.318625 c 1.566509,0.156819 2.300022,1.919892 1.974852,3.305095 -0.540292,2.3016 -3.164868,3.306164 -5.28281,2.654056 -3.094431,-0.952767 -4.397232,-4.545909 -3.367525,-7.455904 1.393613,-3.93841 6.036686,-5.559649 9.789634,-4.113265 4.827527,1.860524 6.784156,7.620746 4.888924,12.261413 -2.35116,5.757053 -9.286637,8.063987 -14.855146,5.692333 -6.723261,-2.863468 -9.393949,-11.02584 -6.521593,-17.558678 3.39571,-7.723146 12.831724,-10.769903 20.362443,-7.375053 8.754236,3.946412 12.188466,14.698958 8.251279,23.258686 -4.514321,9.814457 -16.623142,13.646807 -26.24097,9.149013 -0.792099,-0.370427 -1.560669,-0.791069 -2.299876,-1.258189"
+       transform="matrix(0.56492159,0,0,0.56492159,73.842104,62.022574)" />
+  </g>
+</svg>

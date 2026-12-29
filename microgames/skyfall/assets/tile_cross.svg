@@ -3,8 +3,8 @@
 
 <svg
    width="32.640327mm"
-   height="32.640324mm"
-   viewBox="0 0 32.640327 32.640324"
+   height="32.640327mm"
+   viewBox="0 0 32.640327 32.640328"
    version="1.1"
    id="svg1"
    sodipodi:docname="tile_cross.svg"
@@ -32,12 +32,21 @@
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="32.640327"
+       height="32.640327"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
   <defs
      id="defs1" />
   <g
      id="layer1"
-     transform="translate(-75.009769,-63.881482)">
+     transform="translate(-75.009769,-63.881481)">
     <rect
        style="fill:#c83737;stroke:#000000;stroke-width:0.640328;stroke-dasharray:none"
        id="rect1"
@@ -46,8 +55,8 @@
        x="75.329933"
        y="64.201645" />
     <path
-       style="fill:none;stroke:#000000;stroke-width:1.41337;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
-       d="M 78.449714,92.175443 103.73311,67.420065 m 0.0349,24.711607 -25.215244,-24.891677"
+       style="fill:none;stroke:#000000;stroke-width:2.513;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       d="M 78.670785,92.669369 103.95418,67.913991 m 0.0349,24.711607 -25.215243,-24.891677"
        id="path1"
        sodipodi:nodetypes="cccc" />
   </g>
