@@ -138,5 +138,10 @@ texture = ExtResource("3_st5a8")
 libraries/ = SubResource("AnimationLibrary_ik2yu")
 autoplay = &"wave"
 
+[node name="GraceTimer" type="Timer" parent="." unique_id=1745253959]
+wait_time = 0.8
+one_shot = true
+
 [connection signal="area_entered" from="DoorArea" to="." method="_on_door_area_area_entered"]
 [connection signal="area_exited" from="DoorArea" to="." method="_on_door_area_area_exited"]
+[connection signal="timeout" from="GraceTimer" to="." method="_on_grace_timer_timeout"]
