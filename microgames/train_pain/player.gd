@@ -1,8 +1,9 @@
 extends Node2D
 
-const ACCEL := 2000.0
-const SPEED := 600.0
-const DAMP := 3000.0
+const ACCEL := 2400.0
+const SPEED := 900.0
+const DAMP := 5000.0
+const SKEW := 0.4;
 var speed := 0.0
 var gleis := 0
 
@@ -23,9 +24,9 @@ func _physics_process(delta: float) -> void:
 		gleis = 0
 		position.x = 0.0
 	position.x = clamp(position.x, 0.0, end)
-	position.y = 590.0 if gleis == 0 else 175.0
+	position.y = 590.0 if gleis == 0 else 180.0
 	if gleis == 0 and position.x < STAIR_MARGIN:
 		position.y -= STAIR_MARGIN - position.x
-	var target_skew := axis * .22
-	var skew_p: float = pow(0.01, delta)
+	var target_skew := axis * SKEW
+	var skew_p: float = pow(0.004, delta)
 	skew = skew * skew_p + (1.0 - skew_p) * target_skew
