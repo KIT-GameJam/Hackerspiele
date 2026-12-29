@@ -4,8 +4,10 @@ extends Node
 
 var _planes: Array[Node]
 var _current_plane: int = 0
+var _difficulty: int = 0;
 
-func generate(time: float, difficulty: float) -> void:
+func generate(time: float, difficulty: int) -> void:
+	_difficulty = difficulty;
 	for i in range(int(time / 3)):
 		var plane = plane_scene.instantiate()
 		plane.position.y = -(i + 1) * 15
@@ -36,7 +38,7 @@ func get_current_correct_tile_position() -> Vector2:
 	return _planes[_current_plane].get_correct_tile_position()
 
 func get_current_plane_height() -> float:
-	if _current_plane >= len(_planes):
+	if _current_plane >= len(_planes):     
 		return -INF
 
 	return _planes[_current_plane].position.y
@@ -45,11 +47,12 @@ func get_previous_plane_height() -> float:
 	if _current_plane <= 0:
 		return INF
 
-	return _planes[_current_plane - 1].position.y
-
+	return _planes[_current_plane - 1].position.y   
+ 
 func _process(delta: float) -> void:
 	for plane in _planes:
-		var speed = max(min(max(min(5.0 + _current_plane * 1,5, 10.0), 4 * sqrt(2 * _current_plane)), 16), 11.0 + log(_current_plane))
+		var speed_difficulty = _current_plane + self._difficulty;
+		var speed = (1.0 - 1.0 / (2 + 2 * _difficulty * _difficulty * _difficulty)) * max(min(max(min(5.0 + speed_difficulty * 1,5, 10.0), 4 * sqrt(2 * speed_difficulty)), 16), 11.0 + speed_difficulty)
 		if Input.is_action_pressed("submit"):
 			speed *= 2.0
 			
