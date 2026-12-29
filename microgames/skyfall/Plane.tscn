@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://cub0ffj8bxw8s"]
 
-[ext_resource type="Texture2D" uid="uid://c7xxfnhi15yit" path="res://microgames/skyfall/assets/test_tile.svg" id="1_2ktvi"]
+[ext_resource type="Texture2D" uid="uid://cc51ral44povb" path="res://microgames/skyfall/assets/test_tile.svg" id="1_2ktvi"]
 [ext_resource type="Script" uid="uid://c1wes4pryhp1v" path="res://microgames/skyfall/plane.gd" id="1_lqglt"]
-[ext_resource type="Texture2D" uid="uid://de2kv6q5437r5" path="res://microgames/skyfall/assets/tile_circle.svg" id="2_mc724"]
-[ext_resource type="Texture2D" uid="uid://b0blxd1ej646v" path="res://microgames/skyfall/assets/tile_cross.svg" id="3_iojmj"]
-[ext_resource type="Texture2D" uid="uid://dh74apcyi5r2i" path="res://microgames/skyfall/assets/tile_moon.svg" id="4_aawwt"]
-[ext_resource type="Texture2D" uid="uid://bx5ms1qi2yi3l" path="res://microgames/skyfall/assets/tile_rect.svg" id="5_hvyoe"]
-[ext_resource type="Texture2D" uid="uid://bq3pj54ntgb8w" path="res://microgames/skyfall/assets/tile_star.svg" id="6_mjuej"]
+[ext_resource type="Texture2D" uid="uid://de2kv6q5437r5" path="res://microgames/skyfall/assets/basic/tile_circle.svg" id="2_mc724"]
+[ext_resource type="Texture2D" uid="uid://b0blxd1ej646v" path="res://microgames/skyfall/assets/basic/tile_cross.svg" id="3_iojmj"]
+[ext_resource type="Texture2D" uid="uid://5qomsrcmrv4w" path="res://microgames/skyfall/assets/basic/tile_cogwheel.svg" id="3_mjuej"]
+[ext_resource type="Texture2D" uid="uid://dh74apcyi5r2i" path="res://microgames/skyfall/assets/basic/tile_moon.svg" id="4_aawwt"]
+[ext_resource type="Texture2D" uid="uid://bx5ms1qi2yi3l" path="res://microgames/skyfall/assets/basic/tile_rect.svg" id="5_hvyoe"]
+[ext_resource type="Texture2D" uid="uid://bgm8nhrw75cof" path="res://microgames/skyfall/assets/basic/tile_hourglass.svg" id="5_r3s3g"]
+[ext_resource type="Texture2D" uid="uid://bq3pj54ntgb8w" path="res://microgames/skyfall/assets/basic/tile_star.svg" id="6_mjuej"]
+[ext_resource type="Texture2D" uid="uid://b1ncd8lhyied2" path="res://microgames/skyfall/assets/basic/tile_spiral.svg" id="8_7afi6"]
+[ext_resource type="Texture2D" uid="uid://n7848inpig3p" path="res://microgames/skyfall/assets/basic/tile_triangle.svg" id="10_ln7f8"]
 
 [node name="Plane" type="Node3D" unique_id=1015287213]
 script = ExtResource("1_lqglt")
-tileset = Array[Texture2D]([ExtResource("2_mc724"), ExtResource("3_iojmj"), ExtResource("4_aawwt"), ExtResource("5_hvyoe"), ExtResource("6_mjuej"), ExtResource("1_2ktvi"), ExtResource("1_2ktvi"), ExtResource("1_2ktvi"), ExtResource("1_2ktvi")])
+tileset = Array[Texture2D]([ExtResource("2_mc724"), ExtResource("3_mjuej"), ExtResource("3_iojmj"), ExtResource("5_r3s3g"), ExtResource("4_aawwt"), ExtResource("5_hvyoe"), ExtResource("8_7afi6"), ExtResource("6_mjuej"), ExtResource("10_ln7f8")])
 
 [node name="Top" type="Sprite3D" parent="." unique_id=1761316080]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -2.5)
