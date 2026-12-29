@@ -7,10 +7,56 @@
 [ext_resource type="PackedScene" uid="uid://cub0ffj8bxw8s" path="res://microgames/skyfall/Plane.tscn" id="3_odl2t"]
 [ext_resource type="PackedScene" uid="uid://cgxmqjwslxsy2" path="res://microgames/skyfall/player.tscn" id="4_odl2t"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n4xh1"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+sky_curve = 2.756869
+ground_bottom_color = Color(0.18900001, 0, 0.21, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+ground_curve = 0.73517
+
+[sub_resource type="Sky" id="Sky_8ddt1"]
+sky_material = SubResource("ProceduralSkyMaterial_n4xh1")
+
 [sub_resource type="Environment" id="Environment_8ddt1"]
+background_mode = 2
+sky = SubResource("Sky_8ddt1")
 ambient_light_source = 3
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 2.0
+reflected_light_source = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ddt1"]
+emission_shape_offset = Vector3(0, -8, 0)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 90, 1)
+emission_ring_height = 32.0
+emission_ring_radius = 16.0
+emission_ring_inner_radius = 4.0
+emission_ring_cone_angle = 90.0
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, 0, 0)
+rotation_3d_max = Vector3(-90, 0, 0)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_n4xh1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0wg7s"]
+gradient = SubResource("Gradient_n4xh1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w6p0d"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture1D_0wg7s")
+
+[sub_resource type="QuadMesh" id="QuadMesh_rwsos"]
+material = SubResource("StandardMaterial3D_w6p0d")
+size = Vector2(1, 0.03)
+orientation = 0
 
 [node name="Main" type="Node3D" unique_id=485938916 node_paths=PackedStringArray("correct_tile_indicator")]
 script = ExtResource("1_l0ijf")
@@ -18,9 +64,11 @@ correct_tile_indicator = NodePath("UserInterface/CorrectTileIndicator")
 time = 20.0
 survival = true
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1292461779]
+environment = SubResource("Environment_8ddt1")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=894838723]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5, 0)
-environment = SubResource("Environment_8ddt1")
 current = true
 script = ExtResource("2_8ddt1")
 momentum = 6.0
@@ -52,3 +100,17 @@ offset_top = 170.0
 offset_right = 167.0
 offset_bottom = 191.0
 text = "^^^ Go through this one :3"
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=399625017]
+amount = 1024
+lifetime = 2.0
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+process_material = SubResource("ParticleProcessMaterial_8ddt1")
+draw_pass_1 = SubResource("QuadMesh_rwsos")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1460090309]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+light_energy = 9.81
+area_range = 4096.0
+area_attenuation = 1.25
+area_size = Vector2(10, 10)

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cv7jtppsidhfu"]
+
+[ext_resource type="Texture2D" uid="uid://b0blxd1ej646v" path="res://microgames/skyfall/assets/basic/tile_cross.svg" id="1_skga3"]
+
+[resource]
+albedo_texture = ExtResource("1_skga3")
+metallic = 1.0
+roughness = 0.5
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true
