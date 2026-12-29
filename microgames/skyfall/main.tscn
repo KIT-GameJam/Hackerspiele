@@ -15,7 +15,7 @@ ambient_light_energy = 2.0
 [node name="Main" type="Node3D" unique_id=485938916 node_paths=PackedStringArray("correct_tile_indicator")]
 script = ExtResource("1_l0ijf")
 correct_tile_indicator = NodePath("UserInterface/CorrectTileIndicator")
-time = 30.0
+time = 20.0
 survival = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=894838723]

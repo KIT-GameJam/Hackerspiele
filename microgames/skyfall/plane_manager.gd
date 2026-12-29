@@ -49,7 +49,7 @@ func get_previous_plane_height() -> float:
 
 func _process(delta: float) -> void:
 	for plane in _planes:
-		var speed = min(5.0 + _current_plane * 1.5, 10.0)
+		var speed = max(min(max(min(5.0 + _current_plane * 1,5, 10.0), 4 * sqrt(2 * _current_plane)), 16), 11.0 + log(_current_plane))
 		if Input.is_action_pressed("submit"):
 			speed *= 2.0
 			
