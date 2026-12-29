@@ -5,6 +5,7 @@ var level = -1
 var penguin_position = starting_pos
 signal finished
 signal lost
+@onready var animation = $AnimatedSprite
 
 func walk(ice_floes) -> void:
 	var lifted : bool = true
@@ -42,11 +43,16 @@ func walk(ice_floes) -> void:
 		self.global_position = curr_ice_floe.global_position
 		lifted = curr_ice_floe.lift_penguin()
 		if !lifted:
+			animation.play("die")
+			set_process(false)
+			get_parent().timer.paused = true
+			await get_tree().create_timer(1.0).timeout
 			lost.emit()
 		return
 	return	
 
 func _on_goal_container_body_entered(_body):
+	animation.play("win")
 	set_process(false)
 	get_parent().timer.paused = true
 	await get_tree().create_timer(1.0).timeout

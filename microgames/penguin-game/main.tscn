@@ -5,7 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://df8t0oriuas5u" path="res://microgames/penguin-game/assets/water.png" id="3_un7f2"]
 [ext_resource type="Texture2D" uid="uid://dexeke7s31y08" path="res://microgames/penguin-game/assets/snow.png" id="4_eivo2"]
 [ext_resource type="Script" uid="uid://dln1pny1ddg0x" path="res://microgames/penguin-game/entities/penguin.gd" id="4_fxbt1"]
+[ext_resource type="Texture2D" uid="uid://cvhansav0pa4i" path="res://microgames/penguin-game/assets/penguin_animated1.png" id="6_j2or1"]
 [ext_resource type="Texture2D" uid="uid://7uldtwq8dgph" path="res://microgames/penguin-game/assets/goal.png" id="7_fxbt1"]
+[ext_resource type="Texture2D" uid="uid://ei7885clnycl" path="res://microgames/penguin-game/assets/penguin_animated2.png" id="7_j7p73"]
+[ext_resource type="Texture2D" uid="uid://c43gjkyblyux2" path="res://microgames/penguin-game/assets/penguin_animated3.png" id="8_pdx67"]
+[ext_resource type="Texture2D" uid="uid://ct3i1cahcvdgx" path="res://microgames/penguin-game/assets/penguin_animated4.png" id="9_r75hf"]
+[ext_resource type="Texture2D" uid="uid://dgw4vxjknusbu" path="res://microgames/penguin-game/assets/penguin_winning1.png" id="11_1jrnj"]
+[ext_resource type="Texture2D" uid="uid://d3yf1fwrapx2l" path="res://microgames/penguin-game/assets/penguin_winning2.png" id="12_7w738"]
+[ext_resource type="Texture2D" uid="uid://dftqnumbaopnh" path="res://microgames/penguin-game/assets/penguin_winning3.png" id="13_30rny"]
+[ext_resource type="Texture2D" uid="uid://cwplormibeev1" path="res://microgames/penguin-game/assets/penguin_winning4.png" id="14_3wgm1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_44rik"]
 texture = ExtResource("3_un7f2")
@@ -30,6 +38,51 @@ size = Vector2(110, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ylg"]
 size = Vector2(20, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1jrnj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_j2or1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j7p73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pdx67")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r75hf")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_44rik")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_1jrnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_7w738")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_30rny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_3wgm1")
+}],
+"loop": 2,
+"name": &"win",
+"speed": 5.0
+}]
 
 [node name="Main" type="Node2D" unique_id=1302289636]
 script = ExtResource("1_wm727")
@@ -78,8 +131,10 @@ script = ExtResource("4_fxbt1")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Penguin" unique_id=553439209]
 shape = SubResource("RectangleShape2D_e7ylg")
 
-[node name="TextureRect" type="Sprite2D" parent="Penguin" unique_id=677535629]
-texture = ExtResource("2_44rik")
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="Penguin" unique_id=760864965]
+sprite_frames = SubResource("SpriteFrames_1jrnj")
+animation = &"win"
+autoplay = "idle"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="GoalContainer" to="Penguin" method="_on_goal_container_body_entered"]
