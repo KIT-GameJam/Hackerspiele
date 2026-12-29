@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="8.0209084mm"
+   height="7.8259115mm"
+   viewBox="0 0 8.0209084 7.8259115"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="everything.svg"
+   inkscape:export-filename="pizza.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.5"
+     inkscape:cx="638"
+     inkscape:cy="753"
+     inkscape:window-width="1876"
+     inkscape:window-height="994"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1"
+     showguides="true">
+    <sodipodi:guide
+       position="93.028345,13.710768"
+       orientation="0,-1"
+       id="guide35"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="93.297285,63.569077"
+       orientation="1,0"
+       id="guide36"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="301.63149,42.982937"
+       orientation="1,0"
+       id="guide37"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="306.38237,43.789657"
+       orientation="0,-1"
+       id="guide38"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="288.57992,64.823977"
+       orientation="0,-1"
+       id="guide39"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="278.07952,8.008888"
+       orientation="1,0"
+       id="guide40"
+       inkscape:locked="false" />
+    <inkscape:page
+       x="0"
+       y="0"
+       width="8.0209084"
+       height="7.8259115"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(76.44188,-134.72698)">
+    <path
+       style="fill:#5a8c02;fill-opacity:1;stroke:none;stroke-width:0.673143;stroke-dasharray:none;stroke-opacity:1"
+       d="m -76.441875,142.49095 c 1.087654,-0.8424 1.34112,-1.14591 3.338805,-2.21577 1.049378,-1.23753 1.433449,-2.87932 1.977738,-3.9191 1.378399,-1.28691 2.067668,-1.27845 2.496839,-0.0918 0.220632,0.0536 0.253413,0.36251 0.02697,0.84398 -0.530719,1.12851 -1.288803,2.95466 -3.196848,4.27103 -0.362515,0.45202 -2.463181,0.77655 -4.052997,1.16143 -0.250265,0.0606 -0.36722,-0.12903 -0.590511,-0.0498 z"
+       id="path27-03"
+       sodipodi:nodetypes="ccccscsc"
+       inkscape:export-filename="peperoni.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       style="fill:#6ba602;fill-opacity:1;stroke:none;stroke-width:0.673143;stroke-dasharray:none;stroke-opacity:1"
+       d="m -69.753943,136.14127 c 0.24411,0.16572 0.436389,0.38514 0.643084,0.58961 0.04002,-0.34543 0.126949,-0.70374 -0.146509,-0.96325 0.181142,-0.0153 0.39012,0.3423 0.558317,0.54845 0.106473,0.13055 0.175437,0.0548 0.278082,0.25064 -0.0473,-0.65278 -0.482141,-1.28471 -1.143966,-1.20583 -0.860177,0.18381 -1.168467,0.6074 -1.596179,0.91753 0.385497,-0.0734 0.829136,-0.0866 1.050559,-0.33073 -0.200405,0.20759 -0.265979,0.43863 -0.261042,0.68176 0.146722,-0.28354 0.369129,-0.41253 0.61764,-0.48822 z"
+       id="path28-4"
+       sodipodi:nodetypes="cccsccccccc" />
+    <path
+       style="fill:#6ba602;fill-opacity:1;stroke:none;stroke-width:0.673143;stroke-dasharray:none;stroke-opacity:1"
+       d="m -69.703089,135.40861 c 0.182675,-0.24471 0.02454,-0.44532 0.04576,-0.68164 l 0.180876,0.12979 c 0.178881,0.21499 0.151487,0.87492 0.105328,0.6992 z"
+       id="path29-6"
+       sodipodi:nodetypes="ccccc" />
+  </g>
+</svg>

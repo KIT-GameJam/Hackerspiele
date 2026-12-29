@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwyljh2iq8jlw"]
+
+[ext_resource type="Texture2D" uid="uid://dmgghhntvg2ng" path="res://microgames/pizza_chaotica/assets/drag_target.svg" id="1_7biub"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sd6ko"]
+
+[node name="Area2D" type="Area2D" unique_id=1800746693]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2114312119]
+shape = SubResource("RectangleShape2D_sd6ko")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=348562967]
+position = Vector2(3.5762787e-07, -7.1525574e-07)
+scale = Vector2(0.17307691, 0.18000002)
+texture = ExtResource("1_7biub")
