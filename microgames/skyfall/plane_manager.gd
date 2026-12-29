@@ -9,7 +9,7 @@ func generate(time: float, difficulty: float) -> void:
 	for i in range(int(time / 3)):
 		var plane = plane_scene.instantiate()
 		plane.position.y = -(i + 1) * 15
-		plane.correct_tile = 1 # randi_range(0, 8)
+		plane.correct_tile = randi_range(0, 8)
 		_planes.append(plane)
 		add_child(plane)
 
@@ -49,7 +49,7 @@ func get_previous_plane_height() -> float:
 
 func _process(delta: float) -> void:
 	for plane in _planes:
-		var speed = 5.0
+		var speed = min(5.0 + _current_plane * 1.5, 10.0)
 		if Input.is_action_pressed("submit"):
 			speed *= 2.0
 			

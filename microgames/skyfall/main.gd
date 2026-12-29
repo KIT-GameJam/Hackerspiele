@@ -20,16 +20,14 @@ func _process(delta: float) -> void:
 
 	if $PlaneManager.get_current_plane_height() > -0.01:
 		#Check
+		$Camera3D.target_position = $PlaneManager.get_current_correct_tile_position()
+		$Camera3D.momentum = 6.0
+		in_camera_movement = true
 		if $PlaneManager.get_current_correct_tile() != $Player.current_selection:
 			finished.emit(Result.Loss)
 		var is_finished = $PlaneManager.next_plane()
 		if is_finished:
 			finished.emit(Result.Win)
-
 		var current_correct_tile_texture = $PlaneManager.get_current_correct_tile_texture()
 		if current_correct_tile_texture != null:
 			correct_tile_indicator.texture = current_correct_tile_texture
-
-		$Camera3D.target_position = $PlaneManager.get_current_correct_tile_position()
-		$Camera3D.momentum = 6.0
-		in_camera_movement = true

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ctp1cb608k2o3" path="res://microgames/skyfall/main.gd" id="1_l0ijf"]
 [ext_resource type="Script" uid="uid://cagnwp1weffnb" path="res://microgames/skyfall/smooth_motion.gd" id="2_8ddt1"]
-[ext_resource type="Texture2D" uid="uid://c7xxfnhi15yit" path="res://microgames/skyfall/assets/test_tile.svg" id="2_g6q0l"]
+[ext_resource type="Texture2D" uid="uid://cc51ral44povb" path="res://microgames/skyfall/assets/test_tile.svg" id="2_g6q0l"]
 [ext_resource type="Script" uid="uid://krnrwj8y2t6x" path="res://microgames/skyfall/plane_manager.gd" id="3_aem0f"]
 [ext_resource type="PackedScene" uid="uid://cub0ffj8bxw8s" path="res://microgames/skyfall/Plane.tscn" id="3_odl2t"]
 [ext_resource type="PackedScene" uid="uid://cgxmqjwslxsy2" path="res://microgames/skyfall/player.tscn" id="4_odl2t"]
@@ -15,7 +15,7 @@ ambient_light_energy = 2.0
 [node name="Main" type="Node3D" unique_id=485938916 node_paths=PackedStringArray("correct_tile_indicator")]
 script = ExtResource("1_l0ijf")
 correct_tile_indicator = NodePath("UserInterface/CorrectTileIndicator")
-time = 15.0
+time = 30.0
 survival = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=894838723]
