@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvs5ehilkoe0d"]
+
+[ext_resource type="Texture2D" uid="uid://b2t1b1uht0i1f" path="res://microgames/skyfall/assets/tiles-40c3/40c3_tile_logo.svg" id="1_fhofe"]
+
+[resource]
+albedo_texture = ExtResource("1_fhofe")
+metallic = 1.0
+roughness = 0.5
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true

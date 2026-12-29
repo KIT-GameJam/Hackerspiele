@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="32.640327mm"
+   height="32.640324mm"
+   viewBox="0 0 32.640327 32.640324"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="tile_cross.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="7.7648136"
+     inkscape:cx="54.412124"
+     inkscape:cy="63.684723"
+     inkscape:window-width="2240"
+     inkscape:window-height="1325"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="32.640327"
+       height="32.640324"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-75.009769,-63.881482)">
+    <rect
+       style="fill:#00ffcc;stroke:#000000;stroke-width:0.640328;stroke-dasharray:none"
+       id="rect1"
+       width="32"
+       height="32"
+       x="75.329933"
+       y="64.201645" />
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;stroke:#000000;stroke-width:2.513;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none"
+       id="path2"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="79.507622"
+       sodipodi:cy="68.617859"
+       sodipodi:r1="6.6845403"
+       sodipodi:r2="3.3422701"
+       sodipodi:arg1="0.40890783"
+       sodipodi:arg2="1.4561054"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 85.641059,71.275682 74.139161,72.60066 78.742645,61.977235 Z"
+       inkscape:transform-center-x="-0.026544817"
+       inkscape:transform-center-y="-2.2376425"
+       transform="matrix(1.3447735,0.14691815,-0.14691815,1.3447735,-5.5451265,-20.676081)" />
+  </g>
+</svg>

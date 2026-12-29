@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://45o5btquifnn"]
+
+[ext_resource type="Texture2D" uid="uid://dh74apcyi5r2i" path="res://microgames/skyfall/assets/basic/tile_moon.svg" id="1_ka1jo"]
+
+[resource]
+albedo_texture = ExtResource("1_ka1jo")
+metallic = 1.0
+roughness = 0.5
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true

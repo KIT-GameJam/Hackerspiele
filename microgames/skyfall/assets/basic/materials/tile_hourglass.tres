@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d3458g823ckk7"]
+
+[ext_resource type="Texture2D" uid="uid://bgm8nhrw75cof" path="res://microgames/skyfall/assets/basic/tile_hourglass.svg" id="1_gxtrs"]
+
+[resource]
+albedo_texture = ExtResource("1_gxtrs")
+metallic = 1.0
+roughness = 0.5
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_offset = Vector3(0.5, 0, 0.5)
+uv1_triplanar = true

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cgxmqjwslxsy2"]
+
+[ext_resource type="Script" uid="uid://di04hcvubn88g" path="res://microgames/skyfall/player.gd" id="1_70inh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4xh1"]
+albedo_color = Color(0.10922546, 1.848221e-05, 0.44162166, 1)
+metallic = 0.54
+roughness = 0.5
+
+[node name="Player" type="Node3D" unique_id=301151295]
+script = ExtResource("1_70inh")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=542715325]
+autosmooth = true
+radial_segments = 32
+rings = 32
+material = SubResource("StandardMaterial3D_n4xh1")

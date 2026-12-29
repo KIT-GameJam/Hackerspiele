@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cub0ffj8bxw8s"]
+
+[ext_resource type="Script" uid="uid://c1wes4pryhp1v" path="res://microgames/skyfall/plane.gd" id="1_lqglt"]
+[ext_resource type="Material" uid="uid://dds6eovit00n1" path="res://microgames/skyfall/assets/basic/materials/tile_circle.tres" id="2_8ixg6"]
+[ext_resource type="Material" uid="uid://b6bke4pouekt1" path="res://microgames/skyfall/assets/basic/materials/tile_cogwheel.tres" id="3_68cn3"]
+[ext_resource type="Material" uid="uid://cv7jtppsidhfu" path="res://microgames/skyfall/assets/basic/materials/tile_cross.tres" id="4_tsdb8"]
+[ext_resource type="Material" uid="uid://d3458g823ckk7" path="res://microgames/skyfall/assets/basic/materials/tile_hourglass.tres" id="5_lpug8"]
+[ext_resource type="Material" uid="uid://45o5btquifnn" path="res://microgames/skyfall/assets/basic/materials/tile_moon.tres" id="6_fintt"]
+[ext_resource type="Material" uid="uid://ckj8se5gesj5p" path="res://microgames/skyfall/assets/basic/materials/tile_rect.tres" id="7_jshsw"]
+[ext_resource type="Material" uid="uid://c3iqx14b1m2cb" path="res://microgames/skyfall/assets/basic/materials/tile_spiral.tres" id="8_ekouk"]
+[ext_resource type="Material" uid="uid://3pava748feuc" path="res://microgames/skyfall/assets/basic/materials/tile_star.tres" id="9_ly5cp"]
+[ext_resource type="Material" uid="uid://cb07b0ohb820v" path="res://microgames/skyfall/assets/basic/materials/tile_triangle.tres" id="10_skhjh"]
+[ext_resource type="Material" uid="uid://duy1am3x2owtk" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_blahaj.tres" id="20_18y6c"]
+[ext_resource type="Material" uid="uid://5mgdlj8a3jwf" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_adam.tres" id="21_tsdb8"]
+[ext_resource type="Material" uid="uid://cjgxxmxdaywxu" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_bip.tres" id="21_uxo40"]
+[ext_resource type="Material" uid="uid://cuvwxfahhmv8t" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_chaos.tres" id="23_uwlfw"]
+[ext_resource type="Material" uid="uid://bkxrbtwtl60qj" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_bep.tres" id="24_j6eia"]
+[ext_resource type="Material" uid="uid://dfs5mqunhebhg" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_barbara.tres" id="25_5k6xu"]
+[ext_resource type="Material" uid="uid://dengdos5o2g0h" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_luckycat.tres" id="26_uclrc"]
+[ext_resource type="Material" uid="uid://cvs5ehilkoe0d" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_logo.tres" id="27_2m7nk"]
+[ext_resource type="Material" uid="uid://dy67waknloeg1" path="res://microgames/skyfall/assets/tiles-40c3/materials/40c3_tile_mona.tres" id="28_ecwwq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jn54r"]
+size = Vector3(2.5, 0.01, 2.5)
+
+[node name="Plane" type="Node3D" unique_id=1015287213]
+script = ExtResource("1_lqglt")
+tileset_basic = Array[BaseMaterial3D]([ExtResource("2_8ixg6"), ExtResource("3_68cn3"), ExtResource("4_tsdb8"), ExtResource("5_lpug8"), ExtResource("6_fintt"), ExtResource("7_jshsw"), ExtResource("8_ekouk"), ExtResource("9_ly5cp"), ExtResource("10_skhjh")])
+tileset_40c3 = Array[BaseMaterial3D]([ExtResource("21_tsdb8"), ExtResource("25_5k6xu"), ExtResource("24_j6eia"), ExtResource("21_uxo40"), ExtResource("20_18y6c"), ExtResource("23_uwlfw"), ExtResource("27_2m7nk"), ExtResource("26_uclrc"), ExtResource("28_ecwwq")])
+
+[node name="Left" type="CSGMesh3D" parent="." unique_id=2119649526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("20_18y6c")
+
+[node name="TopRight" type="CSGMesh3D" parent="." unique_id=524542000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("21_uxo40")
+
+[node name="Center" type="CSGMesh3D" parent="." unique_id=964487029]
+material_override = ExtResource("21_tsdb8")
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("21_tsdb8")
+
+[node name="Right" type="CSGMesh3D" parent="." unique_id=1550245413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("23_uwlfw")
+
+[node name="Top" type="CSGMesh3D" parent="." unique_id=1870537345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("24_j6eia")
+
+[node name="TopLeft" type="CSGMesh3D" parent="." unique_id=350749762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("25_5k6xu")
+
+[node name="Bottom" type="CSGMesh3D" parent="." unique_id=1976784487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("26_uclrc")
+
+[node name="BottomLeft" type="CSGMesh3D" parent="." unique_id=1584849178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("27_2m7nk")
+
+[node name="BottomRight" type="CSGMesh3D" parent="." unique_id=635791196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
+mesh = SubResource("BoxMesh_jn54r")
+material = ExtResource("28_ecwwq")

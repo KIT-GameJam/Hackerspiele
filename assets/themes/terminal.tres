@@ -2,6 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://cuoy0amwy2mxc" path="res://assets/fonts/VT323/VT323-Regular.ttf" id="1_o7w8q"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active_focus"]
+bg_color = Color(0.55, 1, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active"]
+bg_color = Color(0.258552, 0.668512, 0.157625, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnsgt"]
 bg_color = Color(0.318, 0.53, 0, 0.376471)
 border_width_left = 2
@@ -47,12 +53,6 @@ corner_detail = 1
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ia51v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b1xst"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active"]
-bg_color = Color(0.258552, 0.668512, 0.157625, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active_focus"]
-bg_color = Color(0.55, 1, 0.4, 1)
 
 [resource]
 ActiveButton/base_type = &"Button"
