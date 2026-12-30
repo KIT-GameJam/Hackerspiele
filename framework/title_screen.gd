@@ -34,6 +34,8 @@ const ZOOM_TIME := 0.3
 ## Weak motor, strong motor, duration in seconds
 const FOCUS_VIBRATION := Vector3(1.0, 1.0, 0.05)
 const PRESS_VIBRATION := Vector3(1.0, 1.0, 0.1)
+const INTRO_RUMBLE := Vector3(1.0, 1.0, 0.1)
+const INTRO_RUMBLE_FREQUENCY := 5.0
 const MATE_BOTTLE := preload("res://framework/mate_bottle.tscn")
 
 @onready var camera: Camera3D = $Camera
@@ -83,6 +85,7 @@ var zoom_tween: Tween
 var is_vibration_enabled := true
 ## The controller that sent the event that is currently handled by the terminal, or -1.
 var event_joypad := -1
+var rumble_noise := FastNoiseLite.new()
 
 var input_buffer := []
 
@@ -118,7 +121,8 @@ func _ready() -> void:
 	reset_bottles()
 	line_edit.editing_toggled.connect(_on_line_edit_editing_toggled)
 	intro.menu_requested.connect(show_title_screen)
-	intro.play(set_zoom)
+	rumble_noise.frequency = INTRO_RUMBLE_FREQUENCY
+	intro.play(set_zoom, rumble_intro)
 
 func _process(delta: float) -> void:
 	while print_queue and print_time <= 0.0:
@@ -138,7 +142,8 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(intro):
 		get_viewport().set_input_as_handled()
-		intro.handle_input(event)
+		if intro.handle_input(event) and event is InputEventJoypadButton:
+			vibrate(event.device, PRESS_VIBRATION)
 		return
 	if is_starting:
 		get_viewport().set_input_as_handled()
@@ -421,6 +426,18 @@ func forward_to_screen(event: InputEvent) -> void:
 func vibrate(joypad: int, vibration: Vector3) -> void:
 	if is_vibration_enabled and joypad >= 0:
 		Input.start_joy_vibration(joypad, vibration.x, vibration.y, vibration.z)
+
+func rumble_intro(progress: float) -> void:
+	var vibration := get_intro_rumble(progress, Time.get_ticks_msec() / 1000.0)
+	for joypad in Input.get_connected_joypads():
+		vibrate(joypad, vibration)
+
+## Fades in and out with the camera movement. Each motor follows its own noise.
+func get_intro_rumble(progress: float, time: float) -> Vector3:
+	var envelope := sin(progress * PI)
+	var weak := clampf(0.5 + 0.8 * rumble_noise.get_noise_2d(time, 0.0), 0.0, 1.0)
+	var strong := clampf(0.5 + 0.8 * rumble_noise.get_noise_2d(time, 100.0), 0.0, 1.0)
+	return Vector3(envelope * weak, envelope * strong, 1.0) * INTRO_RUMBLE
 
 func get_screen_hit(mouse_position: Vector2) -> Vector2:
 	var to_mesh := screen_mesh.global_transform.affine_inverse()
