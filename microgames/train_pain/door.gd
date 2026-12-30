@@ -37,7 +37,7 @@ func update_highlight(enable: bool) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_highlighted or respawner == null: return
-	if event.is_action("up") or event.is_action("submit"):
+	if event.is_action("submit"):
 		respawner.board(bname)
 
 func _on_grace_timer_timeout() -> void:
