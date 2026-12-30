@@ -2,25 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxu6xl2kxo2sq"
-path.s3tc="res://.godot/imported/DSC_1147.png-ad9e3bfd48a8558757ac1b4a5064eb3d.s3tc.ctex"
-path.etc2="res://.godot/imported/DSC_1147.png-ad9e3bfd48a8558757ac1b4a5064eb3d.etc2.ctex"
+uid="uid://dmsq402sbble0"
+path="res://.godot/imported/DSC_1142.webp-27803e17b22d2cd043e5d89f3244bab1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://microgames/dust/enemies/DSC_1147.png"
-dest_files=["res://.godot/imported/DSC_1147.png-ad9e3bfd48a8558757ac1b4a5064eb3d.s3tc.ctex", "res://.godot/imported/DSC_1147.png-ad9e3bfd48a8558757ac1b4a5064eb3d.etc2.ctex"]
+source_file="res://microgames/dust/enemies/DSC_1142.webp"
+dest_files=["res://.godot/imported/DSC_1142.webp-27803e17b22d2cd043e5d89f3244bab1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
