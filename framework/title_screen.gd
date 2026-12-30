@@ -651,11 +651,11 @@ func print_game_title() -> void:
 	put_button("Microgame Select", show_micro_game_select)
 	push_str("\n        -> ")
 	put_button("Settings", show_settings)
-	push_str("\n\n\n      ")
+	push_str("\n\n\n  ")
 	put_event_buttons(-1, select_event, is_current_event)
 
-func put_event_buttons(focused: int, on_select: Callable, is_active: Callable, separator := "   ") -> void:
-	var versions := MicroGames.get_versions()
+func put_event_buttons(focused: int, on_select: Callable, is_active: Callable, separator := "   ", with_all := true) -> void:
+	var versions := MicroGames.get_selectable_versions() if with_all else MicroGames.get_versions()
 	for version: MicroGames.GpnVersion in versions:
 		if version != versions.front():
 			push_str(separator)
@@ -765,7 +765,7 @@ func show_custom_game() -> void:
 	put_button("All", func(): set_custom_games(scenes))
 	put_button("None", func(): set_custom_games([]))
 	push_str(" ")
-	put_event_buttons(-1, toggle_custom_event, is_custom_event_selected, " ")
+	put_event_buttons(-1, toggle_custom_event, is_custom_event_selected, " ", false)
 	push_str("\n")
 	put_difficulty_buttons()
 	push_str("-> ")
