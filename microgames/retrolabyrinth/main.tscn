@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://uop6x0a6vcj0"]
+
+[ext_resource type="Script" uid="uid://xf5ehgfeyln0" path="res://microgames/retrolabyrinth/main.gd" id="1_hveed"]
+[ext_resource type="PackedScene" uid="uid://coqdvn8nvgek4" path="res://microgames/retrolabyrinth/player.tscn" id="3_diheq"]
+[ext_resource type="PackedScene" uid="uid://chrwk1mf0egpg" path="res://microgames/retrolabyrinth/goalpost.tscn" id="3_k4e7v"]
+
+[sub_resource type="Environment" id="Environment_edqvs"]
+ambient_light_color = Color(0.3393499, 0.31271335, 2.4065375e-07, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hveed"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Main" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_hveed")
+time = 50.0
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=742776834]
+handle_input_locally = false
+scaling_3d_mode = 5
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
+size = Vector2i(150, 84)
+render_target_clear_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=854200986]
+environment = SubResource("Environment_edqvs")
+
+[node name="Player" parent="SubViewport" unique_id=1153849479 instance=ExtResource("3_diheq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3218334)
+
+[node name="Goalpost" parent="SubViewport" unique_id=335800608 instance=ExtResource("3_k4e7v")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1019073043]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=32547980]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_hveed")
+expand_mode = 3
+stretch_mode = 5

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://chrwk1mf0egpg"]
+
+[ext_resource type="Shader" uid="uid://bjdt0c2cljyxv" path="res://microgames/retrolabyrinth/wall.gdshader" id="1_nco44"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7cu3n"]
+size = Vector3(0.1, 1.2, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_yji66"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.7273615, 1.6003474e-06, 1.92523e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7cu3n"]
+gradient = SubResource("Gradient_yji66")
+width = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nco44"]
+render_priority = 0
+shader = ExtResource("1_nco44")
+shader_parameter/tex = SubResource("GradientTexture1D_7cu3n")
+shader_parameter/size = Vector2(0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_025mn"]
+material = SubResource("ShaderMaterial_nco44")
+size = Vector3(1.15, 0.745, 0.022)
+
+[sub_resource type="Animation" id="Animation_nco44"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7cu3n"]
+resource_name = "hover"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.4, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yji66"]
+_data = {
+&"RESET": SubResource("Animation_nco44"),
+&"hover": SubResource("Animation_7cu3n")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_025mn"]
+
+[node name="Goalpost" type="Node3D" unique_id=335800608]
+transform = Transform3D(0.6826169, 0, -0.7307764, 0, 1, 0, 0.7307764, 0, 0.6826169, 0, 0, 0)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=193955368]
+
+[node name="Pole" type="MeshInstance3D" parent="Node3D" unique_id=1510236213]
+mesh = SubResource("BoxMesh_7cu3n")
+
+[node name="Flag" type="MeshInstance3D" parent="Node3D" unique_id=2067313805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58814627, 0.19611144, 0)
+mesh = SubResource("BoxMesh_025mn")
+
+[node name="AnimationTree" type="AnimationPlayer" parent="." unique_id=1277582822]
+libraries/ = SubResource("AnimationLibrary_yji66")
+autoplay = &"hover"
+speed_scale = 0.5
+
+[node name="GoalArea" type="Area3D" parent="." unique_id=941373442]
+
+[node name="Shape" type="CollisionShape3D" parent="GoalArea" unique_id=121302454]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
+shape = SubResource("BoxShape3D_025mn")

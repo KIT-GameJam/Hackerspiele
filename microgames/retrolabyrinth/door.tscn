@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c5rlg2rep0wbm"]
+
+[ext_resource type="Script" uid="uid://iwfytbt5pjhg" path="res://microgames/retrolabyrinth/door.gd" id="1_rdicw"]
+[ext_resource type="PackedScene" uid="uid://boktqk01spts0" path="res://microgames/retrolabyrinth/wall.tscn" id="1_y2jgx"]
+
+[node name="Door" type="Node3D" unique_id=158870213]
+script = ExtResource("1_rdicw")
+
+[node name="Wall" parent="." unique_id=1399282876 instance=ExtResource("1_y2jgx")]

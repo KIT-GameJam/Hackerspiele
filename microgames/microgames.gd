@@ -3,13 +3,14 @@ class_name MicroGames
 const scenes: Dictionary[GpnVersion, Array] = {
 	GpnVersion.C3_40: [
 		preload("res://microgames/denial_of_shower/main.tscn"),
-		preload("res://microgames/rocket-land/main.tscn"),
-		preload("res://microgames/train_pain/main.tscn"),
-		preload("res://microgames/penguin-game/main.tscn"),
-		preload("res://microgames/observer-game/main.tscn"),
-		preload("res://microgames/skyfall/main.tscn"),
 		preload("res://microgames/dust/main.tscn"),
 		preload("res://microgames/never_stop_running/levels/level1.tscn")
+		preload("res://microgames/observer-game/main.tscn"),
+		preload("res://microgames/penguin-game/main.tscn"),
+		preload("res://microgames/retrolabyrinth/main.tscn"),
+		preload("res://microgames/rocket-land/main.tscn"),
+		preload("res://microgames/skyfall/main.tscn"),
+		preload("res://microgames/train_pain/main.tscn"),
 	],
 	GpnVersion.Gpn24: [
 		preload("res://microgames/everest/everest.tscn"),
