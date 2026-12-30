@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dqmj1wdhm881y"]
+
+[ext_resource type="Script" uid="uid://db4fsx86lbtn3" path="res://microgames/observer-game/main.gd" id="1_o3ydb"]
+[ext_resource type="PackedScene" uid="uid://6ovmcwb6htvc" path="res://microgames/observer-game/entities/observer.tscn" id="2_5xgfq"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7k7fg"]
+normal = Vector2(0, 1)
+distance = 130.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o3ydb"]
+distance = -718.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2vhu8"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uym54"]
+normal = Vector2(-1, 0)
+distance = -1280.0
+
+[node name="ObserverGame" type="Node2D" unique_id=1302289636]
+script = ExtResource("1_o3ydb")
+time = 20.0
+instruction = "Find the Imposter"
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=1648203917]
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="ColorRect" parent="." unique_id=1987397905]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.16, 0.17, 0.22, 1)
+
+[node name="NPCContainer" type="Node2D" parent="." unique_id=1061769686]
+
+[node name="Observer" parent="." unique_id=1299733311 instance=ExtResource("2_5xgfq")]
+position = Vector2(643, 61)
+
+[node name="WorldBoundary" type="StaticBody2D" parent="." unique_id=144077536]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundary" unique_id=496867625]
+shape = SubResource("WorldBoundaryShape2D_7k7fg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBoundary" unique_id=1949129856]
+shape = SubResource("WorldBoundaryShape2D_o3ydb")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBoundary" unique_id=654068552]
+shape = SubResource("WorldBoundaryShape2D_2vhu8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBoundary" unique_id=891118506]
+shape = SubResource("WorldBoundaryShape2D_uym54")
+
+[connection signal="imposter_killed" from="Observer" to="." method="_on_observer_imposter_killed"]
+[connection signal="npc_killed" from="Observer" to="." method="_on_observer_npc_killed"]

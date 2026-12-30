@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://c6m3kxa7a46x2"]
+
+[ext_resource type="Script" uid="uid://o7l33dafbcic" path="res://microgames/observer-game/entities/npc.gd" id="1_7k7fg"]
+[ext_resource type="Texture2D" uid="uid://d1sl2c5hxu0h3" path="res://microgames/observer-game/assets/npc.png" id="2_8x8w7"]
+[ext_resource type="Texture2D" uid="uid://dqrat14utgmw8" path="res://microgames/observer-game/assets/npc_walking.png" id="3_okw64"]
+[ext_resource type="Texture2D" uid="uid://j3rllv1h7rht" path="res://microgames/observer-game/assets/npc_walking_imposter.png" id="4_impst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0gxig"]
+size = Vector2(24, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x8w7"]
+atlas = ExtResource("3_okw64")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okw64"]
+atlas = ExtResource("3_okw64")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q242g"]
+atlas = ExtResource("3_okw64")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdbro"]
+atlas = ExtResource("3_okw64")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgmj2"]
+atlas = ExtResource("3_okw64")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11do1"]
+atlas = ExtResource("3_okw64")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ituql"]
+atlas = ExtResource("3_okw64")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cw6d"]
+atlas = ExtResource("3_okw64")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst0"]
+atlas = ExtResource("4_impst")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst1"]
+atlas = ExtResource("4_impst")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst2"]
+atlas = ExtResource("4_impst")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst3"]
+atlas = ExtResource("4_impst")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst4"]
+atlas = ExtResource("4_impst")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst5"]
+atlas = ExtResource("4_impst")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst6"]
+atlas = ExtResource("4_impst")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impst7"]
+atlas = ExtResource("4_impst")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oebro"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8x8w7")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x8w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okw64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q242g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdbro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgmj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11do1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ituql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3cw6d")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impst7")
+}],
+"loop": 1,
+"name": &"walking_imposter",
+"speed": 15.0
+}]
+
+[node name="NPC" type="CharacterBody2D" unique_id=1443115668]
+collision_layer = 4
+collision_mask = 4
+motion_mode = 1
+script = ExtResource("1_7k7fg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1491213580]
+shape = SubResource("RectangleShape2D_0gxig")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1452224343]
+sprite_frames = SubResource("SpriteFrames_oebro")
+animation = &"walking_imposter"
+autoplay = "idle"
+frame_progress = 0.8763842

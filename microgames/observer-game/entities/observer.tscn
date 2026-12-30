@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://6ovmcwb6htvc"]
+
+[ext_resource type="Script" uid="uid://cb5140drtck8k" path="res://microgames/observer-game/entities/observer.gd" id="1_lu8mf"]
+[ext_resource type="Texture2D" uid="uid://d2dh5cxfjs6qj" path="res://microgames/observer-game/assets/ObeserverEye.png" id="2_a7cdr"]
+[ext_resource type="Texture2D" uid="uid://cr57lbve1t5uv" path="res://microgames/observer-game/assets/light.png" id="3_a7cdr"]
+[ext_resource type="Texture2D" uid="uid://b6oda6wsgl3ht" path="res://microgames/observer-game/assets/crosshair.png" id="4_cross"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eye01"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_pupil"]
+interpolation_mode = 1
+colors = PackedColorArray(0.9137255, 0.92941177, 0.92156863, 1, 0.9137255, 0.92941177, 0.92156863, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pupil"]
+gradient = SubResource("Gradient_pupil")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+colors = PackedColorArray(1, 0.15, 0.15, 0.45, 1, 0.15, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5d5q6"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o3ydb"]
+
+[node name="Observer" type="Node2D" unique_id=1299733311]
+script = ExtResource("1_lu8mf")
+
+[node name="SpriteEye" type="Sprite2D" parent="." unique_id=559919289]
+material = SubResource("CanvasItemMaterial_eye01")
+position = Vector2(0, -2)
+texture = ExtResource("2_a7cdr")
+
+[node name="Pupil" type="Sprite2D" parent="." unique_id=1730495512]
+material = SubResource("CanvasItemMaterial_eye01")
+texture = SubResource("GradientTexture2D_pupil")
+
+[node name="Light" type="CharacterBody2D" parent="." unique_id=402695443]
+position = Vector2(0, 164)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Light" unique_id=490485966]
+shape = SubResource("CircleShape2D_5d5q6")
+
+[node name="PointLight2D" type="PointLight2D" parent="Light" unique_id=1278382882]
+texture = ExtResource("3_a7cdr")
+texture_scale = 0.5
+
+[node name="CrosshairGlow" type="Sprite2D" parent="Light" unique_id=1905532871]
+visible = false
+material = SubResource("CanvasItemMaterial_glow")
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="Crosshair" type="Sprite2D" parent="Light" unique_id=1238874406]
+modulate = Color(0.9137255, 0.92941177, 0.92156863, 1)
+material = SubResource("CanvasItemMaterial_eye01")
+texture = ExtResource("4_cross")
+
+[node name="NPCTarget" type="Area2D" parent="Light" unique_id=987438098]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Light/NPCTarget" unique_id=327236370]
+shape = SubResource("CircleShape2D_o3ydb")
