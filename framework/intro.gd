@@ -44,13 +44,17 @@ func _process(delta: float) -> void:
 	time += minf(delta, MAX_DELTA)
 	rain_material.set_shader_parameter("time", time)
 
-func handle_input(event: InputEvent) -> void:
+## Returns whether the event skipped the intro.
+func handle_input(event: InputEvent) -> bool:
 	var is_button := event is InputEventKey or event is InputEventMouseButton \
 		or event is InputEventJoypadButton or event is InputEventScreenTouch
 	if is_button and event.is_pressed() and not event.is_echo():
 		finish()
+		return true
+	return false
 
-func play(p_set_zoom: Callable) -> void:
+## set_rumble is called with the linear progress of the zoom.
+func play(p_set_zoom: Callable, set_rumble: Callable) -> void:
 	set_zoom = p_set_zoom
 	set_zoom.call(0.0)
 
@@ -62,6 +66,7 @@ func play(p_set_zoom: Callable) -> void:
 	tween.tween_method(set_reveal, 0.0, 1.0, reveal_time).set_delay(text_end + reveal_delay)
 	tween.tween_method(set_zoom, 0.0, 1.0, zoom_time).set_delay(text_end) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_method(set_rumble, 0.0, 1.0, zoom_time).set_delay(text_end)
 	tween.tween_callback(request_menu).set_delay(text_end + menu_delay)
 	tween.finished.connect(finish)
 

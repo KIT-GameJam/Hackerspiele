@@ -31,6 +31,11 @@ const CUSTOM_GAME_PAGE_SIZE := 7
 const TEXT_MARGIN := Vector2i(3, 1)
 const ROOM_LIGHT_FADE := 0.5
 const ZOOM_TIME := 0.3
+## Weak motor, strong motor, duration in seconds
+const FOCUS_VIBRATION := Vector3(1.0, 1.0, 0.05)
+const PRESS_VIBRATION := Vector3(1.0, 1.0, 0.1)
+const INTRO_RUMBLE := Vector3(1.0, 1.0, 0.1)
+const INTRO_RUMBLE_FREQUENCY := 5.0
 const MATE_BOTTLE := preload("res://framework/mate_bottle.tscn")
 
 @onready var camera: Camera3D = $Camera
@@ -77,6 +82,10 @@ var terminal_buttons: Array[TerminalButton] = []
 var is_mouse_on_screen := false
 var is_starting := false
 var zoom_tween: Tween
+var is_vibration_enabled := true
+## The controller that sent the event that is currently handled by the terminal, or -1.
+var event_joypad := -1
+var rumble_noise := FastNoiseLite.new()
 
 var input_buffer := []
 
@@ -112,7 +121,8 @@ func _ready() -> void:
 	reset_bottles()
 	line_edit.editing_toggled.connect(_on_line_edit_editing_toggled)
 	intro.menu_requested.connect(show_title_screen)
-	intro.play(set_zoom)
+	rumble_noise.frequency = INTRO_RUMBLE_FREQUENCY
+	intro.play(set_zoom, rumble_intro)
 
 func _process(delta: float) -> void:
 	while print_queue and print_time <= 0.0:
@@ -132,7 +142,8 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(intro):
 		get_viewport().set_input_as_handled()
-		intro.handle_input(event)
+		if intro.handle_input(event) and event is InputEventJoypadButton:
+			vibrate(event.device, PRESS_VIBRATION)
 		return
 	if is_starting:
 		get_viewport().set_input_as_handled()
@@ -315,6 +326,8 @@ func create_terminal_button(text: String, onclick: Callable) -> Button:
 		game_manager.beep_sound.play()
 		# deferred, because it may remove this screen
 		onclick.call_deferred()
+		# after onclick, so that the vibration setting is already applied
+		vibrate.call_deferred(event_joypad, PRESS_VIBRATION)
 		update_buttons.call_deferred()
 	)
 	return button
@@ -389,7 +402,12 @@ func forward_to_screen(event: InputEvent) -> void:
 		# a key that is still held from the microgame would fill the name
 		return
 	if event is not InputEventMouse:
+		var old_focus := sub_viewport.gui_get_focus_owner()
+		event_joypad = event.device if event is InputEventJoypadButton or event is InputEventJoypadMotion else -1
 		sub_viewport.push_input(event)
+		if sub_viewport.gui_get_focus_owner() != old_focus:
+			vibrate(event_joypad, FOCUS_VIBRATION)
+		event_joypad = -1
 		return
 	var hit := get_screen_hit(event.position)
 	var is_hit := hit.is_finite()
@@ -404,6 +422,22 @@ func forward_to_screen(event: InputEvent) -> void:
 		screen_event.position = hit
 		screen_event.global_position = hit
 		sub_viewport.push_input(screen_event, true)
+
+func vibrate(joypad: int, vibration: Vector3) -> void:
+	if is_vibration_enabled and joypad >= 0:
+		Input.start_joy_vibration(joypad, vibration.x, vibration.y, vibration.z)
+
+func rumble_intro(progress: float) -> void:
+	var vibration := get_intro_rumble(progress, Time.get_ticks_msec() / 1000.0)
+	for joypad in Input.get_connected_joypads():
+		vibrate(joypad, vibration)
+
+## Fades in and out with the camera movement. Each motor follows its own noise.
+func get_intro_rumble(progress: float, time: float) -> Vector3:
+	var envelope := sin(progress * PI)
+	var weak := clampf(0.5 + 0.8 * rumble_noise.get_noise_2d(time, 0.0), 0.0, 1.0)
+	var strong := clampf(0.5 + 0.8 * rumble_noise.get_noise_2d(time, 100.0), 0.0, 1.0)
+	return Vector3(envelope * weak, envelope * strong, 1.0) * INTRO_RUMBLE
 
 func get_screen_hit(mouse_position: Vector2) -> Vector2:
 	var to_mesh := screen_mesh.global_transform.affine_inverse()
@@ -599,10 +633,15 @@ func load_settings() -> void:
 		if MicroGames.gpn_version_name(version) == event_name:
 			game_manager.gpn_version = version
 	difficulty = clampi(UserSettings.get_value("difficulty", 0), 0, GameManager.DIFFICULTIES.size() - 1)
+	is_vibration_enabled = UserSettings.get_value("vibration", true)
 	var custom_game_ids: Array = UserSettings.get_value("custom_games", [])
 	custom_games = MicroGames.get_all_scenes().filter(func(scene: PackedScene) -> bool:
 		return MicroGames.get_id(scene) in custom_game_ids
 	)
+
+func toggle_vibration() -> void:
+	is_vibration_enabled = not is_vibration_enabled
+	UserSettings.set_value("vibration", is_vibration_enabled)
 
 func set_custom_games(new_games: Array[PackedScene]) -> void:
 	custom_games = new_games
@@ -651,11 +690,11 @@ func print_game_title() -> void:
 	put_button("Microgame Select", show_micro_game_select)
 	push_str("\n        -> ")
 	put_button("Settings", show_settings)
-	push_str("\n\n\n      ")
+	push_str("\n\n\n  ")
 	put_event_buttons(-1, select_event, is_current_event)
 
-func put_event_buttons(focused: int, on_select: Callable, is_active: Callable, separator := "   ") -> void:
-	var versions := MicroGames.get_versions()
+func put_event_buttons(focused: int, on_select: Callable, is_active: Callable, separator := "   ", with_all := true) -> void:
+	var versions := MicroGames.get_selectable_versions() if with_all else MicroGames.get_versions()
 	for version: MicroGames.GpnVersion in versions:
 		if version != versions.front():
 			push_str(separator)
@@ -765,7 +804,7 @@ func show_custom_game() -> void:
 	put_button("All", func(): set_custom_games(scenes))
 	put_button("None", func(): set_custom_games([]))
 	push_str(" ")
-	put_event_buttons(-1, toggle_custom_event, is_custom_event_selected, " ")
+	put_event_buttons(-1, toggle_custom_event, is_custom_event_selected, " ", false)
 	push_str("\n")
 	put_difficulty_buttons()
 	push_str("-> ")
@@ -856,6 +895,11 @@ func show_settings() -> void:
 	push_str("Settings\n")
 	push_str("========\n\n")
 	put_settings_button("volume settings", show_volume_settings)
+	push_str("-> ")
+	put_dynamic_button(func() -> String:
+		return "controller vibration: " + ("on " if is_vibration_enabled else "off")
+	, toggle_vibration)
+	push_str("\n")
 	put_settings_button("show scoreboard", show_event_scoreboard.bind(game_manager.gpn_version))
 	var event_name := MicroGames.gpn_version_name(game_manager.gpn_version)
 	put_settings_button("reset " + event_name + " scoreboard", func():

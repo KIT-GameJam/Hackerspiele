@@ -54,7 +54,9 @@ enum GpnVersion {
 	# Gulaschprogrammiernacht 24 (it was in 2026)
 	Gpn24,
 	# Chaos Communication Congress 40C3
-	C3_40
+	C3_40,
+	# Not an event: the microgames of all events together
+	All
 }
 
 static func gpn_version_name(ver: GpnVersion) -> String:
@@ -62,6 +64,7 @@ static func gpn_version_name(ver: GpnVersion) -> String:
 		GpnVersion.Gpn23: return "GPN23"
 		GpnVersion.Gpn24: return "GPN24"
 		GpnVersion.C3_40: return "40C3"
+		GpnVersion.All: return "All"
 		_: return "Unknown"
 
 static func get_id(scene: PackedScene) -> String:
@@ -74,13 +77,20 @@ static func get_version(scene: PackedScene) -> GpnVersion:
 	return scenes.keys()[scenes.values().find_custom(func(list: Array) -> bool: return scene in list)]
 
 static func get_sorted_scenes(version: GpnVersion) -> Array[PackedScene]:
+	if version == GpnVersion.All:
+		return sort_by_name(get_all_scenes())
 	return sort_by_name(scenes[version])
 
-## From new to old.
+## The events from new to old, without GpnVersion.All.
 static func get_versions() -> Array:
 	var versions := GpnVersion.values()
+	versions.erase(GpnVersion.All)
 	versions.reverse()
 	return versions
+
+## The events from new to old, followed by GpnVersion.All.
+static func get_selectable_versions() -> Array:
+	return get_versions() + [GpnVersion.All]
 
 ## Sorted by event (from new to old) and then by name.
 static func get_all_scenes() -> Array[PackedScene]:
