@@ -2,6 +2,9 @@ class_name Projectile
 extends Area2D
 
 
+const SPEED = 72.0 # Pixels per second
+
+
 @export var animated_sprite_2d: AnimatedSprite2D
 @export var animatable_body_2d: AnimatableBody2D
 @export var life_time_timer: Timer
@@ -28,8 +31,8 @@ func start(spawn_pos: Vector2, projectile_direction: Vector2, destructive: bool 
 	set_physics_process(true)
 
 
-func _physics_process(_delta: float) -> void:
-	global_position += direction * Vector2(1.2, 1.2)
+func _physics_process(delta: float) -> void:
+	global_position += direction * SPEED * delta
 	animatable_body_2d.global_position = global_position
 
 

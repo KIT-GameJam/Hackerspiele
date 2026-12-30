@@ -5,7 +5,7 @@ extends CharacterBody2D
 signal died
 
 
-const SPEED = 300.0 # Base horizontal movement speed (always sprinting, there is no action for a dash)
+const SPEED = 150.0 # Base horizontal movement speed
 const ACCELERATION = 1500.0 # Base acceleration
 const FRICTION = 2500.0 # Base friction
 
