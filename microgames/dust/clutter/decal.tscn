@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bia8mcpmoovlp"]
+
+[ext_resource type="Script" uid="uid://v7v3ob1j4qq5" path="res://microgames/dust/decal.gd" id="1_jgot3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hsnii"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qrmtk"]
+font_size = 600
+font_color = Color(1, 0, 0, 1)
+
+[node name="Decal" type="Decal" unique_id=812287650]
+size = Vector3(2.7971191, 0.18811035, 2)
+texture_albedo = SubResource("PlaceholderTexture2D_hsnii")
+script = ExtResource("1_jgot3")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=426849886]
+disable_3d = true
+gui_disable_input = true
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=1433987958]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SubViewport/Control" unique_id=1475263244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+label_settings = SubResource("LabelSettings_qrmtk")
+horizontal_alignment = 1
+vertical_alignment = 1

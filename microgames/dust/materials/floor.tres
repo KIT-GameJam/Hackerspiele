@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://duxm7ryxhimgg"]
+
+[ext_resource type="Texture2D" uid="uid://bvnrj4akaljtf" path="res://microgames/dust/textures/sand/Ground029_1K-JPG_Color.jpg" id="1_i8to7"]
+[ext_resource type="Texture2D" uid="uid://g67pfap41lfe" path="res://microgames/dust/textures/sand/Ground029_1K-JPG_AmbientOcclusion.jpg" id="2_r3cll"]
+[ext_resource type="Texture2D" uid="uid://c5uc7qirtambx" path="res://microgames/dust/textures/sand/Ground029_1K-JPG_NormalGL.jpg" id="3_b716a"]
+[ext_resource type="Texture2D" uid="uid://u3mfqjo2x6vt" path="res://microgames/dust/textures/sand/Ground029_1K-JPG_Roughness.jpg" id="4_w53ye"]
+
+[resource]
+albedo_texture = ExtResource("1_i8to7")
+roughness_texture = ExtResource("4_w53ye")
+normal_enabled = true
+normal_texture = ExtResource("3_b716a")
+ao_enabled = true
+ao_texture = ExtResource("2_r3cll")
