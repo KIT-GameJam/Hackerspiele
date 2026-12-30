@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://d1sw3vy33231q"]
+[gd_scene format=3 uid="uid://3bukt8uus5sv"]
 
-[ext_resource type="Script" uid="uid://b273yl7tf3q0y" path="res://microgames/train_pain/main.gd" id="1_xehrv"]
+[ext_resource type="Script" uid="uid://bph7oowcsqy1j" path="res://microgames/train_pain/main.gd" id="1_xehrv"]
 [ext_resource type="Texture2D" uid="uid://6268oyue2qat" path="res://microgames/train_pain/assets/escalator.svg" id="3_qigey"]
 [ext_resource type="PackedScene" uid="uid://clxdamkjsyl52" path="res://microgames/train_pain/player.tscn" id="4_bpu33"]
 [ext_resource type="Texture2D" uid="uid://cmf6ywm5l5maa" path="res://microgames/train_pain/assets/sign.svg" id="5_aog6j"]
