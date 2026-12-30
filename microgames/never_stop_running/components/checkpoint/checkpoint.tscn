@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://bj28u2v3d6323"]
+
+[ext_resource type="Texture2D" uid="uid://qslni8fvdvbg" path="res://microgames/never_stop_running/components/checkpoint/fruit.png" id="1_i3a5h"]
+[ext_resource type="Script" uid="uid://b53ya8li6pkyg" path="res://microgames/never_stop_running/components/checkpoint/checkpoint.gd" id="1_s5npk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h6lxg"]
+radius = 3.5
+height = 19.0
+
+[sub_resource type="Animation" id="Animation_s5npk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tydgw"]
+resource_name = "activate"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 5.235987755982989, 6.283185307179586]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d167t"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 5), Vector2(0, -7)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jyyjf"]
+_data = {
+&"RESET": SubResource("Animation_s5npk"),
+&"activate": SubResource("Animation_tydgw"),
+&"idle": SubResource("Animation_d167t")
+}
+
+[node name="Checkpoint" type="Area2D" unique_id=1779962778]
+script = ExtResource("1_s5npk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=283825390]
+texture = ExtResource("1_i3a5h")
+region_enabled = true
+region_rect = Rect2(2, 2, 11, 13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=530588786]
+position = Vector2(0.5, 2.5)
+shape = SubResource("CapsuleShape2D_h6lxg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=956670706]
+libraries/ = SubResource("AnimationLibrary_jyyjf")
+autoplay = &"idle"

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cust28wb8ni50"]
+
+[ext_resource type="Script" uid="uid://dlp8lppxqda5j" path="res://microgames/never_stop_running/ui/death_menu/death_menu.gd" id="1_1vwgc"]
+[ext_resource type="Theme" uid="uid://ccv5ms1rga85u" path="res://microgames/never_stop_running/assets/ui/platfomer_theme.tres" id="1_8qflm"]
+
+[node name="DeathMenu" type="Control" unique_id=1325523956]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8qflm")
+script = ExtResource("1_1vwgc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1201597667]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32156864, 0, 0.3254902, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1581372863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1012999716]
+layout_mode = 2
+theme_override_constants/separation = -100
+
+[node name="YouDiedLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2132397362]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 80
+text = "You Died!"
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=442468646]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="QuitToMainMenuButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=360539431]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit To Main Menu"
+
+[node name="RestartLevelButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=20522616]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Restart Level"

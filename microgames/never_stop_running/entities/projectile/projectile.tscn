@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bxsdm111om8nw"]
+
+[ext_resource type="Script" uid="uid://c6nvch17ekgol" path="res://microgames/never_stop_running/entities/projectile/projectile.gd" id="1_0eeah"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0eeah"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0eeah"]
+rough = true
+absorbent = true
+
+[node name="Projectile" type="Area2D" unique_id=1068269737 node_paths=PackedStringArray("animated_sprite_2d", "animatable_body_2d", "life_time_timer")]
+collision_layer = 16
+collision_mask = 66
+script = ExtResource("1_0eeah")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+animatable_body_2d = NodePath("AnimatableBody2D")
+life_time_timer = NodePath("LifeTimeTimer")
+damage = 1
+metadata/_custom_type_script = "uid://7ifphn66c0ue"
+
+[node name="LifeTimeTimer" type="Timer" parent="." unique_id=980511944]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1336874032]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=473602227]
+sprite_frames = SubResource("SpriteFrames_0eeah")
+animation = &"fly"
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1801960781]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_0eeah")

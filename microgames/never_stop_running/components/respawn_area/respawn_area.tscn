@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://3og3m75pnmn0"]
+
+[ext_resource type="Script" uid="uid://dcxqappsn6y38" path="res://microgames/never_stop_running/components/respawn_area/respawn_area.gd" id="1_nhevy"]
+
+[node name="RespawnArea" type="Area2D" unique_id=1975435377]
+script = ExtResource("1_nhevy")

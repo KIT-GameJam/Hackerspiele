@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bkbrv3r4m88im"]
+
+[ext_resource type="Script" uid="uid://d0rh83x8d8q1s" path="res://microgames/never_stop_running/components/level_end/level_end.gd" id="1_38txw"]
+[ext_resource type="Texture2D" uid="uid://dyb4fbi52jwl" path="res://microgames/never_stop_running/assets/sprites/world_tileset.png" id="1_oe3dd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_plrnn"]
+radius = 8.062258
+
+[node name="LevelEnd" type="Area2D" unique_id=1175511212]
+collision_layer = 8
+script = ExtResource("1_38txw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=289887981]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_plrnn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=843557366]
+position = Vector2(0, -8)
+texture = ExtResource("1_oe3dd")
+region_enabled = true
+region_rect = Rect2(112, 128, 16, 16)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bco87w1ra6inj"]
+
+[ext_resource type="Script" uid="uid://cyn5txylsbki3" path="res://microgames/never_stop_running/entities/player/shooter/shooter.gd" id="1_bo4i8"]
+
+[node name="Shooter" type="Marker2D" unique_id=625517251]
+script = ExtResource("1_bo4i8")
+
+[node name="ShootingCooldownTimer" type="Timer" parent="." unique_id=341330870]
+wait_time = 0.2
+one_shot = true

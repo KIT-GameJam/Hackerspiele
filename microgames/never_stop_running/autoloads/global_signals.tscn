@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b17pj4b3klbxx"]
+
+[ext_resource type="Script" uid="uid://celx60dbfqqsi" path="res://microgames/never_stop_running/autoloads/global_signals.gd" id="1_lp1ox"]
+
+[node name="GlobalSignals" type="Node" unique_id=244919337]
+script = ExtResource("1_lp1ox")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmdos8scaiejt"]
+
+[ext_resource type="Script" uid="uid://7ifphn66c0ue" path="res://microgames/never_stop_running/components/hitbox/hitbox.gd" id="1_pgpdv"]
+
+[node name="Hitbox" type="Area2D" unique_id=106784382]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("1_pgpdv")

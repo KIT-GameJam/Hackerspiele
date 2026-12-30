@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dg173hk110x1b"]
+
+[ext_resource type="Script" uid="uid://bq7sqchoxub0i" path="res://microgames/never_stop_running/components/health_component/health_component.gd" id="1_2hdr5"]
+
+[node name="HealthComponent" type="Node" unique_id=698426167]
+script = ExtResource("1_2hdr5")

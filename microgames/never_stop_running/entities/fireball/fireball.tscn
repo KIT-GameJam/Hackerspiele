@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://wp7m8sy6aoju"]
+
+[ext_resource type="PackedScene" uid="uid://bxsdm111om8nw" path="res://microgames/never_stop_running/entities/projectile/projectile.tscn" id="1_su72n"]
+[ext_resource type="Texture2D" uid="uid://b3x7kmv2emwj" path="res://microgames/never_stop_running/entities/projectile/shot_fireball.png" id="2_uuttp"]
+[ext_resource type="PackedScene" uid="uid://bmdos8scaiejt" path="res://microgames/never_stop_running/components/hitbox/hitbox.tscn" id="3_uuttp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0eeah"]
+radius = 5.0
+height = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yn68j"]
+radius = 5.0
+height = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn68j"]
+atlas = ExtResource("2_uuttp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yij5a"]
+atlas = ExtResource("2_uuttp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5g14"]
+atlas = ExtResource("2_uuttp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbyxo"]
+atlas = ExtResource("2_uuttp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2arst"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn68j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yij5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5g14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbyxo")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_su72n"]
+size = Vector2(10, 9)
+
+[node name="Fireball" unique_id=1148076450 instance=ExtResource("1_su72n")]
+collision_layer = 512
+collision_mask = 2
+
+[node name="LifeTimeTimer" parent="." index="0" unique_id=980511944]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1336874032]
+shape = SubResource("CapsuleShape2D_0eeah")
+
+[node name="Hitbox" parent="." index="2" unique_id=106784382 instance=ExtResource("3_uuttp")]
+collision_layer = 1024
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=1605123020]
+shape = SubResource("CapsuleShape2D_yn68j")
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=473602227]
+sprite_frames = SubResource("SpriteFrames_2arst")
+
+[node name="AnimatableBody2D" parent="." index="4" unique_id=1801960781]
+collision_layer = 512
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" index="0" unique_id=1650731080]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_su72n")

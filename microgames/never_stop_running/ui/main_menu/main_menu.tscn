@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dinlt4hqwnrns"]
+
+[ext_resource type="Theme" uid="uid://ccv5ms1rga85u" path="res://microgames/never_stop_running/assets/ui/platfomer_theme.tres" id="2_0rxum"]
+[ext_resource type="Script" uid="uid://fdq0iteprgri" path="res://microgames/never_stop_running/ui/main_menu/main_menu.gd" id="2_ckqif"]
+
+[node name="MainMenu" type="Control" unique_id=1483225291]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_0rxum")
+script = ExtResource("2_ckqif")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2125218751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32156864, 0, 0.3254902, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=73322517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2066239888]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SelectLevelButton" type="Button" parent="MarginContainer/ButtonsContainer" unique_id=861955972]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme = ExtResource("2_0rxum")
+theme_override_font_sizes/font_size = 48
+text = "Select Level"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/ButtonsContainer" unique_id=1311109445]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme = ExtResource("2_0rxum")
+theme_override_font_sizes/font_size = 48
+text = "Quit"

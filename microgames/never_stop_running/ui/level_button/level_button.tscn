@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://igt2wmqh5axw"]
+
+[ext_resource type="Theme" uid="uid://ccv5ms1rga85u" path="res://microgames/never_stop_running/assets/ui/platfomer_theme.tres" id="1_ap2up"]
+[ext_resource type="Script" uid="uid://b7nbfo7a7q2r6" path="res://microgames/never_stop_running/ui/level_button/level_button.gd" id="2_wx3v2"]
+
+[node name="LevelButton" type="Button" unique_id=1722487585]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_ap2up")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("2_wx3v2")

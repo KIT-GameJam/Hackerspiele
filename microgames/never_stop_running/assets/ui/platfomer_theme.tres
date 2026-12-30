@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://ccv5ms1rga85u"]
+
+[ext_resource type="FontFile" uid="uid://k50o1wdswpys" path="res://microgames/never_stop_running/assets/fonts/PixelOperator8.ttf" id="1_nl7yx"]
+[ext_resource type="Texture2D" uid="uid://c6lfx250oonwp" path="res://microgames/never_stop_running/assets/ui/button_ui.png" id="1_qftji"]
+[ext_resource type="Texture2D" uid="uid://dap2ymwe6acbe" path="res://microgames/never_stop_running/assets/ui/Vector_UI_Pack_dobo_ui/ProgressBars/progressBar_purple.png" id="2_fqens"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qftji"]
+texture = ExtResource("1_qftji")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mr455"]
+texture = ExtResource("1_qftji")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fqens"]
+texture = ExtResource("1_qftji")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eby30"]
+texture = ExtResource("2_fqens")
+
+[resource]
+default_font = ExtResource("1_nl7yx")
+default_font_size = 16
+Button/styles/hover = SubResource("StyleBoxTexture_qftji")
+Button/styles/normal = SubResource("StyleBoxTexture_mr455")
+Button/styles/pressed = SubResource("StyleBoxTexture_fqens")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_eby30")

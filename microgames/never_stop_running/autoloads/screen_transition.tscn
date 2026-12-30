@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://buq3owha10it8"]
+
+[ext_resource type="Script" uid="uid://cmvhppn0l2fhe" path="res://microgames/never_stop_running/autoloads/screen_transition.gd" id="1_u3it7"]
+
+[node name="ScreenTransition" type="CanvasLayer" unique_id=2021320716]
+process_mode = 3
+script = ExtResource("1_u3it7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=300938899]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

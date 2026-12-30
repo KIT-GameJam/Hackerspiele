@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c8ch072q1etj7"]
+
+[ext_resource type="Theme" uid="uid://ccv5ms1rga85u" path="res://microgames/never_stop_running/assets/ui/platfomer_theme.tres" id="1_r55el"]
+[ext_resource type="Script" uid="uid://c2d0skob1rx1o" path="res://microgames/never_stop_running/ui/select_level_menu/select_level_menu.gd" id="2_1ifb8"]
+[ext_resource type="PackedScene" uid="uid://igt2wmqh5axw" path="res://microgames/never_stop_running/ui/level_button/level_button.tscn" id="2_jchgc"]
+
+[node name="SelectLevelMenu" type="Control" unique_id=352728463]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_r55el")
+script = ExtResource("2_1ifb8")
+available_levels = Array[String](["uid://cfirdh5spie8u"])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=333602856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32156864, 0, 0.3254902, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=18426449]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="BackButton" type="Button" parent="MarginContainer" unique_id=2066296735]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Back"
+
+[node name="LevelsGridContainer" type="GridContainer" parent="MarginContainer" unique_id=44082289]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 5
+
+[node name="LevelButton" parent="MarginContainer/LevelsGridContainer" unique_id=1722487585 instance=ExtResource("2_jchgc")]
+layout_mode = 2
+text = "1"
+
+[node name="LevelButton2" parent="MarginContainer/LevelsGridContainer" unique_id=77644539 instance=ExtResource("2_jchgc")]
+layout_mode = 2
+text = "2"
+
+[node name="LevelButton3" parent="MarginContainer/LevelsGridContainer" unique_id=1865113909 instance=ExtResource("2_jchgc")]
+layout_mode = 2
+text = "3"
+
+[node name="LevelButton4" parent="MarginContainer/LevelsGridContainer" unique_id=152263660 instance=ExtResource("2_jchgc")]
+layout_mode = 2
+text = "4"
+
+[node name="LevelButton5" parent="MarginContainer/LevelsGridContainer" unique_id=36146696 instance=ExtResource("2_jchgc")]
+layout_mode = 2
+text = "5"

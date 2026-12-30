@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://qgnhkvitwc26"]
+
+[ext_resource type="Script" uid="uid://6skr6one2vse" path="res://microgames/never_stop_running/components/hurtbox/hurtbox.gd" id="1_f2dn5"]
+
+[node name="Hurtbox" type="Area2D" unique_id=106784382]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("1_f2dn5")
