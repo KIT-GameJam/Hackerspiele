@@ -363,7 +363,7 @@ ui_down={
 )]
 }
 down={
-"deadzone": 0.2,
+"deadzone": 0.35000000000000003,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
@@ -416,7 +416,7 @@ down={
 )]
 }
 left={
-"deadzone": 0.2,
+"deadzone": 0.35000000000000003,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
@@ -469,7 +469,7 @@ left={
 )]
 }
 right={
-"deadzone": 0.2,
+"deadzone": 0.35000000000000003,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
@@ -656,7 +656,7 @@ pause={
 )]
 }
 up={
-"deadzone": 0.2,
+"deadzone": 0.35000000000000003,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
