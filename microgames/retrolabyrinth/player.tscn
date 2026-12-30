@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://coqdvn8nvgek4"]
+
+[ext_resource type="Script" uid="uid://cfrqftw3t0mvp" path="res://microgames/retrolabyrinth/player.gd" id="1_wkc4h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkc4h"]
+size = Vector3(1, 1.465332, 0.6303711)
+
+[node name="Player" type="CharacterBody3D" unique_id=1439065236]
+script = ExtResource("1_wkc4h")
+
+[node name="Cam" type="Camera3D" parent="." unique_id=1641460267]
+current = true
+fov = 45.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1447116573]
+shape = SubResource("BoxShape3D_wkc4h")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b8o0n8oyrpoya"]
+
+[ext_resource type="Script" uid="uid://dggkci2u0sm1a" path="res://microgames/retrolabyrinth/room.gd" id="1_i0gyg"]
+
+[node name="Room" type="Node3D" unique_id=1492091329]
+script = ExtResource("1_i0gyg")

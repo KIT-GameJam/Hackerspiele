@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://boktqk01spts0"]
+
+[ext_resource type="Shader" uid="uid://bjdt0c2cljyxv" path="res://microgames/retrolabyrinth/wall.gdshader" id="1_wm7tc"]
+[ext_resource type="Texture2D" uid="uid://evdj72iu511g" path="res://microgames/retrolabyrinth/wall.png" id="2_sr5f7"]
+[ext_resource type="Script" uid="uid://fwf8olhagy8u" path="res://microgames/retrolabyrinth/wall.gd" id="3_sr5f7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndiss"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_wm7tc")
+shader_parameter/tex = ExtResource("2_sr5f7")
+shader_parameter/size = Vector2(1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_hveed"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_ndiss")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chklw"]
+size = Vector3(1, 1, 0.06298828)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sr5f7"]
+size = Vector3(1, 1, 3.0477295)
+
+[node name="Wall" type="StaticBody3D" unique_id=1399282876]
+script = ExtResource("3_sr5f7")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1418254158]
+mesh = SubResource("QuadMesh_hveed")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2036373025]
+shape = SubResource("BoxShape3D_chklw")
+
+[node name="DoorArea" type="Area3D" parent="." unique_id=1858622753]
+
+[node name="DoorAreaShape" type="CollisionShape3D" parent="DoorArea" unique_id=1879355407]
+shape = SubResource("BoxShape3D_sr5f7")
+
+[connection signal="body_entered" from="DoorArea" to="." method="_on_door_area_body_entered"]
+[connection signal="body_exited" from="DoorArea" to="." method="_on_door_area_body_exited"]
