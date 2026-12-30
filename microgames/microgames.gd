@@ -7,7 +7,8 @@ const scenes: Dictionary[GpnVersion, Array] = {
 		preload("res://microgames/train_pain/main.tscn"),
 		preload("res://microgames/penguin-game/main.tscn"),
 		preload("res://microgames/observer-game/main.tscn"),
-		preload("res://microgames/skyfall/main.tscn")
+		preload("res://microgames/skyfall/main.tscn"),
+		preload("res://microgames/dust/main.tscn"),
 	],
 	GpnVersion.Gpn24: [
 		preload("res://microgames/everest/everest.tscn"),
